@@ -39,7 +39,7 @@ Now that we're done with theory, we can move on to coding. To create an object, 
 ```cpp
 object example;
 ```
-This line will create an empty object, which is in fact invalid. We need to add indices to it. To do that, we can use one of the 2 functions provided in *base.r*:
+This line will create an empty object, which is in fact not very useful. We need to add indices to it. To do that, we can use one of the functions provided in *base.r*:
 * `Indices(array int)` creates an object from given indices.
 * `Rect(int, int)` creates an object from all of the indices, located in given rectangle. First value represents top left corner of the rectangle. Second value represents bottom right corner of the rectangle.
 
