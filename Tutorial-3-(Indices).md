@@ -13,7 +13,7 @@ int index:2 = [1, 1];
 ```
 In the example above, both indices have the same value.<br/>
 <br/>
-This is due to the conversion, which is another powerful feature of r++. Conversions take place, when 2 values of different types are used in the same expression. In this case, coordinate is being converted to an integer and yields `17`.
+This is due to the conversion, which is another powerful feature of r++. Conversions take place, when 2 values of different types are used in the same expression. In this case, a coordinate is being converted to an integer and yields `17`.
 
 > Note: _by design, coord is a data type used to represent a position in a tileset. Valid conversions to an int are in range from `[0, 0]` to `[15, 15]`, which is an equivalent of `0` to `255`. Any value out of this range can yield some unexpected result._
 
