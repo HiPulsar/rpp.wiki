@@ -58,7 +58,7 @@ int y = x + 5;
 ## Properties
 The last thing, that we're gonna talk about in this tutorial are properties. Properties are nothing more, than a way to access some additional data. You can access them by using **operator '.'**.<br/>
 <br/>
-In r++, only some of the data types have properties. Most of them: `count`, `last`, `anchor`, `rotate` are read only. Remaining ones: `x`, `y` can be written to as well. For a complete list check the article on data types.<br/>
+In r++, only some of the data types have properties. Most of them: `count`, `last`, `anchor`, `rotate` are read only. Remaining ones: `x`, `y` can be written to as well.<br/>
 <br/>
 Let's have a look at the following code:
 ```cpp
