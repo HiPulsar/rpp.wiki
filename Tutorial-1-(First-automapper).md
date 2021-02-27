@@ -17,51 +17,56 @@ Next we will set the name of the generated file:
 ```cpp
 #tileset "generic_unhookable"
 ```
-This line tells the program to generate a file called **generic_unhookable.rules**. By default it uses the directory, from which you're running the program.<br/>
-We can also set this path using:
+This line tells the program to generate a file called **generic_unhookable.rules**. By default r++ uses a directory, from which you're running the program.<br/>
+We can also change this by using:
 ```cpp
 #path "C:\Secret Folder"
 ```
+Now the file is going to be generated in `C:\Secret Folder`.
+
+There's one last setting, which deserves to be mentioned:
+```cpp
+#stack "50"
+```
+This one tells the program, how many MBs of memory it is allowed to use.
 
 ## Creating an automapper
-Now we will start to write our first automapper. It's going to be an automapper that clears all of the tiles from the map.<br/>
-Every automapper has to follow a certain order of function calls, otherwise the program will throw an error. First we need to create a new automapper and give it some name. We do it by writing:
+Now that everything is set and ready, we can dive into the actual code. We will create our first automapper, which is going to clear every tile from the map.<br/>
+<br/>
+In r++, every automapper has to follow a certain order, otherwise the program will throw an error. Before we can create any rules, first we need to create a new automapper and give it some name. This name is going to be displayed in the editor. We do this by writing:
 ```cpp
 AutoMapper("Sweeper");
 ```
 > Note: _r++ is case sensitive: Automapper is not the same as AutoMapper._
 
-It's worth noting, that every line of code in r++ has to end with `;`. There are some exceptions to that (e.g. directives), but we will cover them in another tutorial.
+It's worth noting, that every line of code in r++ ends with `;`. There are some exceptions to this, but we will cover them in another tutorial.
 
 ## Creating a run
-Next thing that we need, is a run. A run requires an automapper to be created beforehand, otherwise the compilation will result in an error. To create a single run we write:
+Next step, after creating an automapper, is creating a new run. To create a single run we write:
 ```cpp
 NewRun();
 ```
-Additionally r++ comes with another feature, which allows you to create multiple copies of the run: 
+Additionally r++ comes with a feature, which allows you to create multiple copies of the run: 
 ```cpp
 NewRun(3); // 3 copies
 ```
 
 ## Creating a rule
-A ruleset requires a run to be created beforehand, otherwise the compilation will result in an error.<br/>
+Next up are rules. This is the fuel for automappers. With rules we can tell our automapper what to place, and under what conditions.<br/>
 <br/>
-As we said ealier, our automapper is supposed to clear all of the tiles from the map. The rule needs to check, whether the current tile (i.e. at position `[0, 0]`) isn't empty, and replace it with an empty tile.<br/>
-In r++ such rule looks like this:
+In our case, we want the automapper to clear every tile from the map. Therefore, we need to check all of the tiles and replace the full ones with an empty tile. We can do this by writing:
 ```cpp
 Insert(0).If(IndexAt([0, 0]).IsFull());
 ```
-Cool thing about r++, is that you can read the code and easily understand what it does. For now we won't dive into details on what each of these functions does, as it's unnecessary at this point, but let's talk about what each of the numbers represents.<br/>
-* `Insert(0)` **0** represents an index of a tile. It's the same index that can be viewed inside the map editor. Index 0 stands for an empty tile.<br/>
-* `IndexAt([0, 0])` **[0, 0]** are the coordinates, respectively x and y. In this case coordinates represent a position relative to the automapped tile. We will cover coordinates in more detail in another tutorial.
+For now I won't be explaining this in detail, but you can probably guess what this line of code does. That's one of the nice things about r++, the code is easy to understand.<br/>
 
 One thing worth noting, is that `IndexAt([0, 0]).IsFull()` is a default rule, so we could omit it and simply write:
 ```cpp
 Insert(0);
 ```
 
-## Compiling
-To compile this code, simply drag and drop your file onto **rules++.exe**.
+## Generating
+To generate rules from this code, simply drag and drop your file onto **rules++.exe**.
 
 ## Full code
 ```cpp
