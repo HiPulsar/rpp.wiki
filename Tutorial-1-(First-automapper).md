@@ -3,7 +3,7 @@ In this tutorial, you'll learn the fundamentals of r++, by creating a basic auto
 ## About automappers
 The way automappers work is similar to the way we read (left to right and top to bottom). Imagine however, that you're reading each letter separately and that you've been told to change every letter `a` to `b`. This is essentially what automappers do.<br/>
 <br/>
-r++ allows us to tell the automapper what to change, and when. Let's write one.
+r++ allows us to tell the automapper what to change, and when. Let's try to write one.
 
 ## Setting up
 The very first line of every automapper will look like this:
