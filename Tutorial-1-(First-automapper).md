@@ -56,14 +56,9 @@ Next up are rules. This is the fuel for automappers. With rules we can tell the 
 <br/>
 In our case, we want the automapper to clear every tile from the map. Therefore, we need to check all of the tiles and replace the full ones with an empty tile. We can do this by writing:
 ```cpp
-Insert(0).If(IndexAt([0, 0]).IsFull());
-```
-For now I won't be explaining this in detail, but you can probably guess what this line of code does. That's one of the nice things about r++, the code is easy to understand.<br/>
-
-One thing worth noting, is that `IndexAt([0, 0]).IsFull()` is a default rule, so we could omit it and simply write:
-```cpp
 Insert(0);
 ```
+This line will make the automapper insert a tile `0` in place of every other tile.<br/>
 
 ## Generating
 To generate rules from this code, simply drag and drop your file onto **rules++.exe**.
@@ -75,5 +70,5 @@ To generate rules from this code, simply drag and drop your file onto **rules++.
 
 AutoMapper("Sweeper");
 NewRun();
-Insert(0).If(IndexAt([0, 0]).IsFull());
+Insert(0);
 ```
