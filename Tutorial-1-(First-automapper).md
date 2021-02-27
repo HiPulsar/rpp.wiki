@@ -52,7 +52,7 @@ NewRun(3); // 3 copies
 ```
 
 ## Creating a rule
-Next up are rules. This is the fuel for automappers. With rules we can tell our automapper what to place, and under what conditions.<br/>
+Next up are rules. This is the fuel for automappers. With rules we can tell the automapper what to place, and under what conditions.<br/>
 <br/>
 In our case, we want the automapper to clear every tile from the map. Therefore, we need to check all of the tiles and replace the full ones with an empty tile. We can do this by writing:
 ```cpp
