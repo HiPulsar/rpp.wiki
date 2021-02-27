@@ -1,38 +1,35 @@
-In this tutorial, you'll learn how to create a simple automapper for your tileset. Throughout all of the tutorials - with one exception, **generic_unhookable** tileset will be used, however you can use any other tileset.<br/>
+In this tutorial, you'll learn the fundamentals of r++, by creating a basic automapper for **generic_unhookable**.<br/>
 
 ## About automappers
-In short an automapper is a little program, which performs some kind of manipulation, based on some conditions. Every automapper contains runs, and every run contains a set of rules.<br/>
+The way automappers work is similar to the way we read (left to right and top to bottom). Imagine however, that you're reading each letter separately and that you've been told to change every letter `a` to `b`. This is essentially what automappers do.<br/>
 <br/>
-The way automappers work is similar to the way we read (left to right and top to bottom). Imagine however, that you're reading each letter separately and that you've been told to change every letter _a_ to _b_. This is exactly the way automappers work, but they are able to do a little bit more than that.<br/>
-<br/>
-Well then, enough theory, let's start coding.
+r++ allows us to tell the automapper what to change, and when. Let's write one.
 
 ## Setting up
 The very first line of every automapper will look like this:
 ```cpp
 #include "base.r"
 ```
-This line is a directive, which tells the program to paste the content of the file **base.r** in that same line. This file is the most important part of r++, as it contains the implementation (aka code) of all of the functions that we will be using to create every automapper. Make sure that this file is in the same directory as your automapper.<br/>
-<br/>
-It is also possible to use a full path like this:
-```cpp
-#include "C:\rules++\base.r"
-```
-However you should avoid this, in case you'd want to share your code with somebody.<br/>
-<br/>
-Now we need to set the name of the output file, to the name of our tileset:
+Why is it so important? Well, **base.r** is nothing more than a huge wall of code, which defines a whole bunch of useful instructions for the automapper. To be able to use them, first we need to import them and `#include` does exactly that. It grabs the file we specified inside the quotes `""` and pastes its content in that line.
+> Note: _r++ uses paths relative to the directory, from which you're running the program._
+
+Next we will set the name of the generated file:
 ```cpp
 #tileset "generic_unhookable"
 ```
-Thanks to this directive, program will generate a file called **generic_unhookable.rules**.
+This line tells the program to generate a file called **generic_unhookable.rules**. By default it uses the directory, from which you're running the program.<br/>
+We can also set this path using:
+```cpp
+#path "C:\Secret Folder"
+```
 
 ## Creating an automapper
 Now we will start to write our first automapper. It's going to be an automapper that clears all of the tiles from the map.<br/>
-Every automapper has to follow a certain order of function calls, otherwise the compilation will result in an error. First we need to create a new automapper and give it some name. We do it by writing:
+Every automapper has to follow a certain order of function calls, otherwise the program will throw an error. First we need to create a new automapper and give it some name. We do it by writing:
 ```cpp
 AutoMapper("Sweeper");
 ```
-> Note: _r++ is case sensitive: Automapper != AutoMapper._
+> Note: _r++ is case sensitive: Automapper is not the same as AutoMapper._
 
 It's worth noting, that every line of code in r++ has to end with `;`. There are some exceptions to that (e.g. directives), but we will cover them in another tutorial.
 
