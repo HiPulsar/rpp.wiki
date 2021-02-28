@@ -7,9 +7,16 @@ For example:
 ```cpp
 int tile = 0;
 ```
-Will introduce a new variable with a name `tile` that holds a value `0`. From this point forward, you can use `tile` instead of `0`.<br/>
-<br/>
-If we go back to the example from previous tutorial, we can modify it to use a variable, like this:
+Will introduce a new variable with a name `tile` that holds a value `0`. From this point forward, you can use `tile` instead of `0`.
+> Note: _in r++ names can contain only following characters: `[a-z]`, `[A-Z]`, `[0-9]` and `:`. Additionally they can't begin with a digit, and they can't be any of the keywords that have a special meaning in r++, for example: `int`, `float`, `insert` etc._
+
+Important thing to note, is that you can't create 2 variables with the same name.<br/>
+The following code will throw an error:
+```cpp
+int tile = 0;
+int tile = 1;
+```
+Now, if we go back to the example from the previous tutorial, we can modify it to use a variable, like this:
 ```cpp
 #include "base.r"
 #tileset "generic_unhookable"
