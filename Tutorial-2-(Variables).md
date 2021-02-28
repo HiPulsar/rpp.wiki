@@ -9,7 +9,7 @@ int tile = 0;
 ```
 Will introduce a new variable with a name `tile` that holds a value `0`. From this point forward, you can use `tile` instead of `0`.<br/>
 <br/>
-If we go back to the example from previous tutorial, we can modify it to use variable, like this:
+If we go back to the example from previous tutorial, we can modify it to use a variable, like this:
 ```cpp
 #include "base.r"
 #tileset "generic_unhookable"
