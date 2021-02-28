@@ -17,8 +17,9 @@ Next we will set the name of the generated file:
 ```cpp
 #tileset "generic_unhookable"
 ```
-This line tells the program to generate a file called **generic_unhookable.rules**. By default r++ uses a directory, from which you're running the program.<br/>
-We can also change this by using:
+This line tells the program to generate a file called **generic_unhookable.rules**.<br/>
+<br/>
+Additionally, we can also change the default directory to which the file is going to be generated:
 ```cpp
 #path "C:\Secret Folder"
 ```
@@ -28,7 +29,7 @@ There's one last setting, which deserves to be mentioned:
 ```cpp
 #stack "50"
 ```
-This one tells the program, how many MBs of memory it is allowed to use.
+This tells the program, how many MBs of memory it is allowed to use.
 
 ## Creating an automapper
 Now that everything is set and ready, we can dive into the actual code. We will create our first automapper, which is going to clear every tile from the map.<br/>
@@ -42,7 +43,9 @@ AutoMapper("Sweeper");
 It's worth noting, that every line of code in r++ ends with `;`. There are some exceptions to this, but we will cover them in another tutorial.
 
 ## Creating a run
-Next step, after creating an automapper, is creating a new run. To create a single run we write:
+Next step after creating an automapper, is creating a new run. This is what makes the automapper traverse through all of the tiles, one by one.<br/>
+<br/>
+To create a new run, we write:
 ```cpp
 NewRun();
 ```
@@ -54,14 +57,14 @@ NewRun(3); // 3 copies
 ## Creating a rule
 Next up are rules. This is the fuel for automappers. With rules we can tell the automapper what to place, and under what conditions.<br/>
 <br/>
-In our case, we want the automapper to clear every tile from the map. Therefore, we need to check all of the tiles and replace the full ones with an empty tile. We can do this by writing:
+In our case, we want the automapper to clear every tile from the map, therefore, we need to replace all of them with an empty tile. We can do this by simply writing:
 ```cpp
 Insert(0);
 ```
-This line will make the automapper insert a tile `0` in place of every other tile.<br/>
+This line tells the automapper to insert a tile `0`, which stands for an empty tile.<br/>
 
 ## Generating
-To generate rules from this code, simply drag and drop your file onto **rules++.exe**.
+To generate rules from r++ code, simply drag and drop your file onto **rules++.exe**. Make sure that **base.r** is in the same directory as your automapper.
 
 ## Full code
 ```cpp
