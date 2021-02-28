@@ -55,7 +55,7 @@ Replace(40, tile);
 Replace(41, tile);
 ```
 Now if we change our mind, we only need to change the value of `tile`.
-> Note: _this example is meant to prove a point. It's definitely not the best way to go about making such automapper._
+> Note: _this example is meant to prove a point and it's definitely not the best way to go about making such automapper._
 
 ## Full code
 ```cpp
