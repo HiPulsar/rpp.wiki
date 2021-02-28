@@ -40,7 +40,7 @@ Replace(39, 0);
 Replace(40, 0);
 Replace(41, 0);
 ```
-But wait a minute, what if we changed our mind? Let's say, that we no longer want it to remove gold 1x1 unhooks, but instead replace them with a silver tile. Normally we would need to manually change all `0`'s to `1`'s, which is of course completely doable in this case. However, imagine if this automapper was super complex, with hundreds of `0`'s all over the place. Wouldn't be so easy anymore.<br/>
+But wait a minute, what if we changed our mind? Let's say, that we no longer want it to remove gold 1x1 unhooks, but instead replace them with a silver tile. Normally we would need to manually change all `0`'s to `1`'s, which is of course completely doable in this case. However, imagine if this automapper was very complex, with hundreds of `0`'s all over the place. Wouldn't be so easy anymore.<br/>
 <br/>
 Well then, let's just name that value and use the variable instead:
 ```cpp
