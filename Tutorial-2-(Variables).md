@@ -23,7 +23,7 @@ Insert(tile);
 Seems like it's not really helpful, but trust me it is. Let's try to write something that makes a good use of it.
 
 ## Example
-Let's say, that we want to write an automapper, which removes gold 1x1 unhooks. For this we will use `Replace`:
+Let's say, that we want to write an automapper, which removes gold 1x1 unhooks. To do this we will use `Replace`:
 ```cpp
 Replace(1, 0);
 ```
