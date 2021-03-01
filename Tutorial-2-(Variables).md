@@ -69,7 +69,7 @@ Now if we change our mind, we only need to change the value of `tile`.
 #include "base.r"
 #tileset "generic_unhookable"
 
-AutoMapper("Gold digger");
+AutoMapper("Gold Digger");
 NewRun();
 
 int tile = 0;
