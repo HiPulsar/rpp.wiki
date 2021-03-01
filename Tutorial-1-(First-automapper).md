@@ -73,5 +73,6 @@ To generate rules from r++ code, simply drag and drop your file onto **rules++.e
 
 AutoMapper("Sweeper");
 NewRun();
+
 Insert(0);
 ```
