@@ -28,14 +28,14 @@ range tiles = 1_9;
 ```
 This will create a new range called `tiles`, which represents values from `1` to `9`.<br/>
 <br/>
-Let's say that we have a bunch of consecutive tiles, that we would like to randomize.<br/>
+Let's say that we have a bunch of consecutive tiles that we want to insert.<br/>
 Normally we would need to write:
 ```cpp
-Insert(1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22).Chance(12);
+Insert(1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22);
 ```
 With ranges, we can get the same result by simply writing:
 ```cpp
-Insert(1_6, 17_22).Chance(12);
+Insert(1_6, 17_22);
 ```
 
 ## Rotations
