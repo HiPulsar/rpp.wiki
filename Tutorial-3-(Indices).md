@@ -40,7 +40,7 @@ Insert(1_6, 17_22).Chance(12);
 
 ## Rotations
 In r++ indices have yet another interesting property. They can be rotated. For convenience, r++ uses the same symbols, as the ones you will find in the editor. Additionally `N` stands for a tile without any rotation.
-> Note: _by default `int` doesn't have any rotation, not even `N`. This might be not intuitive, but is necessary for the automapper. No rotation means that we don't care about the rotation at all, meanwhile `N` means that we only care about the tile without any rotation._
+> Note: _by default `int` doesn't have any rotation, not even `N`. This might be unintuitive, but is necessary for the automapper. No rotation means that we don't care about the rotation at all, meanwhile `N` means that we only care about the tile without any rotation._
 
 To rotate a tile, we use `.` followed by one of the rotations. Here's all of them:
 ```cpp
