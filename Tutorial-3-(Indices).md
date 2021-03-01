@@ -20,7 +20,7 @@ Insert([1, 0]);
 This will insert a tile `1`.
 
 ## Ranges
-Ranges represent a list of consecutive values. They are basically a shortcut for `1, 2, 3, 4, 5, 6, 7, 8, 9, ...` etc.<br/>
+Ranges represent a list of consecutive values. Essentially they are a shortcut for `1, 2, 3, 4, 5, 6, 7, 8, 9, ...` etc.<br/>
 <br/>
 To create a range, we simply put `_` in between 2 values:
 ```
