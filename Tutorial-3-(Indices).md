@@ -1,7 +1,7 @@
 In this tutorial, you'll learn more about tiles and different ways to represent them.
 
 ## About indices
-Indices are nothing more than numbers assigned to every tile. They are exactly the same, as the ones, that can be displayed in the editor by enabling `Info`. This means they range from `0` to `255`.<br/>
+Indices are nothing more than numbers assigned to every tile. They are exactly the same, as the ones, that can be displayed in the editor by enabling **Info**. This means they range from `0` to `255`.<br/>
 There is one more special index `-1`, which represents a tile outside of the map boundaries.<br/>
 <br/>
 In r++ there are 2 ways to represent such index. We can either use an integer or coordinates, like this:
