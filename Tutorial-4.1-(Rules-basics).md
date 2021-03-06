@@ -59,4 +59,5 @@ Insert(1, 2, 3).NoDefaultRule().Chance(10);
 ```
 Both of these generate the same rule.
 
-## About tests
+## Tests
+Now that we have optional things out of the way, let's focus on the most important part of rules, which is `If`. This is where we're gonna be writing all of our tests.
