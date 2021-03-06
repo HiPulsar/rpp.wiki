@@ -24,7 +24,7 @@ Insert(1);
 ```
 We've already seen it, but if you run this automapper, you'll notice something weird. It won't place tile `1` everywhere, but only on the tiles that aren't empty.<br/>
 <br/>
-Why is that? By default, if we don't provide any test for position `[0, 0]`, it will be created for us. Therefore the line above is an equivalent of:
+Why is that? By default, if we don't provide any test for position `[0, 0]`, it will be created for us. Therefore, the above line is an equivalent of:
 ```cpp
 Insert(1).If(
     IndexAt([0, 0]).IsFull()
@@ -36,10 +36,32 @@ Insert(1).NoDefaultPosRule();
 ```
 If you were to run this automapper, it would fill the entire map.<br/>
 <br/>
-Another thing we can add to the rule is chance. This will tell the automapper to place a tile with some probability. Therefore even when our test passes, the tile might not get placed.<br/>
+Another thing we can add to the rule is chance. This will tell the automapper to place a tile with some probability, so that even when our test passes, the tile might not be placed.<br/>
 <br/>
-In r++ 2 ways are supported. We can either uniformly distribute the tiles we're inserting or we can use a percentage chance of our choice. Here's an example of both:
+In r++ there are 2 methods supported. We can either uniformly distribute the tiles we're inserting or we can use a percentage chance of our choice. Here's an example of both:
 ```cpp
-Insert(1, 2, 3).Roll(); // uniform distribution
-Insert(1, 2, 3).Chance(1, 30, 69); // 1% for 1, 30% for 2, 69% for 3
+Insert(1, 2, 3).Roll(); // <- uniform distribution
+Insert(1, 2, 3).Chance(1, 30, 69); // <- 1% for 1, 30% for 2, 69% for 3
 ```
+Important thing to note, is that you can give any amount of values to `Chance()` and they don't necessarily need to add up to `100`. In case when they exceed `100`, they will be normalized. Also if you give it less values than the tiles, it will keep rolling back to the beginning of the list. Here's an example:
+```cpp
+// less values
+Insert(1, 2, 3).Chance(10); // <- 10% for 1, 2 and 3
+Insert(1, 2, 3, 4, 5).Chance(5, 10); // <- 5% for 1, 10% for 2, 5% for 3, 10% for 4, 5% for 5
+
+// values exceeding 100
+Insert(1, 2, 3).Chance(40, 80, 80); // <- results in 20% for 1, 40% for 2 and 3
+```
+All of the functions mentioned above can be freely combined and swapped around, with an exception for `Insert`. For example:
+```cpp
+Insert(1, 2, 3).If(
+    IndexAt([-1, 0]).Is(69)
+).Chance(10).NoDefaultRule();
+// same as
+Insert(1, 2, 3).NoDefaultRule().Chance(10).If(
+    IndexAt([-1, 0]).Is(69)
+);
+```
+Both of these generate the same rule.
+
+## About tests
