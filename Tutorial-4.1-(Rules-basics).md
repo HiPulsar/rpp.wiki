@@ -55,7 +55,6 @@ Insert(1, 2, 3).Chance(40, 80, 80); // <- results in 20% for 1, 40% for 2 and 3
 All of the functions mentioned above can be freely combined and swapped around, with an exception for `Insert`. For example:
 ```cpp
 Insert(1, 2, 3).Chance(10).NoDefaultRule();
-// same as
 Insert(1, 2, 3).NoDefaultRule().Chance(10);
 ```
 Both of these generate the same rule.
