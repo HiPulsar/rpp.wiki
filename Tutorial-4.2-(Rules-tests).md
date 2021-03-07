@@ -12,7 +12,7 @@ OverrideLayer();
 ```
 Ok so, what does it do? In short, it tells the automapper to modify the original layer. Normally, every automapper will create a copy of the layer before each run. Tests will be running on the original layer, but the copy will be modified. After the run, original layer is replaced with the automapped copy. With `OverrideLayer()` automapper will simply modify the original layer.<br/>
 <br/>
-I don't expect you to understand this, but worry not, you will soon see how it affects the rules, which will hopefully help you to understand this concept.
+I don't expect you to understand this, but worry not, you will soon see how it affects the rules. This will hopefully help you to understand the concept behind this switch.
 
 ## Is
 todo...
