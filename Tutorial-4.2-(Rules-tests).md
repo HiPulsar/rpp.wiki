@@ -1,4 +1,4 @@
-In this part we will go through all of the tests available in r++ for indices. You'll also learn about another switch and how it affects those tests.
+In this part we will go through all of the tests available in r++ for indices. You'll also learn about another switch and how it affects the automapper.
 
 ## Is
 Tests whether the tile is one of the given tiles. We can check any amount of indices.<br/>
