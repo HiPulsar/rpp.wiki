@@ -10,7 +10,7 @@ This switch is used for runs, therefore if we want to use it, we need to do so a
 NewRun();
 OverrideLayer();
 ```
-Ok so, what does it do? In short, it tells the automapper to modify the original layer. Normally, every automapper creates a copy of the layer before each run. Tests will be running on the original layer, but the copy will be modified. After the run, original layer is replaced with the automapped copy.<br/>
+Ok so, what does it do? In short, it tells the automapper to modify the original layer. Normally, every automapper creates a copy of the layer before each run. Tests are running on the original layer, but the copy is modified. After the run, original layer is replaced with the automapped copy.<br/>
 <br/>
 I don't expect you to understand this, but worry not, you will soon see how it affects the rules. This will hopefully help you to understand the concept behind this switch.
 
