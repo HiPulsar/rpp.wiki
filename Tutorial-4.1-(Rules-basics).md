@@ -54,10 +54,19 @@ Insert(1, 2, 3).Chance(40, 80, 80); // <- results in 20% for 1, 40% for 2 and 3
 ```
 All of the functions mentioned above can be freely combined and swapped around, with an exception for `Insert()`:
 ```cpp
-Insert(1, 2, 3).Chance(10).NoDefaultRule();
-Insert(1, 2, 3).NoDefaultRule().Chance(10);
+Insert(1, 2, 3).Chance(10).NoDefaultPosRule();
+Insert(1, 2, 3).NoDefaultPosRule().Chance(10);
 ```
-Both of these generate the same rule.
+Both of these generate the same rule.<br/>
+<br/>
+Important thing to note is that when we insert more tiles, everything including tests, chance and no default test, applies to each tile we're inserting.<br/>
+For example:
+```cpp
+Insert(1, 2, 3).If(
+    IndexAt([0, 0]).IsFull()
+).Chance(10).NoDefaultPosRule();
+```
+Will generate 3 separate rules for tiles `1`, `2` and `3`. They will all share the same test, probability and default test won't be created for any of them.
 
 ## Tests
 Now that we have the optional things out of the way, let's focus on the most important part of every rule, which is `If()`. This is where we're gonna be writing all of our tests. Tests are created using `IndexAt()` and it looks like this:
@@ -86,10 +95,3 @@ and IndexAt([0, 0]).IsNot(5.V)
 But in the end, it's up to your preference.<br/>
 r++ provides plenty of such tests, for almost everything you will ever need. We'll talk about them more in the next part.<br/>
 <br/>
-Important thing to note is that when we insert more tiles, everything including tests, chance and no default test applies to each tile we're inserting. For example:
-```cpp
-Insert(1, 2, 3).If(
-    IndexAt([0, 0]).Is(5).IsNot(5.V)
-).Chance(10);
-```
-Will generate 3 separate rules for tiles `1`, `2` and `3`. They will all share the same test and probability.
