@@ -30,7 +30,7 @@ Insert(1).If(
     IndexAt([0, 0]).IsFull()
 );
 ```
-We can prevent r++ from creating this rule by writing:
+We can prevent r++ from creating this test by writing:
 ```cpp
 Insert(1).NoDefaultPosRule();
 ```
