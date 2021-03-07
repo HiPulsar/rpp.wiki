@@ -8,10 +8,17 @@ Insert(green).If(
     IndexAt([0, 0]).Is(red, blue)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/is.gif?raw=true)
 
 ## IsNot
-todo...
+Tests whether the tile is not any of the given tiles. We can check any amount of indices.<br/>
+Example:
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsNot(red, blue)
+);
+```
+
 
 ## IsEmpty
 todo...
