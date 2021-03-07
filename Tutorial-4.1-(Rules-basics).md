@@ -43,7 +43,7 @@ In r++ there are 2 methods supported. We can either uniformly distribute the til
 Insert(1, 2, 3).Roll(); // <- uniform distribution
 Insert(1, 2, 3).Chance(1, 30, 69); // <- 1% for 1, 30% for 2, 69% for 3
 ```
-Important thing to note, is that you can give any amount of values to `Chance()` and they don't necessarily need to add up to `100`. In case when they exceed `100`, they will be normalized. Also if you give it less values than the tiles, it will keep rolling back to the beginning of the list. Here's an example:
+Important thing to note, is that you can give any amount of values to `Chance()` and they don't necessarily need to add up to `100`. In case they exceed `100`, they will be normalized. Also if you give it less values than the tiles, it will keep rolling back to the beginning of the list. Here's an example:
 ```cpp
 // less values
 Insert(1, 2, 3).Chance(10); // <- 10% for 1, 2 and 3
