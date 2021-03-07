@@ -59,8 +59,7 @@ Insert(1, 2, 3).NoDefaultPosRule().Chance(10);
 ```
 Both of these generate the same rule.<br/>
 <br/>
-Important thing to note is that when we insert more tiles, everything including tests, chance and no default test, applies to each tile we're inserting.<br/>
-For example:
+Important thing to note is that when we insert more tiles, everything including tests, chance and no default test, applies to each tile we're inserting. For example:
 ```cpp
 Insert(1, 2, 3).If(
     IndexAt([0, 0]).IsFull()
