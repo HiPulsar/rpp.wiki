@@ -56,10 +56,10 @@ int tile:VHR = 1.VHR;
 We can use this in pretty much any scenario:
 ```cpp
 int tile = 1;
-tile = tile.V; // tile is now 1.V
-tile = [1, 0].VH; // tile is now 1.VH
+tile = tile.V; // <- tile is now 1.V
+tile = [1, 0].VH; // <- tile is now 1.VH
 
-range tiles = 1_9.VHR; // tiles from 1 to 9 with VHR rotation
+range tiles = 1_9.VHR; // <- tiles from 1 to 9 with VHR rotation
 ```
 
 ## Example
