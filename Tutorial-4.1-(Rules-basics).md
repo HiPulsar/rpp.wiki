@@ -52,7 +52,7 @@ Insert(1, 2, 3, 4, 5).Chance(5, 10); // <- 5% for 1, 10% for 2, 5% for 3, 10% fo
 // values exceeding 100
 Insert(1, 2, 3).Chance(40, 80, 80); // <- results in 20% for 1, 40% for 2 and 3
 ```
-All of the functions mentioned above can be freely combined and swapped around, with an exception for `Insert`. For example:
+All of the functions mentioned above can be freely combined and swapped around, with an exception for `Insert()`:
 ```cpp
 Insert(1, 2, 3).Chance(10).NoDefaultRule();
 Insert(1, 2, 3).NoDefaultRule().Chance(10);
@@ -60,4 +60,37 @@ Insert(1, 2, 3).NoDefaultRule().Chance(10);
 Both of these generate the same rule.
 
 ## Tests
-Now that we have optional things out of the way, let's focus on the most important part of rules, which is `If`. This is where we're gonna be writing all of our tests.
+Now that we have the optional things out of the way, let's focus on the most important part of every rule, which is `If()`. This is where we're gonna be writing all of our tests. Tests are created using `IndexAt()` and it looks like this:
+```cpp
+Insert(1).If(
+    IndexAt([0, 0]).Is(5).IsNot(5.V)
+);
+```
+Here the automapper will test, whether a tile at position `[0, 0]` is `5` and not `5.V`. This test will be run for every tile on the map.
+> Note: `IndexAt()` can only be used inside `If()` and you can write as many of them as you want. They are separated with either `,` or `and`.
+
+We could also write this rule like this:
+```cpp
+Insert(1).If(
+    IndexAt([0, 0]).Is(5),
+    IndexAt([0, 0]).IsNot(5.V)
+);
+```
+Or even like:
+```cpp
+Insert(1).If(
+    IndexAt([0, 0]).Is(5)
+and IndexAt([0, 0]).IsNot(5.V)
+);
+```
+But in the end, it's up to your preference.<br/>
+r++ provides plenty of such tests, for almost everything you will ever need. We'll talk about them more in the next part.<br/>
+<br/>
+Important thing to note is that when we insert more tiles, everything including tests, chance and no default test applies to each tile we're inserting. For example:
+```cpp
+Insert(1, 2, 3).If(
+    IndexAt([0, 0]).Is(5)
+and IndexAt([0, 0]).IsNot(5.V)
+).Chance(10);
+```
+This will generate 3 separate rules for tiles `1`, `2` and `3`. They will all share the same test and probability.
