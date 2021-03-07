@@ -74,10 +74,11 @@ Insert(1).If(
     IndexAt([0, 0]).Is(5).IsNot(5.V)
 );
 ```
-Here the automapper will test, whether a tile at position `[0, 0]` is `5`, no matter its rotation. Then it will test, whether it's not `5` with `V` rotation. Therefore every tile `5`, except for the ones with `V` rotation, will be replaced. This test will be run for every tile on the map.
-> Note: `IndexAt()` can only be used inside `If()` and you can write as many of them as you want. They are separated with either `,` or `and`.
-
-We could also write this rule like this:
+Here the automapper will test, whether a tile at position `[0, 0]` is `5`, no matter its rotation. Then it will test, whether it's not `5` with `V` rotation. Therefore every tile `5`, except for the ones with `V` rotation, will be replaced. This test will be run for every tile on the map.<br/>
+<br/>
+Positions given to `IndexAt()` are relative to the automapped tile. What does this mean? Imagine you pick a random tile on the map. Position `[0, 0]` refers to that tile, `[-1, 0]` refers to the tile on the left, `[1, 0]` refers to the tile on the right, and so on.<br/>
+<br/>
+`IndexAt()` should only be used inside `If()`. You can write as many of them as you want. They are separated with either `,` or `and`. We could write the above rule like this:
 ```cpp
 Insert(1).If(
     IndexAt([0, 0]).Is(5),
@@ -92,5 +93,5 @@ and IndexAt([0, 0]).IsNot(5.V)
 );
 ```
 But in the end, it's up to your preference.<br/>
-r++ provides plenty of such tests, for almost everything you will ever need. We'll talk about them more in the next part.<br/>
 <br/>
+r++ provides plenty of such tests, for almost everything you will ever need. We'll talk about them more in the next part.
