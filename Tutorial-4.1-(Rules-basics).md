@@ -66,7 +66,7 @@ Insert(1).If(
     IndexAt([0, 0]).Is(5).IsNot(5.V)
 );
 ```
-Here the automapper will test, whether a tile at position `[0, 0]` is `5`, no matter its rotation. Then it will test, whether it's not `5` with `V` rotation. Therefore every tile `5` except for the ones with `V` rotation will be replaced. This test will be run for every tile on the map.
+Here the automapper will test, whether a tile at position `[0, 0]` is `5`, no matter its rotation. Then it will test, whether it's not `5` with `V` rotation. Therefore every tile `5`, except for the ones with `V` rotation, will be replaced. This test will be run for every tile on the map.
 > Note: `IndexAt()` can only be used inside `If()` and you can write as many of them as you want. They are separated with either `,` or `and`.
 
 We could also write this rule like this:
