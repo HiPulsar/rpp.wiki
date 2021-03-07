@@ -93,4 +93,4 @@ Insert(1, 2, 3).If(
 and IndexAt([0, 0]).IsNot(5.V)
 ).Chance(10);
 ```
-This will generate 3 separate rules for tiles `1`, `2` and `3`. They will all share the same test and probability.
+Will generate 3 separate rules for tiles `1`, `2` and `3`. They will all share the same test and probability.
