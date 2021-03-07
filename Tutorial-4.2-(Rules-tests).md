@@ -16,7 +16,6 @@ I don't expect you to understand this, but worry not, you will soon see how it a
 
 ## Is
 Tests whether the tile is one of the given tiles. We can give any amount of indices to `Is()`.<br/>
-<br/>
 Example:
 ```cpp
 Insert(green).If(
