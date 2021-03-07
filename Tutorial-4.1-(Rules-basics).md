@@ -89,8 +89,7 @@ r++ provides plenty of such tests, for almost everything you will ever need. We'
 Important thing to note is that when we insert more tiles, everything including tests, chance and no default test applies to each tile we're inserting. For example:
 ```cpp
 Insert(1, 2, 3).If(
-    IndexAt([0, 0]).Is(5)
-and IndexAt([0, 0]).IsNot(5.V)
+    IndexAt([0, 0]).Is(5).IsNot(5.V)
 ).Chance(10);
 ```
 Will generate 3 separate rules for tiles `1`, `2` and `3`. They will all share the same test and probability.
