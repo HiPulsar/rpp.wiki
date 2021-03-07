@@ -15,7 +15,7 @@ Ok so, what does it do? In short, it tells the automapper to modify the original
 I don't expect you to understand this, but worry not, you will soon see how it affects the rules. This will hopefully help you to understand the concept behind this switch.
 
 ## Is
-Tests whether the tile is one of the given tiles. We can give any amount of indices to `Is()`.<br/>
+Tests whether the tile is one of the given tiles. We can check any amount of indices.<br/>
 Example:
 ```cpp
 Insert(green).If(
