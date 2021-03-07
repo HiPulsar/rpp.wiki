@@ -18,15 +18,27 @@ Insert(green).If(
     IndexAt([0, 0]).IsNot(red, blue)
 );
 ```
-
+todo...
 
 ## IsEmpty
+Tests whether the tile is an empty tile.
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsEmpty()
+);
+```
 todo...
 
 ## IsEmptyAt
 todo...
 
 ## IsFull
+Tests whether the tile is a non empty tile.
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsFull()
+);
+```
 todo...
 
 ## IsFullAt
