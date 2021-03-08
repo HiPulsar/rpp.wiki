@@ -175,7 +175,9 @@ Insert(green).If(
 todo...
 
 ## Combining border tests
-We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some more extreme cases. For example, if we want to test for an **I** shape, we will see that it's a combination of 2 walls.<br/>
+We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some more extreme cases.<br/>
+<br/>
+If we want to test for an **I** shape, we will see that it's a combination of 2 walls.<br/>
 Example:
 ```cpp
 Insert(green).If(
