@@ -109,13 +109,13 @@ Tests whether the tile is on the edge of the map. We can choose 1 out of 8 edges
 Example:
 ```cpp
 Insert(green).If(
-    IndexAt([0, 0]).IsEdge(top)
+    IndexAt([0, 0]).IsEdge(topLeft)
 ).NoDefaultPosRule();
 ```
 todo...
 
 ## IsNotEdge
-Tests whether the tile is not on any of the given edges of the map. We can choose from 8 edges and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+Tests whether the tile is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`.<br/>
 Example:
 ```cpp
 Insert(green).If(
