@@ -292,6 +292,7 @@ Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
     IndexAt([0, 0]).Is(dirt).IsNotNextTo(this).IsNotEdge(top, right, bottom, left)
 ).Chance(0.4);
 ```
+Now our automapper is ready.
 
 ## Full code
 ```cpp
