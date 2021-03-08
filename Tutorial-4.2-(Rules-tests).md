@@ -89,10 +89,10 @@ Tests whether the tile is outside of the map boundaries.<br/>
 Example:
 ```cpp
 Insert(green).If(
-    IndexAt([-1, -1]).IsOut()
+    IndexAt([0, -1]).IsOut()
 ).NoDefaultPosRule();
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isout.gif?raw=true)
 
 ## IsNotOut
 Tests whether the tile is not outside of the map boundaries.<br/>
@@ -102,7 +102,7 @@ Insert(green).If(
     IndexAt([0, -1]).IsNotOut()
 ).NoDefaultPosRule();
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnotout.gif?raw=true)
 
 ## IsEdge
 Tests whether the tile is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
