@@ -112,7 +112,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsEdge(topLeft)
 ).NoDefaultPosRule();
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isedge.gif?raw=true)todo...
 
 ## IsNotEdge
 Tests whether the tile is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`.<br/>
@@ -122,7 +122,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNotEdge(top, left)
 ).NoDefaultPosRule();
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnotedge.gif?raw=true)todo...
 
 ## IsNextTo
 Tests whether the tile is adjacent to one of the given tiles. Diagonals aren't included.<br/>
@@ -132,7 +132,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNextTo(red, blue)
 );
 ```
-todo...<br/>
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnextto.gif?raw=true)todo...<br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```cpp
 Insert(green, blue, red).If(
@@ -154,7 +154,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNotNextTo(red, blue)
 );
 ```
-todo...<br/>
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnotnextto.gif?raw=true)todo...<br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```cpp
 Insert(green, blue, red).If(
@@ -176,7 +176,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsWall(top)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/iswall.gif?raw=true)todo...
 
 ## IsOuterCorner
 Tests whether the tile is an outer corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.<br/>
@@ -186,7 +186,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(topLeft)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isoutercorner.gif?raw=true)todo...
 
 ## IsInnerCorner
 Tests whether the tile is an inner corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.<br/>
@@ -196,7 +196,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsInnerCorner(topLeft)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isinnercorner.gif?raw=true)todo...
 
 ## Combining border tests
 We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some more extreme cases.<br/>
@@ -207,21 +207,21 @@ Insert(green).If(
     IndexAt([0, 0]).IsWall(left, right)
 );
 ```
-todo...<br/>
+![](https://github.com/Aerll/rpp/blob/master/wiki/border1.gif?raw=true)todo...<br/>
 If we want to test for a corner of an **L** shape, we will see that it's a combination of an inner corner and outer corner:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(bottomLeft).IsInnerCorner(topRight)
 );
 ```
-todo...<br/>
+![](https://github.com/Aerll/rpp/blob/master/wiki/border2.gif?raw=true)todo...<br/>
 If we want to test a connection point of a **T** shape, we will see that it's a combination of a wall and 2 inner corners:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsWall(top).IsInnerCorner(bottomLeft, bottomRight)
 );
 ```
-todo...<br/>
+![](https://github.com/Aerll/rpp/blob/master/wiki/border3.gif?raw=true)todo...<br/>
 
 ## Example
 This time we will write an automapper for **grass_main**. Our goal is to create a grass border, filled with dirt and some random bones. We will start by creating all of the variables, that we will be using:
