@@ -1,4 +1,4 @@
-In this part we will go through all of the tests available in r++ for indices. You'll also learn about another switch and how it affects the automapper.
+In this part we will go through all of the tests available in r++ for indices and finish it off with an example, that utilizes some of them.
 
 ## Is
 Tests whether the tile is one of the given tiles. We can check any amount of indices.<br/>
@@ -45,7 +45,8 @@ Insert(red).If(IndexAt([-1, 0]).IsNot(red));
 ```
 
 ## IsEmpty
-Tests whether the tile is empty.
+Tests whether the tile is empty.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsEmpty()
@@ -54,7 +55,8 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/master/wiki/isempty.gif?raw=true)<br/>
 
 ## IsEmptyAt
-Tests whether the tiles around are empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
+Tests whether the tiles around are empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsEmptyAt(top, left, bottomRight)
@@ -63,7 +65,8 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/master/wiki/isemptyat.gif?raw=true)<br/>
 
 ## IsFull
-Tests whether the tile is not empty.
+Tests whether the tile is not empty.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsFull()
@@ -72,7 +75,8 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/master/wiki/isfull.gif?raw=true)
 
 ## IsFullAt
-Tests whether the tiles around are not empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
+Tests whether the tiles around are not empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsFullAt(top, left, bottomRight)
@@ -81,7 +85,8 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/master/wiki/isfullat.gif?raw=true)
 
 ## IsOut
-Tests whether the tile is outside of the map boundaries.
+Tests whether the tile is outside of the map boundaries.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([-1, -1]).IsOut()
@@ -90,7 +95,8 @@ Insert(green).If(
 todo...
 
 ## IsNotOut
-Tests whether the tile is not outside of the map boundaries.
+Tests whether the tile is not outside of the map boundaries.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, -1]).IsNotOut()
@@ -99,7 +105,8 @@ Insert(green).If(
 todo...
 
 ## IsEdge
-Tests whether the tile is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
+Tests whether the tile is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsEdge(top)
@@ -108,7 +115,8 @@ Insert(green).If(
 todo...
 
 ## IsNotEdge
-Tests whether the tile is not on any of the given edges of the map. We can choose out of 8 edges and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
+Tests whether the tile is not on any of the given edges of the map. We can choose out of 8 edges and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsNotEdge(top, left, bottomRight)
@@ -117,7 +125,8 @@ Insert(green).If(
 todo...
 
 ## IsNextTo
-Tests whether the tile is adjacent to one of the given tiles. Diagonals aren't included.
+Tests whether the tile is adjacent to one of the given tiles. Diagonals aren't included.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsNextTo(red, blue)
@@ -126,7 +135,8 @@ Insert(green).If(
 todo...
 
 ## IsNotNextTo
-Tests whether the tile is not adjacent to any of the given tiles. Diagonals aren't included.
+Tests whether the tile is not adjacent to any of the given tiles. Diagonals aren't included.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsNotNextTo(red, blue)
@@ -135,7 +145,8 @@ Insert(green).If(
 todo...
 
 ## IsWall
-Tests whether the tile is a wall. We can choose out of 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner()` and `IsInnerCorner()`.
+Tests whether the tile is a wall. We can choose out of 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner()` and `IsInnerCorner()`.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsWall(top)
@@ -144,7 +155,8 @@ Insert(green).If(
 todo...
 
 ## IsOuterCorner
-Tests whether the tile is an outer corner. We can choose out of 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.
+Tests whether the tile is an outer corner. We can choose out of 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(topLeft)
@@ -153,10 +165,35 @@ Insert(green).If(
 todo...
 
 ## IsInnerCorner
-Tests whether the tile is an inner corner. We can choose out of 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.
+Tests whether the tile is an inner corner. We can choose out of 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.<br/>
+Example:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsInnerCorner(topLeft)
 );
 ```
 todo...
+
+## Combining border tests
+We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some more extreme cases. For example, if we want to test for an **I** shape, we will see that it's a combination of 2 walls.<br/>
+Example:
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsWall(left, right)
+);
+```
+todo...<br/>
+If we want to test for a corner of an **L** shape, we will see that it's a combination of an inner corner and outer corner.<br/>
+Example:
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsOuterCorner(bottomLeft).IsInnerCorner(topRight)
+);
+```
+If we want to test a connection point of a **T** shape, we will see that it's a combination of a wall and 2 inner corners.<br/>
+Example:
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsWall(top).IsInnerCorner(bottomLeft, bottomRight)
+);
+```
