@@ -65,7 +65,13 @@ Insert(1, 2, 3).If(
     IndexAt([0, 0]).IsFull()
 ).Chance(10).NoDefaultPosRule();
 ```
-Will generate 3 separate rules for tiles `1`, `2` and `3`. They will all share the same test, probability and default test won't be created for any of them.
+Will generate 3 separate rules for tiles `1`, `2` and `3`. They will all share the same test, probability and default test won't be created for any of them.<br/>
+<br/>
+Another thing we can do, is we can simply insert a tile at a specific position:
+```cpp
+Insert(1).At([0, 5]);
+```
+This will generate a special test, which places tile `1` at position `[0, 5]`. Keep in mind, that it can't be combined with other tests. They will simply be ignored.
 
 ## Tests
 Now that we have the optional things out of the way, let's focus on the most important part of every rule, which is `If()`. This is where we're gonna be writing all of our tests. Tests are created using `IndexAt()` and it looks like this:
