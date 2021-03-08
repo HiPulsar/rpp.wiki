@@ -18,10 +18,10 @@ Insert(green).If(
     IndexAt([0, 0]).IsNot(red, blue)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnot.gif?raw=true)
 
 ## IsEmpty
-Tests whether the tile is an empty tile.
+Tests whether the tile is empty.
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsEmpty()
@@ -30,10 +30,16 @@ Insert(green).If(
 todo...
 
 ## IsEmptyAt
+Tests whether the tiles around are empty. We can choose out of 8 orientations: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsEmptyAt(top, left, bottomRight)
+);
+```
 todo...
 
 ## IsFull
-Tests whether the tile is a non empty tile.
+Tests whether the tile is not empty.
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsFull()
@@ -42,9 +48,16 @@ Insert(green).If(
 todo...
 
 ## IsFullAt
+Tests whether the tiles around are not empty. We can choose out of 8 orientations: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsFullAt(top, left, bottomRight)
+);
+```
 todo...
 
 ## IsOut
+Tests whether the tile is outside of the map boundaries.
 todo...
 
 ## IsNotOut
