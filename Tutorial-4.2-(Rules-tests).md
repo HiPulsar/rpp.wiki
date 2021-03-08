@@ -190,6 +190,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(bottomLeft).IsInnerCorner(topRight)
 );
 ```
+todo...<br/>
 If we want to test a connection point of a **T** shape, we will see that it's a combination of a wall and 2 inner corners.<br/>
 Example:
 ```cpp
@@ -197,3 +198,4 @@ Insert(green).If(
     IndexAt([0, 0]).IsWall(top).IsInnerCorner(bottomLeft, bottomRight)
 );
 ```
+todo...<br/>
