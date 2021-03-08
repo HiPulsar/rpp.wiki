@@ -239,6 +239,7 @@ Insert(green).If(
 );
 ```
 ![](https://github.com/Aerll/rpp/blob/master/wiki/42_border3.gif?raw=true)<br/>
+And so on.
 
 ## Example
 This time we will write an automapper for **grass_main**. Our goal is to create a grass border, filled with dirt and some random bones. We will start by creating all of the variables, that we will be using:
