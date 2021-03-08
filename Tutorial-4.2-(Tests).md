@@ -132,7 +132,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNextTo(red, blue)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/isnextto.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnextto.gif?raw=true)<br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```cpp
 Insert(green, blue, red).If(
@@ -154,7 +154,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNotNextTo(red, blue)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/isnotnextto.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnotnextto.gif?raw=true)<br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```cpp
 Insert(green, blue, red).If(
