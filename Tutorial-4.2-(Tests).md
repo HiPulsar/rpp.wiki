@@ -112,7 +112,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsEdge(topLeft)
 ).NoDefaultPosRule();
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/isedge.gif?raw=true)todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isedge.gif?raw=true)
 
 ## IsNotEdge
 Tests whether the tile is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`.<br/>
@@ -122,7 +122,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNotEdge(top, left)
 ).NoDefaultPosRule();
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/isnotedge.gif?raw=true)todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnotedge.gif?raw=true)
 
 ## IsNextTo
 Tests whether the tile is adjacent to one of the given tiles. Diagonals aren't included.<br/>
