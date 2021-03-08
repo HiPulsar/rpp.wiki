@@ -135,26 +135,28 @@ Insert(green).If(
 todo...
 
 ## IsWall
+Tests whether the tile is a wall. We can choose out of 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner()` and `IsInnerCorner()`.
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsWall(top)
+);
+```
 todo...
 
 ## IsOuterCorner
+Tests whether the tile is an outer corner. We can choose out of 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsOuterCorner(topLeft)
+);
+```
 todo...
 
 ## IsInnerCorner
-todo...
-
-## Overriding layer
-This is the last switch, that we haven't talked about yet. It looks like this:
+Tests whether the tile is an inner corner. We can choose out of 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.
 ```cpp
-OverrideLayer();
+Insert(green).If(
+    IndexAt([0, 0]).IsInnerCorner(topLeft)
+);
 ```
-This switch is used for runs, therefore if we want to use it, we need to do so after creating a new run:
-```cpp
-NewRun();
-OverrideLayer();
-```
-Ok so, what does it do? In short, it tells the automapper to modify the original layer. Normally, every automapper creates a copy of the layer before each run. Tests are running on the original layer, but the copy is modified. After the run, original layer is replaced with the automapped copy.<br/>
-<br/>
-I don't expect you to understand this, but worry not, we'll now try some examples, to see how the automapper behaves with and without overriding switch.
-
 todo...
