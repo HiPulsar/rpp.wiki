@@ -198,3 +198,7 @@ Insert(green).If(
 );
 ```
 todo...<br/>
+
+## Example
+
+## Full code
