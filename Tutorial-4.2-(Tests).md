@@ -224,7 +224,7 @@ Insert(green).If(
 todo...<br/>
 
 ## Example
-This time we will write an automapper for **grass_main**. Our goal is to create a grass border, filled with dirt and some random bones. We will start by creating all of the variables that we will be using:
+This time we will write an automapper for **grass_main**. Our goal is to create a grass border, filled with dirt and some random bones. We will start by creating all of the variables, that we will be using:
 ```cpp
 int dirt   = 1;
 int bone:1 = 2;
@@ -250,22 +250,21 @@ int inner:bottomLeft  = 51;
 ```
 Then we create a new automapper and a new run.<br/>
 <br/>
-First thing we need to consider, is that the map can contain anything, when we automap it. In our case, it is important to prepare the map beforehand, as otherwise, we could end up with a buggy mess. Therefore, before doing anything, let's make sure, that we always have the same starting point:
+First thing we need to consider, is that the map can contain anything when we're automapping it. In our case, it is important to prepare the map beforehand, as otherwise, we could end up with a buggy mess. Therefore, before doing anything, let's make sure, that we always have the same starting point:
 ```cpp
 Insert(dirt);
 ```
 By doing this, we can now safely say the map is always made out of dirt.<br/>
 <br/>
-Now we can create grass borders. Having variables with meaningful names will help us a lot here. First we create walls:
+Now we can create grass borders. Having variables with meaningful names will help us a lot here. I will just show you one of each, because the full code is kinda long:
 ```cpp
 Insert(wall:top).If(IndexAt([0, 0]).IsWall(top));
-Insert(wall:right).If(IndexAt([0, 0]).IsWall(right));
-Insert(wall:bottom).If(IndexAt([0, 0]).IsWall(bottom));
-Insert(wall:left).If(IndexAt([0, 0]).IsWall(left));
+Insert(outer:topLeft).If(IndexAt([0, 0]).IsOuterCorner(topLeft));
+Insert(inner:topLeft).If(IndexAt([0, 0]).IsInnerCorner(topLeft));
 ```
-As you can see it's pretty straightforward. In worst case scenario, you could get some value wrong, but even then it's very simple to fix. Next, we will do a similar thing, for outer and inner corners and that will summarize the first run.<br/>
+As you can see it's pretty straightforward. In worst case scenario, you could get some value wrong, but even then it's very simple to fix. And that will summarize the first run.<br/>
 <br/>
-Our last step is to randomize some bones. For that we will create a new run and use a new switch:
+Our last step is to randomize some bones. For that we will create another run and use a new switch:
 ```cpp
 OverrideLayer();
 ```
