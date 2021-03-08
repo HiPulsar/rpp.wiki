@@ -2,6 +2,7 @@ In this part we will go through all of the tests available in r++ for indices an
 
 ## Is
 Tests whether the tile is one of the given tiles. We can check any amount of indices.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -24,6 +25,7 @@ Insert(red).If(IndexAt([-1, 0]).Is(red));
 
 ## IsNot
 Tests whether the tile is not any of the given tiles. We can check any amount of indices.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -46,6 +48,7 @@ Insert(red).If(IndexAt([-1, 0]).IsNot(red));
 
 ## IsEmpty
 Tests whether the tile is empty.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -56,6 +59,7 @@ Insert(green).If(
 
 ## IsEmptyAt
 Tests whether the tiles around are empty. We can choose from 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -66,6 +70,7 @@ Insert(green).If(
 
 ## IsFull
 Tests whether the tile is not empty.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -76,6 +81,7 @@ Insert(green).If(
 
 ## IsFullAt
 Tests whether the tiles around are not empty. We can choose from 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -86,6 +92,7 @@ Insert(green).If(
 
 ## IsOut
 Tests whether the tile is outside of the map boundaries.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -96,6 +103,7 @@ Insert(green).If(
 
 ## IsNotOut
 Tests whether the tile is not outside of the map boundaries.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -106,6 +114,7 @@ Insert(green).If(
 
 ## IsEdge
 Tests whether the tile is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -116,6 +125,7 @@ Insert(green).If(
 
 ## IsNotEdge
 Tests whether the tile is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -126,6 +136,7 @@ Insert(green).If(
 
 ## IsNextTo
 Tests whether the tile is adjacent to one of the given tiles. Diagonals aren't included.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -133,6 +144,7 @@ Insert(green).If(
 );
 ```
 ![](https://github.com/Aerll/rpp/blob/master/wiki/42_isnextto.gif?raw=true)<br/>
+<br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```cpp
 Insert(green, blue, red).If(
@@ -148,6 +160,7 @@ Insert(red).If(IndexAt([0, 0]).IsNextTo(red));
 
 ## IsNotNextTo
 Tests whether the tile is not adjacent to any of the given tiles. Diagonals aren't included.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -155,6 +168,7 @@ Insert(green).If(
 );
 ```
 ![](https://github.com/Aerll/rpp/blob/master/wiki/42_isnotnextto.gif?raw=true)<br/>
+<br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```cpp
 Insert(green, blue, red).If(
@@ -170,6 +184,7 @@ Insert(red).If(IndexAt([0, 0]).IsNotNextTo(red));
 
 ## IsWall
 Tests whether the tile is a wall. We can choose from 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner()` and `IsInnerCorner()`.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -180,6 +195,7 @@ Insert(green).If(
 
 ## IsOuterCorner
 Tests whether the tile is an outer corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -190,6 +206,7 @@ Insert(green).If(
 
 ## IsInnerCorner
 Tests whether the tile is an inner corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.<br/>
+<br/>
 Example:
 ```cpp
 Insert(green).If(
