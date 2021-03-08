@@ -69,7 +69,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsFull()
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isfull.gif?raw=true)
 
 ## IsFullAt
 Tests whether the tiles around are not empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
@@ -78,7 +78,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsFullAt(top, left, bottomRight)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isfullat.gif?raw=true)
 
 ## IsOut
 Tests whether the tile is outside of the map boundaries.
