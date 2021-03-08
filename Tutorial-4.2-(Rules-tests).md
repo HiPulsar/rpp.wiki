@@ -177,24 +177,21 @@ todo...
 ## Combining border tests
 We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some more extreme cases.<br/>
 <br/>
-If we want to test for an **I** shape, we will see that it's a combination of 2 walls.<br/>
-Example:
+If we want to test for an **I** shape, we will see that it's a combination of 2 walls:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsWall(left, right)
 );
 ```
 todo...<br/>
-If we want to test for a corner of an **L** shape, we will see that it's a combination of an inner corner and outer corner.<br/>
-Example:
+If we want to test for a corner of an **L** shape, we will see that it's a combination of an inner corner and outer corner:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(bottomLeft).IsInnerCorner(topRight)
 );
 ```
 todo...<br/>
-If we want to test a connection point of a **T** shape, we will see that it's a combination of a wall and 2 inner corners.<br/>
-Example:
+If we want to test a connection point of a **T** shape, we will see that it's a combination of a wall and 2 inner corners:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsWall(top).IsInnerCorner(bottomLeft, bottomRight)
