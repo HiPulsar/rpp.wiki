@@ -262,7 +262,7 @@ Insert(wall:top).If(IndexAt([0, 0]).IsWall(top));
 Insert(outer:topLeft).If(IndexAt([0, 0]).IsOuterCorner(topLeft));
 Insert(inner:topLeft).If(IndexAt([0, 0]).IsInnerCorner(topLeft));
 ```
-As you can see it's pretty straightforward. In worst case scenario, you could get some value wrong, but even then it's very simple to fix. And that will summarize the first run.<br/>
+As you can see it's pretty straightforward. In worst case scenario, you could get some value wrong, but even then it's very simple to fix. That will summarize the first run.<br/>
 <br/>
 Our last step is to randomize some bones. For that we will create another run and use a new switch:
 ```cpp
@@ -276,7 +276,7 @@ Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
     IndexAt([0, 0]).Is(dirt)
 ).Chance(0.4);
 ```
-Here probability is up to you. `0.4` gives very nice results in my opinion, so I will use this value.<br/>
+Here probability is up to you. In my opinion `0.4` gives very nice results, so I will use this value.<br/>
 <br/>
 One could say we're done, automapper is working and it's ready for shipping. However, it can be better. One thing I don't like, is that it can place the same bone next to each other. This doesn't look too well and we can prevent this very easily, by simply adding another test:
 ```cpp
@@ -286,7 +286,7 @@ Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
 ```
 Now there will be no duplicates.<br/>
 <br/>
-Another thing is even worse and happens more often. When the automapper places bones on the edge of the map, they will be duplicated infinitely beyond that point. We can get rid of this problem very easily, by adding yet another test:
+Another thing is even worse and happens more often. What could be worse than duplicates? Well... infinitely many of them. When the automapper places bones on the edge of the map, they will be duplicated infinitely beyond that point. This results in a very unpleasant view. We can get rid of this very easily, by adding yet another test:
 ```cpp
 Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
     IndexAt([0, 0]).Is(dirt).IsNotNextTo(this).IsNotEdge(top, right, bottom, left)
