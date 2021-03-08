@@ -132,7 +132,19 @@ Insert(green).If(
     IndexAt([0, 0]).IsNextTo(red, blue)
 );
 ```
-todo...
+todo...<br/>
+We can also use a special value `this`, which refers to each tile given to `Insert`:
+```cpp
+Insert(green, blue, red).If(
+    IndexAt([0, 0]).IsNextTo(this)
+);
+```
+This line is an equivalent of:
+```cpp
+Insert(green).If(IndexAt([0, 0]).IsNextTo(green));
+Insert(blue).If(IndexAt([0, 0]).IsNextTo(blue));
+Insert(red).If(IndexAt([0, 0]).IsNextTo(red));
+```
 
 ## IsNotNextTo
 Tests whether the tile is not adjacent to any of the given tiles. Diagonals aren't included.<br/>
@@ -142,7 +154,19 @@ Insert(green).If(
     IndexAt([0, 0]).IsNotNextTo(red, blue)
 );
 ```
-todo...
+todo...<br/>
+We can also use a special value `this`, which refers to each tile given to `Insert`:
+```cpp
+Insert(green, blue, red).If(
+    IndexAt([0, 0]).IsNotNextTo(this)
+);
+```
+This line is an equivalent of:
+```cpp
+Insert(green).If(IndexAt([0, 0]).IsNotNextTo(green));
+Insert(blue).If(IndexAt([0, 0]).IsNotNextTo(blue));
+Insert(red).If(IndexAt([0, 0]).IsNotNextTo(red));
+```
 
 ## IsWall
 Tests whether the tile is a wall. We can choose from 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner()` and `IsInnerCorner()`.<br/>
@@ -200,5 +224,133 @@ Insert(green).If(
 todo...<br/>
 
 ## Example
+This time we will write an automapper for **grass_main**. Our goal is to create a grass border, filled with dirt and some random bones. We will start by creating all of the variables that we will be using:
+```cpp
+int dirt   = 1;
+int bone:1 = 2;
+int bone:2 = 3;
+int bone:3 = 66;
+int bone:4 = 67;
+int bone:5 = 68;
+
+int wall:top    = 16;
+int wall:right  = 17;
+int wall:bottom = 18;
+int wall:left   = 19;
+
+int outer:topLeft     = 32;
+int outer:topRight    = 33;
+int outer:bottomRight = 34;
+int outer:bottomLeft  = 35;
+
+int inner:topLeft     = 48;
+int inner:topRight    = 49;
+int inner:bottomRight = 50;
+int inner:bottomLeft  = 51;
+```
+Then we create a new automapper and a new run.<br/>
+<br/>
+First thing we need to consider, is that the map can contain anything, when we automap it. In our case, it is important to prepare the map beforehand, as otherwise, we could end up with a buggy mess. Therefore, before doing anything, let's make sure, that we always have the same starting point:
+```cpp
+Insert(dirt);
+```
+By doing this, we can now safely say the map is always made out of dirt.<br/>
+<br/>
+Now we can create grass borders. Having variables with meaningful names will help us a lot here. First we create walls:
+```cpp
+Insert(wall:top).If(IndexAt([0, 0]).IsWall(top));
+Insert(wall:right).If(IndexAt([0, 0]).IsWall(right));
+Insert(wall:bottom).If(IndexAt([0, 0]).IsWall(bottom));
+Insert(wall:left).If(IndexAt([0, 0]).IsWall(left));
+```
+As you can see it's pretty straightforward. In worst case scenario, you could get some value wrong, but even then it's very simple to fix. Next we will do similar thing for outer and inner corners and we're done with our first run.<br/>
+<br/>
+Our last step is to randomize some bones. For that we will create a new run and use a new switch:
+```cpp
+OverrideLayer();
+```
+We will talk about it in detail, in the next tutorial. For now just trust me, it has to be this way.<br/>
+<br/>
+So now let's think about how exactly do we go about randomizing bones. First thing to notice, is that the bones, should only be placed on top of the dirt. Let's write our rule then:
+```cpp
+Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
+    IndexAt([0, 0]).Is(dirt)
+).Chance(0.4);
+```
+Here probability is up to you. This one gives very nice results in my opinion.<br/>
+<br/>
+One could say we're done, automapper is working and it's ready for shipping. However, it can be better. One thing I don't like, is that it can place the same bone next to each other. We can prevent this, by adding another test:
+```cpp
+Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
+    IndexAt([0, 0]).Is(dirt).IsNotNextTo(this)
+).Chance(0.4);
+```
+Another thing is even worse and happens more often. When the automapper places bones on the edge of the map, they will be duplicated infinitely beyond that point. We can get rid of this problem very easily, by adding yet another test:
+```cpp
+Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
+    IndexAt([0, 0]).Is(dirt).IsNotNextTo(this).IsNotEdge(top, right, bottom, left)
+).Chance(0.4);
+```
+This gives very nice results.
 
 ## Full code
+```cpp
+#include "base.r"
+#tileset "grass_main"
+
+int dirt   = 1;
+int bone:1 = 2;
+int bone:2 = 3;
+int bone:3 = 66;
+int bone:4 = 67;
+int bone:5 = 68;
+
+int wall:top    = 16;
+int wall:right  = 17;
+int wall:bottom = 18;
+int wall:left   = 19;
+
+int outer:topLeft     = 32;
+int outer:topRight    = 33;
+int outer:bottomRight = 34;
+int outer:bottomLeft  = 35;
+
+int inner:topLeft     = 48;
+int inner:topRight    = 49;
+int inner:bottomRight = 50;
+int inner:bottomLeft  = 51;
+
+AutoMapper("GrAss");
+NewRun();
+
+// replace everything with dirt
+Insert(dirt);
+
+// insert walls
+Insert(wall:top).If(IndexAt([0, 0]).IsWall(top));
+Insert(wall:right).If(IndexAt([0, 0]).IsWall(right));
+Insert(wall:bottom).If(IndexAt([0, 0]).IsWall(bottom));
+Insert(wall:left).If(IndexAt([0, 0]).IsWall(left));
+
+// insert outer corners
+Insert(outer:topLeft).If(IndexAt([0, 0]).IsOuterCorner(topLeft));
+Insert(outer:topRight).If(IndexAt([0, 0]).IsOuterCorner(topRight));
+Insert(outer:bottomRight).If(IndexAt([0, 0]).IsOuterCorner(bottomRight));
+Insert(outer:bottomLeft).If(IndexAt([0, 0]).IsOuterCorner(bottomLeft));
+
+// insert inner corners
+Insert(inner:topLeft).If(IndexAt([0, 0]).IsInnerCorner(topLeft));
+Insert(inner:topRight).If(IndexAt([0, 0]).IsInnerCorner(topRight));
+Insert(inner:bottomRight).If(IndexAt([0, 0]).IsInnerCorner(bottomRight));
+Insert(inner:bottomLeft).If(IndexAt([0, 0]).IsInnerCorner(bottomLeft));
+
+
+
+NewRun();
+OverrideLayer();
+
+// randomize bones
+Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
+    IndexAt([0, 0]).Is(dirt).IsNotNextTo(this).IsNotEdge(top, right, bottom, left)
+).Chance(0.4);
+```
