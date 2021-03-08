@@ -176,7 +176,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsWall(top)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/iswall.gif?raw=true)todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/iswall.gif?raw=true)
 
 ## IsOuterCorner
 Tests whether the tile is an outer corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.<br/>
@@ -186,7 +186,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(topLeft)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/isoutercorner.gif?raw=true)todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isoutercorner.gif?raw=true)
 
 ## IsInnerCorner
 Tests whether the tile is an inner corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.<br/>
@@ -196,7 +196,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsInnerCorner(topLeft)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/isinnercorner.gif?raw=true)todo...
+![](https://github.com/Aerll/rpp/blob/master/wiki/isinnercorner.gif?raw=true)
 
 ## Combining border tests
 We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some more extreme cases.<br/>
@@ -207,21 +207,21 @@ Insert(green).If(
     IndexAt([0, 0]).IsWall(left, right)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/border1.gif?raw=true)todo...<br/>
+![](https://github.com/Aerll/rpp/blob/master/wiki/border1.gif?raw=true)<br/>
 If we want to test for a corner of an **L** shape, we will see that it's a combination of an inner corner and outer corner:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(bottomLeft).IsInnerCorner(topRight)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/border2.gif?raw=true)todo...<br/>
+![](https://github.com/Aerll/rpp/blob/master/wiki/border2.gif?raw=true)<br/>
 If we want to test a connection point of a **T** shape, we will see that it's a combination of a wall and 2 inner corners:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsWall(top).IsInnerCorner(bottomLeft, bottomRight)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/border3.gif?raw=true)todo...<br/>
+![](https://github.com/Aerll/rpp/blob/master/wiki/border3.gif?raw=true)<br/>
 
 ## Example
 This time we will write an automapper for **grass_main**. Our goal is to create a grass border, filled with dirt and some random bones. We will start by creating all of the variables, that we will be using:
