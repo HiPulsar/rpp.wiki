@@ -8,7 +8,25 @@ Insert(green).If(
     IndexAt([0, 0]).Is(red, blue)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/is.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/master/wiki/is.gif?raw=true)<br/>
+We can also use a special value `this`, which refers to each tile given to `Insert`:
+```cpp
+Insert(green, blue, red).If(
+    IndexAt([-1, 0]).Is(this)
+);
+```
+This line is an equivalent of:
+```cpp
+Insert(green).If(
+    IndexAt([-1, 0]).Is(green)
+);
+Insert(blue).If(
+    IndexAt([-1, 0]).Is(blue)
+);
+Insert(red).If(
+    IndexAt([-1, 0]).Is(red)
+);
+```
 
 ## IsNot
 Tests whether the tile is not any of the given tiles. We can check any amount of indices.<br/>
@@ -18,7 +36,25 @@ Insert(green).If(
     IndexAt([0, 0]).IsNot(red, blue)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/isnot.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/master/wiki/isnot.gif?raw=true)<br/>
+We can also use a special value `this`, which refers to each tile given to `Insert`:
+```cpp
+Insert(green, blue, red).If(
+    IndexAt([-1, 0]).IsNot(this)
+);
+```
+This line is an equivalent of:
+```cpp
+Insert(green).If(
+    IndexAt([-1, 0]).IsNot(green)
+);
+Insert(blue).If(
+    IndexAt([-1, 0]).IsNot(blue)
+);
+Insert(red).If(
+    IndexAt([-1, 0]).IsNot(red)
+);
+```
 
 ## IsEmpty
 Tests whether the tile is empty.
@@ -30,7 +66,7 @@ Insert(green).If(
 todo...
 
 ## IsEmptyAt
-Tests whether the tiles around are empty. We can choose out of 8 orientations: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
+Tests whether the tiles around are empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsEmptyAt(top, left, bottomRight)
@@ -48,7 +84,7 @@ Insert(green).If(
 todo...
 
 ## IsFullAt
-Tests whether the tiles around are not empty. We can choose out of 8 orientations: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
+Tests whether the tiles around are not empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsFullAt(top, left, bottomRight)
@@ -61,6 +97,7 @@ Tests whether the tile is outside of the map boundaries.
 todo...
 
 ## IsNotOut
+Tests whether the tile is not outside of the map boundaries.
 todo...
 
 ## IsEdge
