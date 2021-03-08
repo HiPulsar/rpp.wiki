@@ -55,7 +55,7 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/master/wiki/isempty.gif?raw=true)<br/>
 
 ## IsEmptyAt
-Tests whether the tiles around are empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+Tests whether the tiles around are empty. We can choose from 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -75,7 +75,7 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/master/wiki/isfull.gif?raw=true)
 
 ## IsFullAt
-Tests whether the tiles around are not empty. We can choose out of 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+Tests whether the tiles around are not empty. We can choose from 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -115,11 +115,11 @@ Insert(green).If(
 todo...
 
 ## IsNotEdge
-Tests whether the tile is not on any of the given edges of the map. We can choose out of 8 edges and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
+Tests whether the tile is not on any of the given edges of the map. We can choose from 8 edges and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
 Example:
 ```cpp
 Insert(green).If(
-    IndexAt([0, 0]).IsNotEdge(top, left, bottomRight)
+    IndexAt([0, 0]).IsNotEdge(top, left)
 ).NoDefaultPosRule();
 ```
 todo...
