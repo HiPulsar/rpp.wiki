@@ -263,7 +263,7 @@ Insert(wall:right).If(IndexAt([0, 0]).IsWall(right));
 Insert(wall:bottom).If(IndexAt([0, 0]).IsWall(bottom));
 Insert(wall:left).If(IndexAt([0, 0]).IsWall(left));
 ```
-As you can see it's pretty straightforward. In worst case scenario, you could get some value wrong, but even then it's very simple to fix. Next we will do similar thing for outer and inner corners and we're done with our first run.<br/>
+As you can see it's pretty straightforward. In worst case scenario, you could get some value wrong, but even then it's very simple to fix. Next, we will do a similar thing, for outer and inner corners and that will summarize the first run.<br/>
 <br/>
 Our last step is to randomize some bones. For that we will create a new run and use a new switch:
 ```cpp
@@ -271,20 +271,22 @@ OverrideLayer();
 ```
 We will talk about it in detail, in the next tutorial. For now just trust me, it has to be this way.<br/>
 <br/>
-So now let's think about how exactly do we go about randomizing bones. First thing to notice, is that the bones, should only be placed on top of the dirt. Let's write our rule then:
+Let's think about how exactly do we go about randomizing bones. First thing to notice, is that the bones should only be placed on top of the dirt. Let's write our rule then:
 ```cpp
 Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
     IndexAt([0, 0]).Is(dirt)
 ).Chance(0.4);
 ```
-Here probability is up to you. This one gives very nice results in my opinion.<br/>
+Here probability is up to you. `0.4` gives very nice results in my opinion, so I will use this value.<br/>
 <br/>
-One could say we're done, automapper is working and it's ready for shipping. However, it can be better. One thing I don't like, is that it can place the same bone next to each other. We can prevent this, by adding another test:
+One could say we're done, automapper is working and it's ready for shipping. However, it can be better. One thing I don't like, is that it can place the same bone next to each other. This doesn't look too well and we can prevent this very easily, by simply adding another test:
 ```cpp
 Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
     IndexAt([0, 0]).Is(dirt).IsNotNextTo(this)
 ).Chance(0.4);
 ```
+Now there will be no duplicates.<br/>
+<br/>
 Another thing is even worse and happens more often. When the automapper places bones on the edge of the map, they will be duplicated infinitely beyond that point. We can get rid of this problem very easily, by adding yet another test:
 ```cpp
 Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
