@@ -145,7 +145,7 @@ Insert(green).If(
 todo...
 
 ## IsWall
-Tests whether the tile is a wall. We can choose out of 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner()` and `IsInnerCorner()`.<br/>
+Tests whether the tile is a wall. We can choose from 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner()` and `IsInnerCorner()`.<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -155,7 +155,7 @@ Insert(green).If(
 todo...
 
 ## IsOuterCorner
-Tests whether the tile is an outer corner. We can choose out of 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.<br/>
+Tests whether the tile is an outer corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.<br/>
 Example:
 ```cpp
 Insert(green).If(
@@ -165,7 +165,7 @@ Insert(green).If(
 todo...
 
 ## IsInnerCorner
-Tests whether the tile is an inner corner. We can choose out of 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.<br/>
+Tests whether the tile is an inner corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.<br/>
 Example:
 ```cpp
 Insert(green).If(
