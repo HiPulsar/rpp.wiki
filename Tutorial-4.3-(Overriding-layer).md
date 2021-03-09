@@ -34,7 +34,7 @@ By using overriding, we give the automapper access to this sacred knowledge. In 
 > Note: this is currently the only way to achieve true randomness. You should always be using `OverrideLayer()` whenever you randomize tiles.
 
 ## When copy is better
-Sometimes it is the case, where overriding is giving wrong results. One such problem occurs, when we're building borders, but we test only a specific tile.<br/>
+Sometimes it is the case, that overriding is giving us wrong results. One such issue occurs, when we're building borders, but we test only a specific tile.<br/>
 <br/>
 Imagine we have a layer, where some tiles are already placed and we don't want the automapper to touch them. For this, we could use a mask, which can be any of the unused tiles.
 > Note: r++ defines a special value `g:mask`, which is equal to `255`. This value is reserved specifically for masks.
