@@ -38,7 +38,7 @@ Sometimes it is the case, that overriding is giving us wrong results. One such i
 <br/>
 Imagine we have a layer, where some tiles are already placed and we don't want the automapper to touch them. For this, we could use a mask, which can be any of the unused tiles.<br/>
 <br/>
-Let's see what happens, when we try to create a wall, but we change the default behavior of `IsWall()`. Instead of testing all non empty tiles, we will tell it to test only our mask. We can do this by using `TestIndices()`, which we will talk about more in the next part:
+Let's see what happens, when we try to create a wall, but we change the default behavior of `IsWall()`. Instead of testing full tiles, we want it to test only our mask. We can do this by using `TestIndices()`, which we will talk about more in the next part:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsWall(top)
