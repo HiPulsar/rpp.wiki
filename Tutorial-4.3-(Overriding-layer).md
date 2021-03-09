@@ -37,5 +37,13 @@ By using overriding, we give the automapper access to this sacred knowledge. In 
 Sometimes it is the case, that overriding is giving us wrong results. One such issue occurs, when we're building borders, but we test only a specific tile.<br/>
 <br/>
 Imagine we have a layer, where some tiles are already placed and we don't want the automapper to touch them. For this, we could use a mask, which can be any of the unused tiles.
-> Note: r++ defines a special value `g:mask`, which is equal to `255`. This value is reserved specifically for masks.
+> Note: r++ defines a special value `g:mask`, which is equal to `255`. This value is reserved for masks.
 
+Let's see what happens, when we try to create a wall, but we change the default behavior of `IsWall()`. Instead of testing non empty tiles, we will tell it to test only the mask. We can do this by using `TestIndices()`, which we will talk about more in the next part:
+```cpp
+Insert(green).If(
+    IndexAt([0, 0]).IsWall(top)
+).TestIndices(red);
+```
+todo...<br/>
+This time overriding turned everything into green tiles, meanwhile copy does exactly what we expected. This is for the same reason as before. Overriding will know about every change, that takes place. The shape keeps changing and our rule becomes valid for more and more tiles. Without overriding, the shape won't change for the whole duration of the run.
