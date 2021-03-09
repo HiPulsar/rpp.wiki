@@ -32,3 +32,5 @@ Can you see it now? The very last rule for `blue`, has a `100%` chance. When we 
 <br/>
 By using overriding, we give the automapper this sacred knowledge it was missing. In this case, if it places `red`, the layer it's automapping will be modified. Now the tile will appear as `red` and the other 2 rules will always fail. In other words, with overriding enabled, the automapper knows, what the preceding rules did to the map.
 > Note: this is currently the only way to achieve true randomness. You should always be using `OverrideLayer()` whenever you randomize tiles.
+
+## Other examples
