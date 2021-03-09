@@ -46,4 +46,4 @@ Insert(green).If(
 ).TestIndices(red);
 ```
 todo...<br/>
-This time overriding resulted in some weird green stripes, meanwhile copy does exactly what we expected. This is for the same reason as before. Overriding will know about every change, that takes place. The shape keeps changing and our rule becomes valid for more and more tiles. Without overriding, the shape won't change for the whole duration of the run.
+This time overriding resulted in some weird green stripes, meanwhile copy does exactly what we expected. This is for the same reason as before. With overriding, automapper knows about every change, that takes place. The shape keeps changing and our rule becomes valid for more and more tiles. Without overriding, the shape won't change for the whole duration of the run.
