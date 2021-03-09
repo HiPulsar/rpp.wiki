@@ -15,7 +15,20 @@ Ok so, what does it do? In short, it tells the automapper to modify the original
 I don't expect you to understand this, but worry not, we'll now look at some examples, to see how the automapper behaves with and without overriding switch.
 
 ## Override vs copy
-In the last example, I briefly mentioned, that we have to use overriding for randomizing. Why is that? This is due to how the automapper works. There is nothing, that would let us choose one rule randomly, however thanks to overriding and a bunch of properly set probabilities, we are able to simulate this. We can easily observe this with `Roll()`. Let's try to roll some tiles with and without overriding:
+In the last example, I briefly mentioned, that we have to use overriding for randomization. Why is that? This is due to how the automapper works. There is nothing, that would let us choose one rule randomly, however thanks to overriding and a bunch of properly set probabilities, we are able to simulate this. We could easily observe this with `Roll()`, however there is one issue with it. Using `Roll()` will automatically enable overriding, as it is necessary for it to work, so we wouldn't see any difference. Let's imagine however, that we can disable it. Here's how it would behave with and without overriding:
 ```cpp
-Insert(green, red, blue).Roll();
+Insert(red, green, blue).If(
+   IndexAt([0, 0]).Is(yellow)
+).Roll();
 ```
+todo...<br/>
+As you can see, something weird happened to the version without overriding, it's all blue. That's not a result we would expect. First let's have a look at what this rule really does. `Roll()` will generate the following rules:
+```cpp
+Insert(red).If(IndexAt([0, 0]).Is(yellow)).Chance(33.3333);
+Insert(green).If(IndexAt([0, 0]).Is(yellow)).Chance(50);
+Insert(blue).If(IndexAt([0, 0]).Is(yellow)).Chance(100);
+```
+Can you see it now? The very last rule for `blue`, has a `100%` chance. When we run this automapper without overriding, it will simply not know, whether something has changed, until the end of the run. Even if the automapper places `red`, it won't change the original layer and it will still see it as `yellow`. No matter what we do here, we will always end up with a blue map.<br/>
+<br/>
+By using overriding, we give the automapper this sacred knowledge it was missing. In this case, if it places `red`, the layer it's automapping will be modified. Now the tile will appear as `red` and the other 2 rules will always fail. In other words, with overriding enabled, the automapper knows, what the preceding rules changed.
+> Note: this is currently the only way to achieve true randomness. You should always be using `OverrideLayer()` whenever you randomize tiles.
