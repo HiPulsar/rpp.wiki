@@ -19,4 +19,3 @@ In the last example, I briefly mentioned, that we have to use overriding for ran
 ```cpp
 Insert(green, red, blue).Roll();
 ```
-![test](https://github.com/Aerll/rpp/blob/master/wiki/42_is.gif?raw=true)
