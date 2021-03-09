@@ -13,3 +13,10 @@ OverrideLayer();
 Ok so, what does it do? In short, it tells the automapper to modify the original layer. Normally, every automapper creates a copy of the layer before each run. Tests are running on the original layer, but the copy is modified. After the run, original layer is replaced with the automapped copy.<br/>
 <br/>
 I don't expect you to understand this, but worry not, we'll now look at some examples, to see how the automapper behaves with and without overriding switch.
+
+## Override vs copy
+In the last example, I briefly mentioned, that we have to use overriding for randomizing. Why is that? This is due to how the automapper works. There is nothing, that would let us choose one rule randomly, however thanks to overriding and a bunch of properly set probabilities, we are able to simulate this. We can easily observe this with `Roll()`. Let's try to roll some tiles with and without overriding:
+```cpp
+Insert(green, red, blue).Roll();
+```
+![test](https://github.com/Aerll/rpp/blob/master/wiki/42_is.gif?raw=true)
