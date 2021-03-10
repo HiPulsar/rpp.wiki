@@ -116,10 +116,10 @@ int silver:6 = 32;
 int silver:7 = 33;
 int silver:8 = 34;
 ```
-For randomization we will utilize `Roll`, which will ensure, that our tiles are uniformly distributed. Let's also give them some random rotations:
+For randomization we will utilize `Roll`, let's not forget about the mask:
 ```cpp
 Insert(g:mask);
-Insert(silver:1, silver:2.VH, silver:3.R, silver:4, silver:5.VHR, silver:6.V, silver:7.H, silver:8).If(
+Insert(silver:1, silver:2, silver:3, silver:4, silver:5, silver:6, silver:7, silver:8).If(
     IndexAt([0, 0]).Is(g:mask)
 ).Roll();
 ```
@@ -142,7 +142,7 @@ AutoMapper("Rolling Stones");
 NewRun();
 
 Insert(g:mask);
-Insert(silver:1, silver:2.VH, silver:3.R, silver:4, silver:5.VHR, silver:6.V, silver:7.H, silver:8).If(
+Insert(silver:1, silver:2, silver:3, silver:4, silver:5, silver:6, silver:7, silver:8).If(
     IndexAt([0, 0]).Is(g:mask)
 ).Roll();
 ```
