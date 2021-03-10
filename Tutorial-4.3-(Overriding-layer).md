@@ -55,11 +55,6 @@ Here's an example of how we can use it:
 Insert(1).If(
     IndexAt([0, 0]).IsWall(top)
 ).TestIndices(10, 255.V);
-// same as
-Insert(1).If(
-    IndexAt([0, -1]).IsNot(10, 255.V),
-    IndexAt([1, 0], [0, 1], [-1, 0], [-1, 1], [1, 1]).Is(10, 255.V)
-);
 ```
 This will tell the program to generate rules for `10` and `255.V`.<br/>
 <br/>
@@ -68,9 +63,4 @@ With `TestIndices()` we can also swap full and empty by writing:
 Insert(1).If(
     IndexAt([0, 0]).IsWall(top)
 ).TestIndices(0);
-// same as
-Insert(1).If(
-    IndexAt([0, -1]).IsFull(),
-    IndexAt([0, 0], [1, 0], [0, 1], [-1, 0], [-1, 1], [1, 1]).IsEmpty()
-);
 ```
