@@ -116,9 +116,12 @@ int silver:6 = 32;
 int silver:7 = 33;
 int silver:8 = 34;
 ```
-For randomization we will utilize `Roll`, let's not forget about the mask:
+For randomization we will utilize `Roll`, to get a nice distribution. First we need to fill everything with a mask:
 ```cpp
 Insert(g:mask);
+```
+Finally we randomize our tiles:
+```cpp
 Insert(silver:1, silver:2, silver:3, silver:4, silver:5, silver:6, silver:7, silver:8).If(
     IndexAt([0, 0]).Is(g:mask)
 ).Roll();
