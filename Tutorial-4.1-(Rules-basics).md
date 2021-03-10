@@ -101,3 +101,48 @@ and IndexAt([0, 0]).IsNot(5.V)
 But in the end, it's up to your preference.<br/>
 <br/>
 r++ provides plenty of such tests, for almost everything you will ever need. We'll talk about them more in the next part.
+
+## Example
+This time we will create some more useful automapper. It will replace every tile with a random silver 1x1 unhook.<br/>
+<br/>
+Let's start by writing down all of the indices:
+```cpp
+int silver:1 = 1;
+int silver:2 = 2;
+int silver:3 = 16;
+int silver:4 = 17;
+int silver:5 = 18;
+int silver:6 = 32;
+int silver:7 = 33;
+int silver:8 = 34;
+```
+For randomization we will utilize `Roll`, which will ensure, that our tiles are uniformly distributed. Let's also give them some random rotations:
+```cpp
+Insert(g:mask);
+Insert(silver:1, silver:2.VH, silver:3.R, silver:4, silver:5.VHR, silver:6.V, silver:7.H, silver:8).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Roll();
+```
+
+## Full code
+```cpp
+#include "base.r"
+#tileset "generic_unhookable"
+
+int silver:1 = 1;
+int silver:2 = 2;
+int silver:3 = 16;
+int silver:4 = 17;
+int silver:5 = 18;
+int silver:6 = 32;
+int silver:7 = 33;
+int silver:8 = 34;
+
+AutoMapper("Rolling Stones");
+NewRun();
+
+Insert(g:mask);
+Insert(silver:1, silver:2.VH, silver:3.R, silver:4, silver:5.VHR, silver:6.V, silver:7.H, silver:8).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Roll();
+```
