@@ -120,7 +120,7 @@ For randomization we will utilize `Roll`, to get a nice distribution. First we n
 ```cpp
 Insert(g:mask);
 ```
-Finally we randomize our tiles:
+Finally we randomize our tiles over the mask we just placed:
 ```cpp
 Insert(silver:1, silver:2, silver:3, silver:4, silver:5, silver:6, silver:7, silver:8).If(
     IndexAt([0, 0]).Is(g:mask)
