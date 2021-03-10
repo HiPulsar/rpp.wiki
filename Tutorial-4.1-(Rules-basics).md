@@ -38,7 +38,7 @@ If you were to run this automapper, it would fill the entire map.<br/>
 <br/>
 Another thing we can add to the rule is chance. This will tell the automapper to place a tile with some probability, so that even when our test passes, the tile might not be placed.<br/>
 <br/>
-In r++ there are 2 methods supported. We can either uniformly distribute the tiles we're inserting or we can use a percentage chance of our choice. Here's an example of both:
+In r++ there are 2 methods supported. We can either uniformly distribute the tiles we're inserting or use a percentage chance of our choice. Here's an example of both:
 ```cpp
 Insert(1, 2, 3).Roll(); // <- uniform distribution
 Insert(1, 2, 3).Chance(1, 30, 69); // <- 1% for 1, 30% for 2, 69% for 3
