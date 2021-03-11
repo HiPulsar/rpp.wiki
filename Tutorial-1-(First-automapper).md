@@ -21,7 +21,7 @@ This line tells the program to generate a file called **generic_unhookable.rules
 <br/>
 Additionally, we can also change the default directory to which the file is going to be generated:
 ```cpp
-#path "C:\Secret Folder"
+#path "C:\Pandoras Box"
 ```
 Now the file is going to be generated in `C:\Secret Folder`.
 
