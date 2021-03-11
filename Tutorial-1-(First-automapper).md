@@ -1,4 +1,4 @@
-In this tutorial, you'll learn the fundamentals of r++ and we'll create a very basic automapper.<br/>
+In this tutorial, you'll learn the fundamentals of r++ and we'll create a very basic automapper, which is gonna clear all tiles.<br/>
 
 ## About automappers
 The way automappers work is similar to the way we read (left to right and top to bottom). Imagine however, that you're reading each letter separately and that you've been told to change every letter `a` to `b`. This is essentially what automappers do.<br/>
