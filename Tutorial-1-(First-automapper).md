@@ -23,7 +23,7 @@ Additionally, we can also change the default directory to which the file is goin
 ```cpp
 #path "C:\Pandora's Box"
 ```
-Now the file is going to be generated in `C:\Secret Folder`.
+Now the file is going to be generated in `C:\Pandora's Box`.
 
 There's one last setting, which deserves to be mentioned:
 ```cpp
