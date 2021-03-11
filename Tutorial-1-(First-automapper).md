@@ -27,9 +27,9 @@ Now the file is going to be generated in `C:\Pandora's Box`.
 
 There's one last setting, which deserves to be mentioned:
 ```cpp
-#stack "50"
+#stack "100"
 ```
-This tells the program, how many MBs of memory it is allowed to use.
+This tells the program, how many MBs of memory it is allowed to use. By default this value is set to `50`.
 
 ## Creating an automapper
 Now that everything is set and ready, we can dive into the actual code. We will create our first automapper, which is going to clear every tile from the map.<br/>
