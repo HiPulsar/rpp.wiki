@@ -5,21 +5,6 @@ The way automappers work is similar to the way we read (left to right and top to
 <br/>
 r++ allows us to tell the automapper what to change, and when. Let's try to write one.
 
-## Comments
-In r++ we can write comments, which are ignored by the program. We have a choice between single line and multi line comments.<br/>
-<br/>
-To write a single line comment we precede it with `//`:
-```cpp
-// ignored text
-```
-To write a multi line comment we enclose it with `/*` and `*/`:
-```cpp
-/*
-   ignored
-   text
-*/
-```
-
 ## Setting up
 The very first line of every automapper will look like this:
 ```cpp
@@ -77,6 +62,21 @@ In our case, we want the automapper to clear every tile from the map, therefore,
 Insert(0);
 ```
 This line tells the automapper to insert a tile `0`, which stands for an empty tile.<br/>
+
+## Comments
+In r++ we can write comments, which are ignored by the program. We have a choice between single line and multi line comments.<br/>
+<br/>
+To write a single line comment we precede it with `//`:
+```cpp
+// ignored text
+```
+To write a multi line comment we enclose it with `/*` and `*/`:
+```cpp
+/*
+   ignored
+   text
+*/
+```
 
 ## Generating
 To generate rules from r++ code, simply drag and drop your file onto **rules++.exe**. Make sure that **base.r** is in the same directory as your automapper.
