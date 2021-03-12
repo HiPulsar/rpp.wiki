@@ -5,7 +5,7 @@ This is the last switch, that we haven't talked about yet. It looks like this:
 ```cpp
 OverrideLayer();
 ```
-This switch is used for runs, therefore if we want to use it, we need to do so after creating a new run:
+This switch affects runs, therefore if we want to use it, we need to do so after creating a new run:
 ```cpp
 NewRun();
 OverrideLayer();
