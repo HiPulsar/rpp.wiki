@@ -30,7 +30,7 @@ Insert(blue).If(IndexAt([0, 0]).Is(yellow)).Chance(100);
 ```
 When we run this automapper without overriding, it will simply not know, whether something has changed, until the end of the run. Even if the automapper places `red`, it won't change the original layer and it will still appear as `yellow`. No matter what we do here, we will always end up with a blue map.<br/>
 <br/>
-By using overriding, we give the automapper access to this sacred knowledge. In this case, if it places `red`, the layer it's automapping will be modified. Now the tile will appear as `red` and the other 2 rules will always fail. In other words, with overriding enabled, the automapper knows, what the preceding rules changed to the map.
+By using overriding, we give the automapper access to this sacred knowledge. In this case, if it places `red`, the layer it's automapping will be modified. Now the tile will appear as `red` and the other 2 rules will always fail. In other words, with overriding enabled, the automapper knows, what the preceding rules changed on the map.
 > Note: this is currently the only way to achieve true randomness.
 
 ## When copy is better
