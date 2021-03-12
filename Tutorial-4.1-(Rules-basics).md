@@ -73,7 +73,7 @@ Another thing we can do, is we can simply insert a tile at a specific position:
 ```cpp
 Insert(1).At([0, 5]);
 ```
-This will generate a special test, which places tile `1` at position `[0, 5]`. Keep in mind, that it can't be combined with other tests. They will simply be ignored.
+This will generate a special test, which places a tile `1` at position `[0, 5]`. Keep in mind, that it can't be combined with other tests. If you try, they will be simply ignored.
 
 ## Tests
 Now that we have the optional things out of the way, let's focus on the most important part of every rule, which is `If()`. This is where we're gonna be writing all of our tests. Tests are created using `IndexAt()` and it looks like this:
