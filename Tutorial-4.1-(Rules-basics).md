@@ -5,7 +5,7 @@ Rules allow us to give the automapper a list of requirements, that the tile need
 <br/>
 Automappers execute all of the rules in the same order they're written. There's no such thing, such as skipping a rule or choosing one rule out of many. Everything will be executed for every tile on the map, no matter what.<br/>
 <br/>
-It's a really simple method, which does the job, but unfortunately it comes with a big drawback, it may lead to many problems and unexpected results. In r++, these are easier to deal with and some are even solved for you, but you can still fall for some traps. We will look at some examples in another part.
+It's a really simple method, which does the job, but unfortunately it comes with a big drawback, it may lead to many problems and unexpected results. In r++, these are easier to deal with and some are even solved for you, but you can still fall for some traps. We will look at some of those in another part.
 
 ## Insert
 Insert is the body of a rule in r++. This is where we can tell the automapper what to place and when.<br/>
