@@ -36,13 +36,15 @@ Insert(1).NoDefaultPosRule();
 ```
 If you were to run this automapper, it would fill the entire map.<br/>
 <br/>
-Another thing we can add to the rule is chance. This will tell the automapper to place a tile with some probability, so that even when our test passes, the tile might not be placed.<br/>
-<br/>
-In r++ there are 2 methods supported. We can either uniformly distribute the tiles we're inserting or use a percentage chance of our choice. Here's an example of both:
+Another thing we can add to the rule is a chance. This will tell the automapper to place a tile with some probability, so that even when our test passes, the tile might not be placed.
+> Note: rules with probabilities shown in this chapter, won't work as you'd expect them to. This is to keep things simple. We will talk about how to use them correctly later on.
+
+In r++ there are 2 methods supported. We can either uniformly distribute our tiles or use a percentage chance of our choice. Here's an example of both:
 ```cpp
 Insert(1, 2, 3).Roll(); // <- uniform distribution
 Insert(1, 2, 3).Chance(1, 30, 69); // <- 1% for 1, 30% for 2, 69% for 3
 ```
+
 Important thing to note, is that you can give any amount of values to `Chance()` and they don't necessarily need to add up to `100`. In case they exceed `100`, they will be normalized. Also if you give it less values than the tiles, it will keep rolling back to the beginning of the list. Here's an example:
 ```cpp
 // less values
@@ -59,7 +61,7 @@ Insert(1, 2, 3).NoDefaultPosRule().Chance(10);
 ```
 Both of these generate the same rule.<br/>
 <br/>
-Important thing to note is that when we insert more tiles, everything including tests, chance and no default test, applies to each tile we're inserting. For example:
+Important thing to note is that when we insert more tiles, everything including tests, chance and no default test, applies to each tile. For example:
 ```cpp
 Insert(1, 2, 3).If(
     IndexAt([0, 0]).IsFull()
