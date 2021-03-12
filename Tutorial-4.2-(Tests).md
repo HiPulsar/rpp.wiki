@@ -282,11 +282,7 @@ Insert(inner:topLeft).If(IndexAt([0, 0]).IsInnerCorner(topLeft));
 ```
 As you can see it's pretty straightforward. In worst case scenario, you could get some value wrong, but even then it's very simple to fix. That will summarize the first run.<br/>
 <br/>
-Our last step is to randomize some bones. For that, we will create another run and use a new switch:
-```cpp
-OverrideLayer();
-```
-We will talk about it in detail, in the next tutorial. For now just trust me, it has to be this way.<br/>
+Our last step is to randomize some bones. For that, we will create another run.<br/>
 <br/>
 Let's think about how exactly do we go about randomizing bones. First thing to notice, is that the bones should only be placed on top of the dirt. Let's write our rule then:
 ```cpp
