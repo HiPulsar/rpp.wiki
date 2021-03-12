@@ -15,14 +15,14 @@ Ok so, what does it do? In short, it tells the automapper to modify the original
 I don't expect you to understand this, but worry not, we'll now look at some examples, to see how the automapper behaves with and without overriding switch.
 
 ## Override vs copy
-I never mentioned it earlier, but we've been already using overriding in our examples, whenever we used `Roll()` or `Chance()`. Why does r++ need it for randomization? Because, as we already know, there is no way of choosing one rule randomly. Overriding makes it possible to simulate this. We could easily observe this with `Roll()`, if it didn't enable overriding automatically. So let's imagine, that it doesn't. Here's how it would behave without and with overriding:
+I never mentioned it earlier, but we've been already using overriding in our examples, whenever we used `Roll()` or `Chance()`. Why does r++ need it for randomization? Because, as we already know, there is no way of choosing one rule randomly. Overriding makes it possible to simulate this. We could easily observe this with `Roll()`, if it didn't enable overriding automatically. So let's imagine, that it doesn't. Here's how it would behave with and without overriding:
 ```cpp
 Insert(red, green, blue).If(
    IndexAt([0, 0]).Is(yellow)
 ).Roll();
 ```
 ![](https://github.com/Aerll/rpp/blob/master/wiki/43_rolloverride.gif?raw=true) ![](https://github.com/Aerll/rpp/blob/master/wiki/43_rollnooverride.gif?raw=true)<br/>
-As you can see, something weird happened to the version without overriding, even though we used a mask, it's all blue. That's not a result we would expect. First let's have a look at what this line really does. `Roll()` will generate the following rules:
+As you can see, something weird happened to the version without overriding, even though we used a mask, it's all blue. Not a result we would expect. First let's have a look at what this line really does. `Roll()` will generate the following rules:
 ```cpp
 Insert(red).If(IndexAt([0, 0]).Is(yellow)).Chance(33.3333);
 Insert(green).If(IndexAt([0, 0]).Is(yellow)).Chance(50);
@@ -30,15 +30,14 @@ Insert(blue).If(IndexAt([0, 0]).Is(yellow)).Chance(100);
 ```
 When we run this automapper without overriding, it will simply not know, whether something has changed, until the end of the run. Even if the automapper places `red`, it won't change the original layer and it will still appear as `yellow`. No matter what we do here, we will always end up with a blue map.<br/>
 <br/>
-By using overriding, we give the automapper access to this sacred knowledge. In this case, if it places `red`, the layer it's automapping will be modified. Now the tile will appear as `red` and the other 2 rules will always fail. In other words, with overriding enabled, the automapper knows, what the preceding rules changed on the map.
-> Note: this is currently the only way to achieve true randomness.
+By using overriding, we give the automapper access to this sacred knowledge. In our case, if it places `red`, the layer it's automapping will be modified. Now the tile will appear as `red` and the other 2 rules will always fail. In other words, with overriding enabled, the automapper knows, what the preceding rules changed on the map.
 
 ## When copy is better
 Sometimes it is the case, that overriding is giving us wrong results. One such issue occurs, when we're building borders, but we test only a specific tile.<br/>
 <br/>
-Imagine we have a layer, where some tiles are already placed and we don't want the automapper to touch them. For this, we could use a mask, which can be any of the unused tiles.<br/>
+Imagine we have a layer, where some tiles are already placed and we don't want the automapper to touch them. For this, we need to use a mask.<br/>
 <br/>
-Let's see what happens, when we try to create a wall, but we change the default behavior of `IsWall()`. Instead of testing full tiles, we want it to test only our mask. We can do this by using `TestIndices()`, which we will talk about shortly:
+Let's see what happens, when we try to create a wall, but we change the default behavior of `IsWall()`. Instead of testing full tiles, we want it to only test our mask. We can do this by using `TestIndices()`, which we will talk about shortly:
 ```cpp
 Insert(green).If(
     IndexAt([0, 0]).IsWall(top)
