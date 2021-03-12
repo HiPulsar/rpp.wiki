@@ -73,10 +73,10 @@ Another thing we can do, is we can simply insert a tile at a specific position:
 ```cpp
 Insert(1).At([0, 5]);
 ```
-This will generate a special test, which places a tile `1` at position `[0, 5]`. Keep in mind, that it can't be combined with other tests. If you try, they will be simply ignored.
+This will generate a special test, which places a tile `1` at position `[0, 5]`. Keep in mind, that it can't be combined with other tests. If you try to, they will be simply ignored.
 
 ## Tests
-Now that we have the optional things out of the way, let's focus on the most important part of every rule, which is `If()`. This is where we're gonna be writing all of our tests. Tests are created using `IndexAt()` and it looks like this:
+Now that we have the optional things out of the way, we can focus on the most important part of every rule, which is `If()`. This is where we're gonna be writing all of our tests. Tests are created using `IndexAt()` and it looks like this:
 ```cpp
 Insert(1).If(
     IndexAt([0, 0]).Is(5).IsNot(5.V)
@@ -104,6 +104,26 @@ But in the end, it's up to your preference.<br/>
 <br/>
 r++ provides plenty of such tests, for almost everything you will ever need. We'll talk about them more in the next part.
 
+## Masks
+Now let's go back to `Roll()` and `Chance()` for a second. I mentioned before, that the examples above won't work. This is because of the way these functions work. If we write:
+```cpp
+Insert(1, 2, 3).Chance(20, 30, 50);
+```
+You may think, that each rule will end up with exactly `20%`, `30%` and `50%`, but it's not the case. Let's take the last value under the radar. Here `Chance()` needs to compensate for the fact, that the previous 2 tiles already replaced half of the tiles (20% + 30% is 50%). This means it has only 50% of the tiles left to work with. Therefore, to fill a half of the whole (where there's only half left), this rule needs a 100% chance.<br/>
+Now because we rely on a default test, we will never get to see tiles `1` and `2`. After all, the default test will pass for all of our rules, meaning that the last rule with 100% chance will be always the chosen one.<br/>
+<br/>
+To fix this, we need to use a mask, which is just simply any tile, that we don't use. In r++ we can use `g:mask`, which represents a tile `255`.
+> Note: in r++, tile `255` is reserved for masks. You shouldn't use it for anything else.
+
+Let's fix our rule then:
+```cpp
+Insert(g:mask);
+Insert(1, 2, 3).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Chance(20, 30, 50);
+```
+Now because we check for a mask, we ensure that only one rule will pass the test and it will work as expected.
+
 ## Example
 This time we will create some more useful automapper. It will replace every tile with a random silver 1x1 unhook.<br/>
 <br/>
@@ -118,7 +138,7 @@ int silver:6 = 32;
 int silver:7 = 33;
 int silver:8 = 34;
 ```
-For randomization we will utilize `Roll`, to get a nice distribution. First we need to fill everything with a mask:
+For randomization we will utilize `Roll`, to get a nice uniform distribution. First we need to fill everything with a mask:
 ```cpp
 Insert(g:mask);
 ```
