@@ -15,7 +15,7 @@ Ok so, what does it do? In short, it tells the automapper to modify the original
 I don't expect you to understand this, but worry not, we'll now look at some examples, to see how the automapper behaves with and without overriding switch.
 
 ## Override vs copy
-I never mentioned it earlier, but we've already used overriding in our examples, whenever we used `Roll()` or `Chance()`. Why does r++ need it for randomization? Because, as we already know, there is no way of choosing one rule randomly. Overriding makes it possible to simulate this. We could easily observe this with `Roll()`, if it didn't enable overriding automatically. So let's imagine, that it doesn't. Here's how it would behave without and with overriding:
+I never mentioned it earlier, but we've been already using overriding in our examples, whenever we used `Roll()` or `Chance()`. Why does r++ need it for randomization? Because, as we already know, there is no way of choosing one rule randomly. Overriding makes it possible to simulate this. We could easily observe this with `Roll()`, if it didn't enable overriding automatically. So let's imagine, that it doesn't. Here's how it would behave without and with overriding:
 ```cpp
 Insert(red, green, blue).If(
    IndexAt([0, 0]).Is(yellow)
