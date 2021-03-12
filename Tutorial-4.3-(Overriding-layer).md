@@ -15,14 +15,14 @@ Ok so, what does it do? In short, it tells the automapper to modify the original
 I don't expect you to understand this, but worry not, we'll now look at some examples, to see how the automapper behaves with and without overriding switch.
 
 ## Override vs copy
-In the last example, I briefly mentioned, that we have to use overriding for randomization. Why is that? This is due to how automappers work. There is nothing, that would let us choose one rule randomly. Thanks to overriding and a bunch of properly set probabilities, we are able to simulate this. We could easily observe this with `Roll()`. There is just one issue with it. Using `Roll()` will automatically enable overriding, as it is necessary for it to work, so we wouldn't see any difference. Let's imagine however, that we can disable it. Here's how it would behave without and with overriding:
+I never mentioned it before, but we've already used overriding in our examples, whenever we randomized something. Why does r++ need it for randomization? This is due to how automappers work. As we already know, there is no way of choosing one rule randomly. However, thanks to overriding, we are able to simulate this. We could easily observe this with `Roll()`, if it didn't enable overriding automatically. Let's imagine however, that it doesn't. Here's how it would behave without and with overriding:
 ```cpp
 Insert(red, green, blue).If(
    IndexAt([0, 0]).Is(yellow)
 ).Roll();
 ```
 ![](https://github.com/Aerll/rpp/blob/master/wiki/43_rolloverride.gif?raw=true) ![](https://github.com/Aerll/rpp/blob/master/wiki/43_rollnooverride.gif?raw=true)<br/>
-As you can see, something weird happened to the version without overriding, it's all blue. That's not a result we would expect. First let's have a look at what this rule really does. `Roll()` will generate the following rules:
+As you can see, something weird happened to the version without overriding, it's all blue. That's not a result we would expect. First let's have a look at what this line really does. `Roll()` will generate the following rules:
 ```cpp
 Insert(red).If(IndexAt([0, 0]).Is(yellow)).Chance(33.3333);
 Insert(green).If(IndexAt([0, 0]).Is(yellow)).Chance(50);
@@ -30,7 +30,7 @@ Insert(blue).If(IndexAt([0, 0]).Is(yellow)).Chance(100);
 ```
 Can you see it now? The very last rule for `blue`, has a `100%` chance. When we run this automapper without overriding, it will simply not know, whether something has changed, until the end of the run. Even if the automapper places `red`, it won't change the original layer and it will still appear as `yellow`. No matter what we do here, we will always end up with a blue map.<br/>
 <br/>
-By using overriding, we give the automapper access to this sacred knowledge. In this case, if it places `red`, the layer it's automapping will be modified. Now the tile will appear as `red` and the other 2 rules will always fail. In other words, with overriding enabled, the automapper knows, what the preceding rules did to the map.
+By using overriding, we give the automapper access to this sacred knowledge. In this case, if it places `red`, the layer it's automapping will be modified. Now the tile will appear as `red` and the other 2 rules will always fail. In other words, with overriding enabled, the automapper knows, what the preceding rules changed to the map.
 > Note: this is currently the only way to achieve true randomness. You should always be using `OverrideLayer()` whenever you randomize tiles.
 
 ## When copy is better
