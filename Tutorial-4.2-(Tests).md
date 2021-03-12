@@ -294,8 +294,9 @@ Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
     IndexAt([0, 0]).Is(dirt)
 ).Chance(0.4);
 ```
-Here probability is up to you. In my opinion `0.4` gives very nice results, so I will use this value.<br/>
-<br/>
+Here probability is up to you. In my opinion `0.4` gives very nice results, so I will use this value.
+> Note: we don't need to use a mask here, because `dirt` acts like one.
+
 One could say we're done, automapper is working and it's ready for shipping. However, it can be better. One thing I don't like, is that it can place the same bone next to each other. This doesn't look too well and we can prevent this very easily, by simply adding another test:
 ```cpp
 Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
