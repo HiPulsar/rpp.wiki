@@ -8,17 +8,95 @@ Removes rotation from given indices.<br/>
 <br/>
 Example:
 ```cpp
-int tile = 1.VHR;
-Insert(tile).If(
-    IndexAt([0, 0]).Is(util:RemoveRotation(tile))
-);
+int tile = util:RemoveRotation(1.VHR);
 // same as
-Insert(1.VHR).If(
-    IndexAt([0, 0]).Is(1)
-);
+int tile = 1;
 ```
 
 ## util:Rotations
-Returns indices with all of the rotations
+Returns given indices with all non-mirrored rotations: `N`, `R`, `VH`, `VHR`.<br/>
+<br/>
+Example:
+```cpp
+Insert(0).If(
+    IndexAt([0, 0]).Is(util:Rotations(1))
+);
+// same as
+Insert(0).If(
+    IndexAt([0, 0]).Is(1.N, 1.R, 1.VH, 1.VHR)
+);
+```
 
+## util:Mirrors
+Returns given indices with all mirrored rotations: `V`, `H`, `VR`, `HR`.<br/>
+<br/>
+Example:
+```cpp
+Insert(0).If(
+    IndexAt([0, 0]).Is(util:Mirrors(1))
+);
+// same as
+Insert(0).If(
+    IndexAt([0, 0]).Is(1.V, 1.H, 1.VR, 1.HR)
+);
+```
+
+## util:All
+Returns given indices with all rotations: `N`, `V`, `H`, `R`, `VH`, `VR`, `HR`, `VHR`.<br/>
+<br/>
+Example:
+```cpp
+Insert(0).If(
+    IndexAt([0, 0]).Is(util:All(1))
+);
+// same as
+Insert(0).If(
+    IndexAt([0, 0]).Is(1.N, 1.V, 1.H, 1.R, 1.VH, 1.VR, 1.HR, 1.VHR)
+);
+```
+
+## util:Negate
+Negates given value or coordinate.<br/>
+<br/>
+Example:
+```cpp
+int v   = util:Negate(5);
+coord c = util:Negate([v, 5]);
+// same as
+int v   = -5;
+coord c = [5, -5];
+```
+
+## util:Copies
+Generates N copies of the given value.<br/>
+<br/>
+Example:
+```cpp
+Insert(1, 1.V, 3).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Chance(util:Copies(5, 2), 10);
+// same as
+Insert(1, 1.V, 3).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Chance(5, 5, 10);
+```
+
+## util:PosRange
+Generates all positions within given range.<br/>
+<br/>
+Example:
+```cpp
+Insert(0).If(IndexAt(util:PosRange(0_2, 0)).IsFull());
+Insert(0).If(IndexAt(util:PosRange(0, 0_2)).IsFull());
+Insert(0).If(IndexAt(util:PosRange(0_2, 0_2)).IsFull());
+// same as
+Insert(0).If(IndexAt([0, 0], [1, 0], [2, 0]).IsFull());
+Insert(0).If(IndexAt([0, 0], [0, 1], [0, 2]).IsFull());
+Insert(0).If(IndexAt([0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]).IsFull());
+```
+
+## Example
+todo...
+
+## Full code
 todo...
