@@ -6,10 +6,10 @@ There is one more special index `-1`, which represents a tile outside of the map
 <br/>
 In r++ there are 2 ways to represent such index. We can either use an integer or coordinates, like this:
 ```cpp
-int index:1 = 17;
-int index:2 = [1, 1];
+int index1 = 17;
+int index2 = [1, 1];
 ```
-Here both variables `index:1` and `index:2` will have the same value.<br/>
+Here both variables `index1` and `index2` will have the same value.<br/>
 <br/>
 Coordinates may come in handy on many occasions, however be careful when using them to represent a tile. Important thing to remember, is that in this scenario, they are only valid in range `[0, 0]` to `[15, 15]`.<br/>
 <br/>
