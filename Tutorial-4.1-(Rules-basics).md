@@ -129,14 +129,14 @@ This time we will create some more useful automapper. It will replace every tile
 <br/>
 Let's start by writing down all of the indices:
 ```cpp
-int silver:1 = 1;
-int silver:2 = 2;
-int silver:3 = 16;
-int silver:4 = 17;
-int silver:5 = 18;
-int silver:6 = 32;
-int silver:7 = 33;
-int silver:8 = 34;
+int silver1 = 1;
+int silver2 = 2;
+int silver3 = 16;
+int silver4 = 17;
+int silver5 = 18;
+int silver6 = 32;
+int silver7 = 33;
+int silver8 = 34;
 ```
 For randomization we will utilize `Roll`, to get a nice uniform distribution. First we need to fill everything with a mask:
 ```cpp
@@ -144,7 +144,7 @@ Insert(g:mask);
 ```
 Finally we randomize our tiles over the mask we just placed:
 ```cpp
-Insert(silver:1, silver:2, silver:3, silver:4, silver:5, silver:6, silver:7, silver:8).If(
+Insert(silver1, silver2, silver3, silver4, silver5, silver6, silver7, silver8).If(
     IndexAt([0, 0]).Is(g:mask)
 ).Roll();
 ```
@@ -154,20 +154,20 @@ Insert(silver:1, silver:2, silver:3, silver:4, silver:5, silver:6, silver:7, sil
 #include "base.r"
 #tileset "generic_unhookable"
 
-int silver:1 = 1;
-int silver:2 = 2;
-int silver:3 = 16;
-int silver:4 = 17;
-int silver:5 = 18;
-int silver:6 = 32;
-int silver:7 = 33;
-int silver:8 = 34;
+int silver1 = 1;
+int silver2 = 2;
+int silver3 = 16;
+int silver4 = 17;
+int silver5 = 18;
+int silver6 = 32;
+int silver7 = 33;
+int silver8 = 34;
 
 AutoMapper("Rolling Stones");
 NewRun();
 
 Insert(g:mask);
-Insert(silver:1, silver:2, silver:3, silver:4, silver:5, silver:6, silver:7, silver:8).If(
+Insert(silver1, silver2, silver3, silver4, silver5, silver6, silver7, silver8).If(
     IndexAt([0, 0]).Is(g:mask)
 ).Roll();
 ```
