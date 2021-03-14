@@ -96,6 +96,18 @@ Insert(0).If(IndexAt([0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1,
 ```
 
 ## Example
+In this example, we will improve our automapper, which randomized silver 1x1 unhooks. This is how our rule looks currently:
+```cpp
+Insert(silver1, silver2, silver3, silver4, silver5, silver6, silver7, silver8).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Roll();
+```
+It's not bad, but we can make it better. Firstly we should consider placing rotated tiles as well. All of them except `silver8`, change with every rotation. Let's use a utility function to generate rotations for us:
+```cpp
+Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Roll();
+```
 todo...
 
 ## Full code
