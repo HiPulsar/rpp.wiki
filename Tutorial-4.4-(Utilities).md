@@ -96,44 +96,21 @@ Insert(0).If(IndexAt([0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1,
 ```
 
 ## Example
-In this example, we will improve our automapper, which randomized silver 1x1 unhooks. This is how our rule looked like:
+In this example, we will slightly improve our automapper, which randomized silver 1x1 unhooks. Our goal is to add rotations to it, as well as some custom probabilities. As a remainder, here is our old rule:
 ```cpp
 Insert(silver1, silver2, silver3, silver4, silver5, silver6, silver7, silver8).If(
     IndexAt([0, 0]).Is(g:mask)
 ).Roll();
 ```
-It's not bad, but we can make it better. Firstly we should consider renaming our tiles and splitting them into groups, based on their characteristics. This will help us better visualize our automapper:
+Firstly let's think about the rotations. If we look at the tiles, we will see, that all of them, except for `silver8`, look different with every rotation. We can therefore generate all rotations for these tiles, by using one of the utility functions. We can simply write:
 ```cpp
-int silver1 = 2;
-int silver2 = 16;
-int silver3 = 17;
-int silver4 = 32;
-
-int silver:bolts1 = 1;
-int silver:bolts2 = 18;
-
-int silver:1tiny = 33;
-
-int silver:4tiny = 34
-```
-Each of these groups will get its own treatment. We start by filling everything with a mask:
-```cpp
-Insert(g:mask);
-```
-Now let's think how to approach the randomization. We could make everything with a single `Insert`, but trust me it would be very messy and also pretty limiting. Sometimes it's better to split our code into smaller pieces and that's what we're gonna do here. We'll handle each group separately. We will write them in order, starting with the rarest one:
-```cpp
-Insert(silver:4tiny).If(
+Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(2);
+).Roll();
 ```
-Because this tile looks the same with every rotation, we can simply ignore them. To get a nicer distribution, let's also test for duplicates:
-```cpp
-Insert(silver:4tiny).If(
-    IndexAt([0, 0]).Is(g:mask).IsNotNextTo(this)
-).Chance(2);
-```
-Next one will be a little bit tricky. If we look at a tile `33` and its rotations, we will notice that mirrored rotations seem almost identical to non-mirrored ones. We will count that as a duplicate and therefore we need to test them. In this case however, we can't use `this`.
-
+Notice that `silver8` is not inside of `util:All()`, so rotations won't be generated for it.<br/>
+<br/>
+Next step will be to nicely distribute all of our tiles. Instead of using `Roll()`, we will make use of `Chance()`
 todo...
 
 ## Full code
