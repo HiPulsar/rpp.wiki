@@ -1,4 +1,4 @@
-In this part, we will look at some of the utility functions and then create an automapper, that makes use of them.
+In this part, we will look at some of the utility functions and then see some of them in practice.
 
 ## About utils
 In r++ there are plenty of functions, which help us simplify our code. We will be mostly using them in combination with other functions. All of them are easy to distinguish, since their names start with `util:`. Let's have a look at some of them.
