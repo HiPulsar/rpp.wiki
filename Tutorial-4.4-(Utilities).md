@@ -114,7 +114,7 @@ Next step will be to nicely distribute all of our tiles. Instead of using `Roll(
 ```cpp
 Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(util:Copies(10, 48), util:Copies(12, 8), 30);
+).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
 ```
 
 ## Full code
