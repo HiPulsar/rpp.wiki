@@ -1,0 +1,21 @@
+To close off this tutorial, we will look at some common mistakes, that could give you a headache.
+
+## Example 1 - Only no rotation
+As we already know, in r++ there is a difference between no rotation and a rotation `N`, which represents no rotation. Sometimes we may need to check for `N` and intuitively we write:
+```cpp
+Insert(0).If(
+    IndexAt([0, 0]).Is(1)
+);
+```
+Then we run such automapper, and it turns out that it removes all tiles `1` instead of just `1` with no rotation. This happens a lot, so always remember to use `.N` to avoid it:
+```cpp
+Insert(0).If(
+    IndexAt([0, 0]).Is(1.N)
+);
+```
+
+## Example 2 - Borders with overriding
+todo...
+
+## Example 3 - Borders on empty tiles
+todo...
