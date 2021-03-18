@@ -7,7 +7,7 @@ Insert(0).If(
     IndexAt([0, 0]).Is(1)
 );
 ```
-Then we run such automapper, and it turns out that it removes all tiles `1` instead of just `1` with no rotation. This happens a lot, so always remember to use `.N` to avoid it:
+Then we run such automapper, and it turns out that it removes all tiles `1` instead of just `1` with no rotation. This happens a lot, so always remember to use `.N`:
 ```cpp
 Insert(0).If(
     IndexAt([0, 0]).Is(1.N)
@@ -15,6 +15,13 @@ Insert(0).If(
 ```
 
 ## Example 2 - Borders with overriding
+We've already seen this one in the part about overriding, but we'll go through it again. This problem occurs, when we test for a specific tile. Let's say we have the following rule:
+```cpp
+Insert(1, 2, 3).If(
+    IndexAt([0, 0]).IsWall(top)
+).TestIndices(g:mask).Roll();
+```
+
 todo...
 
 ## Example 3 - Borders on empty tiles
