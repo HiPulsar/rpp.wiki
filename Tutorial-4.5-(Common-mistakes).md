@@ -36,4 +36,15 @@ Insert(1, 2, 3).If( // rolls tiles on our mask
 ```
 
 ## Example 3 - Borders on empty tiles
-todo...
+This is another problem with borders, which occurs when we test for empty tiles. Let's say we have a rule like this:
+```cpp
+Insert(1).If(
+    IndexAt([0, 0]).IsWall(top)
+).TestIndices(0);
+```
+Now empty tiles behave like full tiles and vice versa. Everything seems to be alright, so where's the catch? For some reason automapper places our tile on the top edge of the map. Why is that? Simply because automapper treats a tile outside of the map as a non-empty tile, which means, the edge of the map is now also a border. To fix this, we need to be more specific:
+```cpp
+Insert(1).If(
+    IndexAt([0, 0]).IsWall(top).IsNotEdge(top)
+).TestIndices(0);
+```
