@@ -17,12 +17,23 @@ Insert(0).If(
 ## Example 2 - Borders with overriding
 We've already seen this one in the part about overriding, but we'll go through it again. This problem occurs, when we test for a specific tile. Let's say we have the following rule:
 ```cpp
+NewRun();
 Insert(1, 2, 3).If(
     IndexAt([0, 0]).IsWall(top)
 ).TestIndices(g:mask).Roll();
 ```
+This may seem correct, but it's not. Even though we don't enable overriding anywhere, this will create vertical stripes all over our mask. We need to remember, that `Roll()` enables overriding automatically, it simply needs it to work properly. We can fix this, by splitting it into 2 runs:
+```cpp
+NewRun();
+Insert(254).If( // places another mask only where the top wall tiles are located
+    IndexAt([0, 0]).IsWall(top)
+).TestIndices(g:mask);
 
-todo...
+NewRun();
+Insert(1, 2, 3).If( // rolls tiles on our mask
+    IndexAt([0, 0]).Is(254)
+).Roll();
+```
 
 ## Example 3 - Borders on empty tiles
 todo...
