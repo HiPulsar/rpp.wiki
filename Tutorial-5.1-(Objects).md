@@ -20,7 +20,7 @@ todo...
 
 ## Other properties
 One of the properties exclusive to objects, is that they can only contain unique indices and there's a good reason for that. Without this simple property, r++ would need a much more complex mechanism to cope with objects.<br/>
-This property creates another limitation. We cannot rotate individual indices, which means, that it's impossible to let's say, create a 2x2 object using only a single corner with 4 different rotations. We can only rotate an object as a whole.<br/>
+This property however, creates another limitation. We cannot rotate individual indices, which means, that it's impossible to let's say, create a 2x2 object using only a single corner with 4 different rotations. We can only rotate an object as a whole.<br/>
 <br/>
 Another property, is that objects are stored in the exact same way, as they are in a tileset. What you see, is what you get. The relative position of the tiles doesn't change.<br/>
 <br/>
