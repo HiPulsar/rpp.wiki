@@ -6,8 +6,8 @@ In r++ objects are used to represent multiple tiles as a whole. They can be a tr
 ## Creating an object
 To create an object we follow the same principle as when creating integers. We give it a type, which in this case is `object` and assign some value to it. Here a value is where it gets tricky. Fortunately **base.r** provides 2 simple functions, which we can use to generate an object. Here are both ways to generate the same object:
 ```cpp
-object tile:2x2:1 = Indices(1, 2, 17, 18);
-object tile:2x2:2 = Rect(1, 18);
+object big1 = Indices(1, 2, 17, 18);
+object big2 = Rect(1, 18);
 ```
 todo...
 
