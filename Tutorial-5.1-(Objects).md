@@ -15,7 +15,7 @@ todo...<br/>
 And here's an anchor of a 4x4 circle:<br/>
 todo...<br/>
 <br/>
-Let's say, that we have a 3x2 object, just like the one above. If we were to rotate this object by 90° clockwise, its anchor would be located in the top right corner and by definition it wouldn't be an anchor anymore. That's why whenever we rotate an object, its anchor changes accordingly:<br/>
+Let's say, that we have a 3x2 object, just like the one above. If we were to rotate it by 90° clockwise, its anchor would be located in the top right corner and by definition it wouldn't be an anchor anymore. That's why whenever we rotate an object, its anchor changes accordingly:<br/>
 todo...
 
 ## Other properties
