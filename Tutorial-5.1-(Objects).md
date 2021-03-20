@@ -9,7 +9,7 @@ Objects support pretty much everything that integers do. We can rotate them, ins
 Every object in r++ contains a special tile, called anchor. An anchor is simply the top most and then left most tile of an object.
 > Note: not top left!
 
-Here's an anchor of a 3x2 rectangle:<br/>
+For example here's an anchor of a 3x2 rectangle:<br/>
 todo...<br/>
 <br/>
 And here's an anchor of a 4x4 circle:<br/>
