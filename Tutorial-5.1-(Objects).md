@@ -9,6 +9,8 @@ To create an object we follow the same principle as when creating integers. We g
 object big1 = Indices(1, 2, 17, 18);
 object big2 = Rect(1, 18);
 ```
+Both of these objects will contain tiles `1`, `2`, `17`, `18`.<br/>
+<br/>
 todo...
 
 ## Anchor tile
