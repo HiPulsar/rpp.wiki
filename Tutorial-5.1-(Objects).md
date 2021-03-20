@@ -9,7 +9,7 @@ Objects support pretty much everything that integers do. We can rotate them, ins
 Every object in r++ contains a special tile, called anchor. An anchor is simply the top most and then the left most tile of an object.
 > Note: not top left!
 
-This one tile is extremely important. Whenever we place some object on the map, in reality we only place its anchor. This is the only tile, that the automapper will use in every test we write. Luckily for us, we don't need to know about the details. Just keep in mind, that the anchor is the only tile used by the automapper. Let's now look at some examples of objects and their anchors.<br/>
+This one tile is extremely important. Whenever we place some object on the map, in reality we only place its anchor. This is the only tile, that the automapper will use in every test we write. Luckily for us, we don't need to know about the details. Just keep in mind, that the anchor is the only tile used by the automapper. Let's now look at some examples of objects and their anchors:<br/>
 todo...<br/>
 <br/>
 todo...<br/>
