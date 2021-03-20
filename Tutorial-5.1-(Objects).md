@@ -30,7 +30,9 @@ todo...<br/>
 You would actually create a 3x3 object.
 
 ## Creating an object
-To create an object, we follow the same principles as with integers. We specify a type, which in this case is `object` and assign some value to it. Here a value is where it gets tricky, fortunately **base.r** provides us 2 simple functions, which we can use to create a new object. Let's say we want to create an object, which represents a 2x2 silver tile from **generic_unhookable**. Here's how we can do it:
+To create an object, we follow the same principles as with integers. We specify a type, which in this case is `object` and assign some value to it. Here a value is where it gets tricky, fortunately **base.r** provides us 2 simple functions, which we can use to create a new object.<br/>
+<br/>
+Let's say we want to create an object, which represents a 2x2 silver tile from **generic_unhookable**. Here's how we can do it:
 ```cpp
 object big1 = Indices(3, 4, 19, 20);
 object big2 = Rect(3, 20);
