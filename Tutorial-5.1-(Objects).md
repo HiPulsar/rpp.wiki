@@ -1,7 +1,7 @@
 In this tutorial you'll learn about another big r++ feature, which is objects. In this part we will see what the objects are and how to create them.
 
 ## About objects
-In r++ objects are used to represent a collection of tiles. They can be for example a tree, a cactus, a lamp or a big unhook, essentially anything made out of more than 1 tile.<br/>
+In r++ objects are used to represent a collection of tiles. They can be for example a tree, a cactus, a lamp or a big unhook, essentially anything made out of more than 1 tile. They can also have any shape, which makes them very flexible.<br/>
 <br/>
 Objects support pretty much everything that integers do. We can rotate them, insert them, create tests for them and so on. On the surface everything is simple and straightforward, but it's not really all that lovely. You need to keep in mind, that objects are very complex and they come with some limitations. We will need to dissect them a bit, in order to be able to use them correctly.
 
@@ -9,13 +9,14 @@ Objects support pretty much everything that integers do. We can rotate them, ins
 Every object in r++ contains a special tile, called anchor. An anchor is simply the top most and then left most tile of an object.
 > Note: not top left!
 
-For example here's an anchor of a 3x2 rectangle:<br/>
+This one tile is extremely important. Whenever we place some object on the map, in reality we only place its anchor. This is the only tile, that the automapper will use in every test we write. Luckily for us, we don't need to know about the details. Just keep in mind, that the anchor is the only tile used by the automapper. Let's now look at some examples of objects and their anchors.<br/>
 todo...<br/>
 <br/>
-And here's an anchor of a 4x4 circle:<br/>
 todo...<br/>
 <br/>
-Let's say, that we have a 3x2 object, just like the one above. If we were to rotate it by 90° clockwise, its anchor would be located in the top right corner and by definition it wouldn't be an anchor anymore. That's why whenever we rotate an object, its anchor changes accordingly:<br/>
+todo...<br/>
+<br/>
+Ok, so we've said that the anchor is always the top most and the left most tile, but what happens when we rotate an object. Let's say, that we have a 3x2 object. If we rotate it by 90° clockwise, its anchor will end up in the top right corner. But wait a minute, doesn't this mean, that the anchor is now a wrong tile? Well, it would be, but luckily r++ can handle this, so whenever we rotate an object, its anchor changes accordingly:<br/>
 todo...
 
 ## Other properties
