@@ -9,9 +9,10 @@ Objects support pretty much everything that integers do. We can rotate them, ins
 Every object in r++ contains a special tile, called anchor. An anchor is simply the top most and then left most tile of an object.
 > Note: not top left!
 
+Here's an anchor of a 3x2 rectangle:<br/>
 todo...<br/>
 <br/>
-And here's an anchor of a 4x4 sphere:<br/>
+And here's an anchor of a 4x4 circle:<br/>
 todo...<br/>
 <br/>
 Let's now go back to the 3x2 object. If we were to rotate this object by 90° clockwise, its anchor would be located in the top right corner and by definition it wouldn't be an anchor anymore. That's why whenever we rotate an object, its anchor changes accordingly:<br/>
