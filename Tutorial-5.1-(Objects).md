@@ -92,7 +92,7 @@ We start by creating a new object, which will represent our tree. For that, we n
 ```javascript
 object tree = Indices(96_100, 112_116, 128_132, 145_146, 161_162);
 ```
-Now we need to insert our tree wherever. To do it, we write:
+Now we need to insert our tree somewhere. To do it, we simply write:
 ```javascript
 InsertObject(tree).At([5, 5]);
 ```
