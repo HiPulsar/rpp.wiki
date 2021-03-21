@@ -74,13 +74,13 @@ Keep in mind, that you should run this preset after you're done working with obj
 ```javascript
 AutoMapper("1");
 /*
-    do stuff with some objects
+    do stuff
 */
 preset.FillObjects(/* list of objects */);
 
 AutoMapper("2");
 /*
-    do stuff with some objects
+    do stuff
 */
 preset.FillObjects(/* list of objects */);
 ```
