@@ -98,7 +98,7 @@ InsertObject(tree).At([5, 5]);
 ```
 This will place an anchor of our tree, at the position `[5, 5]`.<br/>
 <br/>
-Finally we need to fill our object, using a preset:
+Now that our anchor is placed, we can fill it using a preset:
 ```javascript
 preset.FillObjects(tree);
 ```
