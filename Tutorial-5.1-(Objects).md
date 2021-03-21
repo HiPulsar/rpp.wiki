@@ -38,7 +38,7 @@ To create an object, we follow the same principles as with integers. We specify 
 > Note: objects have `N` rotation by default.
 
 Let's say we want to create an object, which represents a 2x2 silver tile from **generic_unhookable**. Here's how we can do it:
-```cpp
+```javascript
 object big1 = Indices(3, 4, 19, 20);
 object big2 = Rect(3, 20); // can be also written as Rect([3, 0], [4, 1])
 ```
@@ -55,7 +55,7 @@ todo...
 todo...
 
 ## Full Code
-```cpp
+```javascript
 #include "base.r"
 #include "base.p"
 #tileset "grass_doodads"
