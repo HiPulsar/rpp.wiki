@@ -31,14 +31,41 @@ todo...<br/>
 You would actually create a 3x3 object.
 
 ## Creating an object
-To create an object, we follow the same principles as with integers. We specify a type, which in this case is `object` and assign some value to it. Here a value is where it gets tricky, fortunately **base.r** provides us 2 simple functions, which we can use to create a new object.<br/>
-<br/>
+To create an object, we follow the same principles as with integers. We specify a type, which in this case is `object` and assign some value to it. Here a value is where it gets tricky. Fortunately, **base.r** provides us 2 simple functions, which we can use to create a new object:
+* `Indices` returns an object containing given indices.
+* `Rect` takes a top left and a bottom right corner of a rectangle and returns an object containing all indices inside of that rectangle.
+
+> Note: objects have `N` rotation by default.
+
 Let's say we want to create an object, which represents a 2x2 silver tile from **generic_unhookable**. Here's how we can do it:
 ```cpp
 object big1 = Indices(3, 4, 19, 20);
-object big2 = Rect(3, 20);
+object big2 = Rect(3, 20); // can be also written as Rect([3, 0], [4, 1])
 ```
 Both of these objects will contain tiles `3`, `4`, `19`, `20`.<br/>
 <br/>
 
+## InsertObject
+Because objects are different than integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
+
+## A preset for filling objects
 todo...
+
+## Example
+todo...
+
+## Full Code
+```cpp
+#include "base.r"
+#include "base.p"
+#tileset "grass_doodads"
+
+AutoMapper("World tree");
+NewRun();
+
+object tree = Indices(96_100, 112_116, 128_132, 145_146, 161_162);
+
+InsertObject(tree).At([5, 5]);
+
+preset.FillObjects(tree);
+```
