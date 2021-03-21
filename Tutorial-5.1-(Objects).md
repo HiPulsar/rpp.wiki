@@ -86,7 +86,22 @@ preset.FillObjects(/* list of objects */);
 ```
 
 ## Example
-todo...
+In this short example, we will do something very simple and not really practical. Our goal is to make an automapper, which will place a tree from **grass_doodads** tileset somewhere on our map.<br/>
+<br/>
+We start by creating a new object, which will represent our tree. For that, we need to look at the tileset and write down all of the indices:
+```javascript
+object tree = Indices(96_100, 112_116, 128_132, 145_146, 161_162);
+```
+Now we need to insert our tree wherever. To do it, we write:
+```javascript
+InsertObject(tree).At([5, 5]);
+```
+This will place an anchor of our tree, at the position `[5, 5]`.<br/>
+<br/>
+Finally we need to fill our object, using a preset:
+```javascript
+preset.FillObjects(tree);
+```
 
 ## Full Code
 ```javascript
