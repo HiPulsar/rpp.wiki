@@ -49,18 +49,41 @@ Both of these objects will contain tiles `3`, `4`, `19`, `20`.<br/>
 Because objects are different than integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
 
 ## Filling objects
-As we already know, whenever we insert an object, we in fact insert only its anchor. We need to place the other tiles later. For that, we will use a preset.<br/>
+As we already know, whenever we insert an object, we in fact insert only its anchor. We need to also place the other tiles somehow. For that, we will use a preset.<br/>
 <br/>
 Presets are nothing more than reusable runs. r++ provides a collection of presets in the **base.p** file. To use them we need to import this file, just like we do with **base.r**:
 ```javascript
 #include "base.p"
 ```
-Important thing to note here, is that all of the presets provided in **base.p** require **base.r** to work. Therefore remember to always import **base.p** after **base.r**:
+Important thing to note here, is that all of the presets provided in **base.p** require **base.r** to work. Therefore remember to always import them in the following order:
 ```javascript
 #include "base.r"
 #include "base.p"
 ```
-todo...
+Now that we have an access to all of the presets, we can use the one we're interested in. It is called `FillObjects` and as its name suggests, it's simply filling objects. Here's how to use it:
+```javascript
+object big = Indices(3, 4, 19, 20);
+/*
+    do stuff
+*/
+preset.FillObjects(big.N, big.R);
+```
+As you can see, it is very similar to other functions we've been using so far. The only difference, is that we precede it with a `preset` keyword, followed by a `.`. `FillObjects` will fill all of the objects, that we give to it.<br/>
+<br/>
+Keep in mind, that you should run this preset after you're done working with objects. You need to repeat that for every automapper:
+```javascript
+AutoMapper("1");
+/*
+    do stuff with some objects
+*/
+preset.FillObjects(/* list of objects */);
+
+AutoMapper("2");
+/*
+    do stuff with some objects
+*/
+preset.FillObjects(/* list of objects */);
+```
 
 ## Example
 todo...
