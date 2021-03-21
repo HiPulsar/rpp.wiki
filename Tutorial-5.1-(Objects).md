@@ -109,7 +109,7 @@ preset.FillObjects(tree);
 #include "base.p"
 #tileset "grass_doodads"
 
-AutoMapper("Yggdrasil");
+AutoMapper("Entree");
 NewRun();
 
 object tree = Indices(96_100, 112_116, 128_132, 145_146, 161_162);
