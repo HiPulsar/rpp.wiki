@@ -48,7 +48,7 @@ Both of these objects will contain tiles `3`, `4`, `19`, `20`.<br/>
 ## InsertObject
 Because objects are different than integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
 
-## A preset for filling objects
+## Filling objects
 todo...
 
 ## Example
