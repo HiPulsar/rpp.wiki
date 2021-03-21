@@ -92,15 +92,17 @@ We start by creating a new object, which will represent our tree. For that, we n
 ```javascript
 object tree = Indices(96_100, 112_116, 128_132, 145_146, 161_162);
 ```
-Now we need to insert our tree somewhere. To do it, we simply write:
+Now we need to insert our tree somewhere. Let's insert a few of them, we can even mirror one:
 ```javascript
 InsertObject(tree).At([5, 5]);
+InsertObject(tree).At([15, 5]);
+InsertObject(tree.V).At([5, 15]);
 ```
-This will place an anchor of our tree, at the position `[5, 5]`.<br/>
+This will place anchors at positions `[5, 5]`, `[15, 5]`, `[5, 15]`.<br/>
 <br/>
-Now that our anchor is placed, we can fill it using a preset:
+Now that our objects are placed, we can fill them using a preset:
 ```javascript
-preset.FillObjects(tree);
+preset.FillObjects(tree, tree.V);
 ```
 
 ## Full Code
@@ -109,12 +111,14 @@ preset.FillObjects(tree);
 #include "base.p"
 #tileset "grass_doodads"
 
-AutoMapper("Entree");
+AutoMapper("Countrees");
 NewRun();
 
 object tree = Indices(96_100, 112_116, 128_132, 145_146, 161_162);
 
 InsertObject(tree).At([5, 5]);
+InsertObject(tree).At([15, 5]);
+InsertObject(tree.V).At([5, 15]);
 
-preset.FillObjects(tree);
+preset.FillObjects(tree, tree.V);
 ```
