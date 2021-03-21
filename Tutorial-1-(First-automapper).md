@@ -7,26 +7,26 @@ r++ allows us to tell the automapper what to change, and when. Let's try to writ
 
 ## Setting up
 The very first line of every automapper will look like this:
-```cpp
+```javascript
 #include "base.r"
 ```
 Why is it so important? Well, **base.r** is nothing more than a huge wall of code, which defines a whole bunch of useful instructions for the automapper. To be able to use them, first we need to import them and `#include` does exactly that. It grabs the file we specified inside the quotes `""` and pastes its content in that line.
 > Note: _r++ uses paths relative to the directory, from which you're running the program._
 
 Next we will set the name of the generated file:
-```cpp
+```javascript
 #tileset "generic_unhookable"
 ```
 This line tells the program to generate a file called **generic_unhookable.rules**.<br/>
 <br/>
 Additionally, we can also change the default directory to which the file is going to be generated:
-```cpp
+```javascript
 #path "C:\Pandora's Box"
 ```
 Now the file is going to be generated in `C:\Pandora's Box`.
 
 There's one last setting, which deserves to be mentioned:
-```cpp
+```javascript
 #stack "100"
 ```
 This tells the program, how many MBs of memory it is allowed to use. By default it is set to `50`.
@@ -35,7 +35,7 @@ This tells the program, how many MBs of memory it is allowed to use. By default 
 Now that everything is set and ready, we can dive into the actual code. We will create our first automapper, which is going to clear every tile from the map.<br/>
 <br/>
 In r++, every automapper has to follow a certain order, otherwise the program will throw an error. Before we can create any rules, first we need to create a new automapper and give it some name. This name is going to be displayed in the editor. We do this by writing:
-```cpp
+```javascript
 AutoMapper("Sweeper");
 ```
 > Note: _r++ is case sensitive: Automapper is not the same as AutoMapper._
@@ -46,11 +46,11 @@ It's worth noting, that every line of code in r++ ends with `;`. There are some 
 Next step after creating an automapper, is creating a new run. This is what makes the automapper traverse through all of the tiles, one by one.<br/>
 <br/>
 To create a new run, we write:
-```cpp
+```javascript
 NewRun();
 ```
 Additionally r++ comes with a feature, which allows you to create multiple copies of the run: 
-```cpp
+```javascript
 NewRun(3); // 3 copies
 ```
 
@@ -58,7 +58,7 @@ NewRun(3); // 3 copies
 Next up are rules. This is the fuel for automappers. With rules we can tell the automapper what to place, and under what conditions.<br/>
 <br/>
 In our case, we want the automapper to clear every tile from the map, therefore, we need to replace all of them with an empty tile. We can do this by simply writing:
-```cpp
+```javascript
 Insert(0);
 ```
 This line tells the automapper to insert a tile `0`, which stands for an empty tile.<br/>
@@ -67,11 +67,11 @@ This line tells the automapper to insert a tile `0`, which stands for an empty t
 In r++ we can write comments, which are ignored by the program. We have a choice between single line and multi line comments.<br/>
 <br/>
 To write a single line comment we precede it with `//`:
-```cpp
+```javascript
 // ignored text
 ```
 To write a multi line comment we enclose it with `/*` and `*/`:
-```cpp
+```javascript
 /*
    ignored
    text
@@ -82,7 +82,7 @@ To write a multi line comment we enclose it with `/*` and `*/`:
 To generate rules from r++ code, simply drag and drop your file onto **rules++.exe**. Make sure that **base.r** is in the same directory as your automapper.
 
 ## Full code
-```cpp
+```javascript
 #include "base.r"
 #tileset "generic_unhookable"
 
