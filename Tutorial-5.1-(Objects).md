@@ -49,6 +49,17 @@ Both of these objects will contain tiles `3`, `4`, `19`, `20`.<br/>
 Because objects are different than integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
 
 ## Filling objects
+As we already know, whenever we insert an object, we in fact insert only its anchor. We need to place the other tiles later. For that, we will use a preset.<br/>
+<br/>
+Presets are nothing more than reusable runs. r++ provides a collection of presets in the **base.p** file. To use them we need to import this file, just like we do with **base.r**:
+```javascript
+#include "base.p"
+```
+Important thing to note here, is that all of the presets provided in **base.p** require **base.r** to work. Therefore remember to always import **base.p** after **base.r**:
+```javascript
+#include "base.r"
+#include "base.p"
+```
 todo...
 
 ## Example
@@ -60,7 +71,7 @@ todo...
 #include "base.p"
 #tileset "grass_doodads"
 
-AutoMapper("World tree");
+AutoMapper("Yggdrasil");
 NewRun();
 
 object tree = Indices(96_100, 112_116, 128_132, 145_146, 161_162);
