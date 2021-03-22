@@ -45,7 +45,7 @@ Insert(1, 2, 3).Roll(); // <- uniform distribution
 Insert(1, 2, 3).Chance(1, 30, 69); // <- 1% for 1, 30% for 2, 69% for 3
 ```
 
-Important thing to note, is that you can give any amount of values to `Chance()` and they don't necessarily need to add up to `100`. In case they exceed `100`, they will be normalized. Also if you give it less values than the tiles, it will keep rolling back to the beginning of the list. Here's an example:
+Important thing to note, is that you can give any amount of values to `Chance` and they don't necessarily need to add up to `100`. In case they exceed `100`, they will be normalized. Also if you give it less values than the tiles, it will keep rolling back to the beginning of the list. Here's an example:
 ```javascript
 // less values
 Insert(1, 2, 3).Chance(10); // <- 10% for 1, 2 and 3
@@ -54,7 +54,7 @@ Insert(1, 2, 3, 4, 5).Chance(5, 10); // <- 5% for 1, 10% for 2, 5% for 3, 10% fo
 // values exceeding 100
 Insert(1, 2, 3).Chance(40, 80, 80); // <- results in 20% for 1, 40% for 2 and 3
 ```
-All of the functions mentioned above can be freely combined and swapped around, with an exception for `Insert()`:
+All of the functions mentioned above can be freely combined and swapped around, with an exception for `Insert`:
 ```javascript
 Insert(1, 2, 3).Chance(10).NoDefaultPosRule();
 Insert(1, 2, 3).NoDefaultPosRule().Chance(10);
@@ -76,7 +76,7 @@ Insert(1).At([0, 5]);
 This will generate a special test, which places a tile `1` at position `[0, 5]`. Keep in mind, that it can't be combined with other tests. If you try to, they will be simply ignored.
 
 ## Tests
-Now that we have the optional things out of the way, we can focus on the most important part of every rule, which is `If()`. This is where we're gonna be writing all of our tests. Tests are created using `IndexAt()` and it looks like this:
+Now that we have the optional things out of the way, we can focus on the most important part of every rule, which is `If`. This is where we're gonna be writing all of our tests. Tests are created using `IndexAt` and it looks like this:
 ```javascript
 Insert(1).If(
     IndexAt([0, 0]).Is(5).IsNot(5.V)
@@ -84,9 +84,9 @@ Insert(1).If(
 ```
 Here the automapper will test, whether a tile at position `[0, 0]` is `5`, no matter its rotation. Then it will test, whether it's not `5` with `V` rotation. Therefore every tile `5`, except for the ones with `V` rotation, will be replaced. This test will be run for every tile on the map.<br/>
 <br/>
-Positions given to `IndexAt()` are relative to the automapped tile. What does this mean? Imagine you pick a random tile on the map. Position `[0, 0]` refers to that tile, `[-1, 0]` refers to the tile on the left, `[1, 0]` refers to the tile on the right, and so on.<br/>
+Positions given to `IndexAt` are relative to the automapped tile. What does this mean? Imagine you pick a random tile on the map. Position `[0, 0]` refers to that tile, `[-1, 0]` refers to the tile on the left, `[1, 0]` refers to the tile on the right, and so on.<br/>
 <br/>
-`IndexAt()` should only be used inside `If()`. You can write as many of them as you want. They are separated with either `,` or `and`. We could write the above rule like this:
+`IndexAt` should only be used inside `If`. You can write as many of them as you want. They are separated with either `,` or `and`. We could write the above rule like this:
 ```javascript
 Insert(1).If(
     IndexAt([0, 0]).Is(5),
@@ -105,11 +105,11 @@ But in the end, it's up to your preference.<br/>
 r++ provides plenty of such tests, for almost everything you will ever need. We'll talk about them more in the next part.
 
 ## Masks
-Now let's go back to `Roll()` and `Chance()` for a second. I mentioned before, that the examples above won't work. This is because of the way these functions work. If we write:
+Now let's go back to `Roll` and `Chance` for a second. I mentioned before, that the examples above won't work. This is because of the way these functions work. If we write:
 ```javascript
 Insert(1, 2, 3).Chance(20, 30, 50);
 ```
-You may think, that each rule will end up with exactly `20%`, `30%` and `50%`, but it's not the case. Let's take the last value under the radar. Here `Chance()` needs to compensate for the fact, that the previous 2 tiles already replaced half of the tiles (20% + 30% is 50%). This means it has only 50% of the tiles left to work with. Therefore, to fill a half of the whole (where there's only half left), this rule needs a 100% chance.<br/>
+You may think, that each rule will end up with exactly `20%`, `30%` and `50%`, but it's not the case. Let's take the last value under the radar. Here `Chance` needs to compensate for the fact, that the previous 2 tiles already replaced half of the tiles (20% + 30% is 50%). This means it has only 50% of the tiles left to work with. Therefore, to fill a half of the whole (where there's only half left), this rule needs a 100% chance.<br/>
 Now because we rely on a default test, we will never get to see tiles `1` and `2`. After all, the default test will pass for all of our rules, meaning that the last rule with 100% chance will be always the chosen one.<br/>
 <br/>
 To fix this, we need to use a mask, which is just simply any tile, that we don't use. In r++ we can use `g:mask`, which represents a tile `255`.
