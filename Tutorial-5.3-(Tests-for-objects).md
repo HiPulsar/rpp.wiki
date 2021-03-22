@@ -123,6 +123,8 @@ Example:
 InsertObject(green:2x2).If(
     Object().IsNotOverlapping(green:2x2, blue:2x2)
 );
+
+preset.FillObjects(green:2x2);
 ```
 todo...
 
