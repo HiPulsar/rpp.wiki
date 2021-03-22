@@ -38,7 +38,7 @@ preset.FillObjects(green:2x1);
 todo...
 
 ## IsOver
-Tests whether the object is over any of the given objects. This function only compares anchors.<br/>
+Tests whether the object is over any of the given objects. This function only tests anchors.<br/>
 <br/>
 Example:
 ```javascript
