@@ -51,7 +51,7 @@ preset.FillObjects(green:2x2);
 todo...
 
 ## IsEdge
-Tests whether the object is on the edge of the map. We can choose 1 out of 8 edges: top, left, bottom, right, topLeft, bottomLeft, topRight, bottomRight.<br/>
+Tests whether the object is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
 <br/>
 Example:
 ```javascript
@@ -64,7 +64,7 @@ preset.FillObjects(green:2x1);
 todo...
 
 ## IsNotEdge
-Tests whether the object is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: top, left, bottom, right.<br/>
+Tests whether the object is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`.<br/>
 <br/>
 Example:
 ```javascript
