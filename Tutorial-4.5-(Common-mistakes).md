@@ -22,7 +22,7 @@ Insert(1, 2, 3).If(
     IndexAt([0, 0]).IsWall(top).TestIndices(g:mask)
 ).Roll();
 ```
-This may seem correct, but it's not. Even though we don't enable overriding anywhere, this will create vertical stripes all over our mask. We need to remember, that `Roll()` enables overriding automatically, it simply needs it to work properly. We can fix this, by splitting it into 2 runs:
+This may seem correct, but it's not. Even though we don't enable overriding anywhere, this will create vertical stripes all over our mask. We need to remember, that `Roll` enables overriding automatically, it simply needs it to work properly. We can fix this, by splitting it into 2 runs:
 ```javascript
 NewRun();
 Insert(254).If( // places another mask only where the top wall tiles are located
