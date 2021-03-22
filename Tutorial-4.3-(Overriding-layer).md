@@ -40,26 +40,26 @@ Imagine we have a layer, where some tiles are already placed and we don't want t
 Let's see what happens, when we try to create a wall, but we change the default behavior of `IsWall()`. Instead of testing full tiles, we want it to only test our mask. We can do this by using `TestIndices()`, which we will talk about shortly:
 ```javascript
 Insert(green).If(
-    IndexAt([0, 0]).IsWall(top)
-).TestIndices(red);
+    IndexAt([0, 0]).IsWall(top).TestIndices(red)
+);
 ```
 todo...<br/>
 This time overriding resulted in some weird green vertical stripes, meanwhile copy does exactly what we expected. This is for the same reason as before. With overriding, automapper knows about every change, that takes place. The red shape keeps changing and our rule becomes valid for other tiles. Without overriding, the red shape won't change for the whole duration of the run.
 
 ## Testing specific tiles
-Some of the tests in r++ work on full and empty tiles by default and there are times, when we need to change this behavior. That's where `TestIndices()` comes in. By using it, we send a request to our test, to use the tiles we want, instead of default full and empty. Keep in mind, that not many tests have this option available. From what we know so far, only `IsWall()`, `IsOuterCorner()` and `IsInnerCorner()` support it.<br/>
+Some of the tests in r++ work on full and empty tiles by default and there are times, when we need to change this behavior. That's where `TestIndices()` comes in. By using it, we send a request to our test, to use the tiles we want, instead of the default ones. Keep in mind, that not many tests have this option available. From what we know so far, only `IsWall()`, `IsOuterCorner()` and `IsInnerCorner()` support it.<br/>
 <br/>
 Here's an example of how we can use it:
 ```javascript
 Insert(1).If(
-    IndexAt([0, 0]).IsWall(top)
-).TestIndices(10, 255.V);
+    IndexAt([0, 0]).IsWall(top).TestIndices(10, 255.V)
+);
 ```
-This will tell the program to generate rules for `10` and `255.V`.<br/>
+This will tell the program to generate tests for `10` and `255.V`.<br/>
 <br/>
 With `TestIndices()` we can also swap full and empty by writing:
 ```javascript
 Insert(1).If(
-    IndexAt([0, 0]).IsWall(top)
-).TestIndices(0);
+    IndexAt([0, 0]).IsWall(top).TestIndices(0)
+);
 ```
