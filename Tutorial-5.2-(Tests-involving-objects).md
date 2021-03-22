@@ -1,0 +1,16 @@
+In this part we will cover the remaining tests for indices, which we didn't learn about before, simply because of the lack of knowledge about objects. We will finish it off with some simple example.
+
+## HasSpaceFor
+todo...
+
+## IsOverlapping
+todo...
+
+## IsNotOverlapping
+todo...
+
+## Example
+todo...
+
+## Full code
+todo...
