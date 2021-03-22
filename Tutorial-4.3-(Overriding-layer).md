@@ -15,14 +15,14 @@ Ok so, what does it do? In short, it tells the automapper to modify the original
 I don't expect you to understand this, but worry not, we'll now look at some examples, to see how the automapper behaves with and without overriding switch.
 
 ## Override vs copy
-I never mentioned it earlier, but we've been already using overriding in our examples, whenever we used `Roll()` or `Chance()`. Why does r++ need it for randomization? Because, as we already know, there is no way of choosing one rule randomly. Overriding makes it possible to simulate this. We could easily observe this with `Roll()`, if it didn't enable overriding automatically. So let's imagine, that it doesn't. Here's how it would behave with and without overriding:
+I never mentioned it earlier, but we've been already using overriding in our examples, whenever we used `Roll` or `Chance`. Why does r++ need it for randomization? Because, as we already know, there is no way of choosing one rule randomly. Overriding makes it possible to simulate this. We could easily observe this with `Roll`, if it didn't enable overriding automatically. So let's imagine, that it doesn't. Here's how it would behave with and without overriding:
 ```javascript
 Insert(red, green, blue).If(
    IndexAt([0, 0]).Is(yellow)
 ).Roll();
 ```
 ![](https://github.com/Aerll/rpp/blob/master/wiki/43_rolloverride.gif?raw=true) ![](https://github.com/Aerll/rpp/blob/master/wiki/43_rollnooverride.gif?raw=true)<br/>
-As you can see, something weird happened to the version without overriding, even though we used a mask, it's all blue. Not a result we would expect. First let's have a look at what this line really does. `Roll()` will generate the following rules:
+As you can see, something weird happened to the version without overriding, even though we used a mask, it's all blue. Not a result we would expect. First let's have a look at what this line really does. `Roll` will generate the following rules:
 ```javascript
 Insert(red).If(IndexAt([0, 0]).Is(yellow)).Chance(33.3333);
 Insert(green).If(IndexAt([0, 0]).Is(yellow)).Chance(50);
@@ -37,7 +37,7 @@ Sometimes it is the case, that overriding is giving us wrong results. One such i
 <br/>
 Imagine we have a layer, where some tiles are already placed and we don't want the automapper to touch them. For this, we need to use a mask.<br/>
 <br/>
-Let's see what happens, when we try to create a wall, but we change the default behavior of `IsWall()`. Instead of testing full tiles, we want it to only test our mask. We can do this by using `TestIndices()`, which we will talk about shortly:
+Let's see what happens, when we try to create a wall, but we change the default behavior of `IsWall`. Instead of testing full tiles, we want it to only test our mask. We can do this by using `TestIndices`, which we will talk about shortly:
 ```javascript
 Insert(green).If(
     IndexAt([0, 0]).IsWall(top).TestIndices(red)
@@ -47,7 +47,7 @@ todo...<br/>
 This time overriding resulted in some weird green vertical stripes, meanwhile copy does exactly what we expected. This is for the same reason as before. With overriding, automapper knows about every change, that takes place. The red shape keeps changing and our rule becomes valid for other tiles. Without overriding, the red shape won't change for the whole duration of the run.
 
 ## Testing specific tiles
-Some of the tests in r++ work on full and empty tiles by default and there are times, when we need to change this behavior. That's where `TestIndices()` comes in. By using it, we send a request to our test, to use the tiles we want, instead of the default ones. Keep in mind, that not many tests have this option available. From what we know so far, only `IsWall()`, `IsOuterCorner()` and `IsInnerCorner()` support it.<br/>
+Some of the tests in r++ work on full and empty tiles by default and there are times, when we need to change this behavior. That's where `TestIndices` comes in. By using it, we send a request to our test, to use the tiles we want, instead of the default ones. Keep in mind, that not many tests have this option available. From what we know so far, only `IsWall`, `IsOuterCorner` and `IsInnerCorner` support it.<br/>
 <br/>
 Here's an example of how we can use it:
 ```javascript
@@ -57,7 +57,7 @@ Insert(1).If(
 ```
 This will tell the program to generate tests for `10` and `255.V`.<br/>
 <br/>
-With `TestIndices()` we can also swap full and empty by writing:
+With `TestIndices` we can also swap full and empty by writing:
 ```javascript
 Insert(1).If(
     IndexAt([0, 0]).IsWall(top).TestIndices(0)
