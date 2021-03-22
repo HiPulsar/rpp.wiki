@@ -59,7 +59,7 @@ Insert(g:mask).If(
     IndexAt([0, 0]).IsNotOverlapping(util:All(silver2x2, silver2x2:bolts, silver3x2, silver3x3, silver2x2:1, silver3x2:1))
 );
 ```
-Here we're using `util:All` to generate all rotations for each object. It's one of the utility functions, which can also work with objects.
+Here we're using `util:All` to generate all rotations for each object. It's one of the utility functions, which also works with objects.
 
 ## Full code
 ```javascript
