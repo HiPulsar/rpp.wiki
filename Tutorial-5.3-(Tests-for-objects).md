@@ -9,18 +9,18 @@ InsertObject(:2x2).If(
     Object().HasSpace()
 );
 ```
-Here `Object` refers to each object we're inserting. In our case it's `red:2x2`.
+Here `Object` refers to each object we're inserting. In our case it's `:2x2`.
 
 ## HasSpace
 Tests whether there is enough space to place the object.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
-    Object().HasSpace().IsNotOverlapping(green:2x2)
+InsertObject(green:2x1).If(
+    Object().HasSpace().IsNotOverlapping(green:2x1)
 );
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(green:2x1);
 ```
 todo...
 
@@ -29,11 +29,11 @@ Tests whether the object fits perfectly into a shape.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
-    Object().Fits().IsNotOverlapping(green:2x2)
+InsertObject(green:2x1).If(
+    Object().Fits().IsNotOverlapping(green:2x1)
 );
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(green:2x1);
 ```
 todo...
 
@@ -55,11 +55,11 @@ Tests whether the object is on the edge of the map. We can choose 1 out of 8 edg
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
+InsertObject(green:2x1).If(
     Object().IsEdge(topLeft)
 ).NoDefaultPosRule();
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(green:2x1);
 ```
 todo...
 
@@ -68,11 +68,11 @@ Tests whether the object is not on any of the given edges of the map. We can cho
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
-    Object().IsNotEdge(top, left).IsNotOverlapping(green:2x2)
+InsertObject(green:2x1).If(
+    Object().IsNotEdge(top, left).IsNotOverlapping(green:2x1)
 ).NoDefaultPosRule();
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(green:2x1);
 ```
 todo...
 
@@ -81,11 +81,11 @@ Tests whether any tile of the object is adjacent to one of the given objects. Di
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
-    Object().IsNextTo(blue:2x2).IsNotOverlapping(green:2x2)
+InsertObject(green:2x1).If(
+    Object().IsNextTo(blue:1x2).IsNotOverlapping(green:2x1)
 );
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(green:2x1);
 ```
 todo...
 
@@ -94,11 +94,11 @@ Tests whether all tiles of the object are not adjacent to any of the given objec
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
-    Object().IsNotNextTo(blue:2x2).IsNotOverlapping(green:2x2)
+InsertObject(green:2x1).If(
+    Object().IsNotNextTo(blue:1x2).IsNotOverlapping(green:2x1)
 );
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(green:2x1);
 ```
 todo...
 
@@ -107,11 +107,11 @@ Tests whether the object is overlapping one of the given objects.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
-    Object().IsOverlapping(blue:2x2).IsNotOverlapping(green:2x2)
+InsertObject(green:2x1).If(
+    Object().IsOverlapping(blue:1x2).IsNotOverlapping(green:2x1)
 );
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(green:2x1);
 ```
 todo...
 
@@ -120,11 +120,11 @@ Tests whether the object is not overlapping any of the given objects.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
-    Object().IsNotOverlapping(green:2x2, blue:2x2)
+InsertObject(green:2x1).If(
+    Object().IsNotOverlapping(green:2x1, blue:1x2)
 );
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(green:2x1);
 ```
 todo...
 
