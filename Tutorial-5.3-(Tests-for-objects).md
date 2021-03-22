@@ -55,11 +55,11 @@ Tests whether the object is on the edge of the map. We can choose 1 out of 8 edg
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x1).If(
+InsertObject(green:2x2).If(
     Object().IsEdge(topLeft)
 ).NoDefaultPosRule();
 
-preset.FillObjects(green:2x1);
+preset.FillObjects(green:2x2);
 ```
 todo...
 
@@ -68,16 +68,16 @@ Tests whether the object is not on any of the given edges of the map. We can cho
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x1).If(
-    Object().IsNotEdge(top, left).IsNotOverlapping(green:2x1)
+InsertObject(green:2x2).If(
+    Object().IsNotEdge(top, left).IsNotOverlapping(green:2x2)
 ).NoDefaultPosRule();
 
-preset.FillObjects(green:2x1);
+preset.FillObjects(green:2x2);
 ```
 todo...
 
 ## IsNextTo
-Tests whether any tile of the object is adjacent to one of the given objects. Diagonals aren't included.<br/>
+Tests whether any tile of the object is adjacent to any tile of one of the given objects. Diagonals aren't included.<br/>
 <br/>
 Example:
 ```javascript
@@ -90,7 +90,7 @@ preset.FillObjects(green:2x1);
 todo...
 
 ## IsNotNextTo
-Tests whether all tiles of the object are not adjacent to any of the given objects. Diagonals aren't included.<br/>
+Tests whether all tiles of the object are not adjacent to any tile of any of the given objects. Diagonals aren't included.<br/>
 <br/>
 Example:
 ```javascript
