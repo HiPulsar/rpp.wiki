@@ -30,7 +30,7 @@ Tests whether the object fits perfectly into a shape.<br/>
 Example:
 ```javascript
 InsertObject(green:2x1).If(
-    Object().Fits().IsNotOverlapping(green:2x1)
+    Object().Fits()
 );
 
 preset.FillObjects(green:2x1);
