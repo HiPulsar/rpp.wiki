@@ -183,7 +183,7 @@ Insert(red).If(IndexAt([0, 0]).IsNotNextTo(red));
 ```
 
 ## IsWall
-Tests whether the tile is a wall. We can choose from 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner()` and `IsInnerCorner()`.<br/>
+Tests whether the tile is a wall. We can choose from 4 orientations and freely combine them: `top`, `left`, `bottom`, `right`. We can also combine this test with `IsOuterCorner` and `IsInnerCorner`.<br/>
 <br/>
 Example:
 ```javascript
@@ -194,7 +194,7 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/master/wiki/42_iswall.gif?raw=true)
 
 ## IsOuterCorner
-Tests whether the tile is an outer corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsInnerCorner()`.<br/>
+Tests whether the tile is an outer corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall` and `IsInnerCorner`.<br/>
 <br/>
 Example:
 ```javascript
@@ -205,7 +205,7 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/master/wiki/42_isoutercorner.gif?raw=true)
 
 ## IsInnerCorner
-Tests whether the tile is an inner corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall()` and `IsOuterCorner()`.<br/>
+Tests whether the tile is an inner corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall` and `IsOuterCorner`.<br/>
 <br/>
 Example:
 ```javascript
