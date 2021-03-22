@@ -12,7 +12,7 @@ Insert(green).If(
 todo...
 
 ## IsOverlapping
-Tests whether the tile is overlapping any of the given objects.<br/>
+Tests whether the tile is overlapping one of the given objects.<br/>
 <br/>
 Example:
 ```javascript
