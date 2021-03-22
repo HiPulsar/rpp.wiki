@@ -3,7 +3,7 @@ In this tutorial we will go through all of the tests for objects. At the end, we
 ## Object
 You can think of this function as a replacement for `IndexAt`. Unlike `IndexAt` however, this function doesn't take any coordinates. This is simply because it wouldn't make any sense. We will be using it to write tests for objects in the exact same way as we did up until now.<br/>
 <br/>
-Here's how to use it:
+Example:
 ```javascript
 InsertObject(red:2x2).If(
     Object().HasSpace()
