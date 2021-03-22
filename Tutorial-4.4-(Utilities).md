@@ -108,9 +108,9 @@ Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), 
     IndexAt([0, 0]).Is(g:mask)
 ).Roll();
 ```
-Notice that `silver8` is not inside of `util:All()`, so rotations won't be generated for it.<br/>
+Notice that `silver8` is not inside of `util:All`, so rotations won't be generated for it.<br/>
 <br/>
-Next step will be to nicely distribute all of our tiles. Instead of using `Roll()`, we will make use of `Chance()`. Let's say, that we want to have 3 different chances for `silver1` to `silver6`, `silver7` and `silver8`. We need to remember, that `util:All()` generates 8 tiles from each tile, therefore `Chance()` will need 8 values per tile. Normally we would need to write 57 values, which is simply ridiculous. Fortunately we can make use of another utility function and simply write:
+Next step will be to nicely distribute all of our tiles. Instead of using `Roll`, we will make use of `Chance`. Let's say, that we want to have 3 different chances for `silver1` to `silver6`, `silver7` and `silver8`. We need to remember, that `util:All` generates 8 tiles from each tile, therefore `Chance` will need 8 values per tile. Normally we would need to write 57 values, which is simply ridiculous. Fortunately we can make use of another utility function and simply write:
 ```javascript
 Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
     IndexAt([0, 0]).Is(g:mask)
