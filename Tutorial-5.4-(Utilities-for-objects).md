@@ -23,7 +23,7 @@ InsertObject(:2x2).If(
     Object().IsNotOverlapping(util:Mirrors(:2x2))
 );
 // same as
-InsertObject(0).If(
+InsertObject(:2x2).If(
     Object().IsNotOverlapping(:2x2.V, :2x2.H, :2x2.VR, :2x2.HR)
 );
 ```
