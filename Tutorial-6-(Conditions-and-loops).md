@@ -2,7 +2,7 @@ At this point you know everything you need to create any automapper in r++. Howe
 <br/>
 In this tutorial you'll learn about the basic mechanisms, which is **if statements** and **loops**.
 
-## if statement
+## If statement
 An if statement is simply a block of code, which is executed only when the condition results in `true`. This is especially useful when we want to generalize our code.<br/>
 <br/>
 First let's talk about conditions. In r++ there are 6 comparison operators:
