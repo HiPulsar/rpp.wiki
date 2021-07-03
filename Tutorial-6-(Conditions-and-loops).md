@@ -18,7 +18,7 @@ Each of these results in a value of type `bool`, which can be either `true` or `
 Here's an example of both:
 ```javascript
 bool b1 = 1 == 1; // b1 = true
-bool b2 = 1 != 1; // b1 = false
+bool b2 = 1 != 1; // b2 = false
 ```
 
 ## Loops
