@@ -24,7 +24,7 @@ On top of that r++ has 2 logical operators:
 - `and` - logical AND
 - `or` - logical OR
 
-These operators require values of type `bool` on each side. Logical AND results in `true` only when both values are `true`, meanwhile logical OR results in `true` when at least 1 value is `true`.<br/>
+These operators require values of type `bool` on each side. Logical AND results in `true` only when both values are `true`, meanwhile logical OR results in `true` when at least one of the values is `true`.<br/>
 For example:
 ```javascript
 bool b1 = 1 == 1 and 2 == 2; // b1 = true
