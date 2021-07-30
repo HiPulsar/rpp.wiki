@@ -5,7 +5,7 @@ In this tutorial you'll learn about the basic mechanisms, which is **if statemen
 ## If statement
 An if statement is simply a block of code, which is executed only when the condition results in `true`. This is especially useful when we want to generalize our code.<br/>
 <br/>
-Let's talk about conditions. In r++ there are 6 comparison operators:
+First let's talk about conditions. In r++ there are 6 comparison operators:
 - `==` - equal 
 - `!=` - not equal
 - `<` - less than
