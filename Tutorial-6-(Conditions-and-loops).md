@@ -14,7 +14,7 @@ Let's talk about conditions. In r++ there are 6 comparison operators:
 - `>=` - greater than or equal
 
 Each of these results in a value of type `bool`, which can be either `true` or `false`.<br/>
-Here's an example of both:
+Here's an example:
 ```javascript
 bool b1 = 1 == 1; // b1 = true
 bool b2 = 1 != 1; // b2 = false
@@ -25,7 +25,7 @@ On top of that r++ has 2 logical operators:
 - `or` - logical OR
 
 These operators require values of type `bool` on each side. Logical AND results in `true` only when both values are `true`, meanwhile logical OR results in `true` when at least one of the values is `true`.<br/>
-Here's a couple of examples:
+Here's an example:
 ```javascript
 bool b1 = 1 == 1 and 2 == 2; // b1 = true
 bool b2 = 1 != 1 and 2 == 2; // b2 = false
