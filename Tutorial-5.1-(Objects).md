@@ -6,7 +6,7 @@ In r++ objects are used to represent a collection of tiles. They can be for exam
 Objects support pretty much everything that integers do. We can rotate them, insert them, create tests for them and so on. On the surface everything is simple and straightforward, but it's not really all that lovely. You need to keep in mind, that objects are very complex and they come with some limitations. We will need to dissect them a bit, in order to be able to use them correctly.
 
 ## Anchor
-Every object in r++ contains a special tile, called anchor. An anchor is simply the top most and then the left most tile of an object.
+Every object in r++ contains a special tile, called anchor. An anchor is simply the topmost and then the leftmost tile of an object.
 > Note: not top left!
 
 This one tile is extremely important. Whenever we place some object on the map, in reality we only place its anchor. This is the only tile, that the automapper will use in every test we write. Luckily for us, we don't need to know about the details. Just keep in mind, that the anchor is the only tile used by the automapper. Let's now look at some examples of objects and their anchors:<br/>
@@ -16,7 +16,7 @@ todo...<br/>
 <br/>
 todo...<br/>
 <br/>
-Ok, so we've said that the anchor is always the top most and the left most tile, but what happens when we rotate an object. Let's say, that we have a 3x2 object. If we rotate it by 90° clockwise, its anchor will end up in the top right corner. But wait a minute, doesn't this mean, that the anchor is now a wrong tile? Well, it would be, but luckily r++ can handle this, so whenever we rotate an object, its anchor changes accordingly:<br/>
+Ok, so we've said that the anchor is always the topmost and the leftmost tile, but what happens when we rotate an object. Let's say, that we have a 3x2 object. If we rotate it by 90° clockwise, its anchor will end up in the top right corner. But wait a minute, doesn't this mean, that the anchor is now a wrong tile? Well, it would be, but luckily r++ can handle this, so whenever we rotate an object, its anchor changes accordingly:<br/>
 todo...
 
 ## Other properties
