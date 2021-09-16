@@ -9,7 +9,7 @@ Insert(green).If(
     IndexAt([0, 0]).Is(red, blue)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_is.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_is.gif?raw=true)<br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```javascript
 Insert(green, blue, red).If(
@@ -32,7 +32,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNot(red, blue)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isnot.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnot.gif?raw=true)<br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```javascript
 Insert(green, blue, red).If(
@@ -55,7 +55,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsEmpty()
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isempty.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isempty.gif?raw=true)<br/>
 
 ## IsEmptyAt
 Tests whether the tiles around are empty. We can choose from 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
@@ -66,7 +66,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsEmptyAt(top, left, bottomRight)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isemptyat.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isemptyat.gif?raw=true)<br/>
 
 ## IsFull
 Tests whether the tile is not empty.<br/>
@@ -77,7 +77,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsFull()
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isfull.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isfull.gif?raw=true)
 
 ## IsFullAt
 Tests whether the tiles around are not empty. We can choose from 8 positions and freely combine them: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
@@ -88,7 +88,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsFullAt(top, left, bottomRight)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isfullat.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isfullat.gif?raw=true)
 
 ## IsOut
 Tests whether the tile is outside of the map boundaries.<br/>
@@ -99,7 +99,7 @@ Insert(green).If(
     IndexAt([0, -1]).IsOut()
 ).NoDefaultPosRule();
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isout.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isout.gif?raw=true)
 
 ## IsNotOut
 Tests whether the tile is not outside of the map boundaries.<br/>
@@ -110,7 +110,7 @@ Insert(green).If(
     IndexAt([0, -1]).IsNotOut()
 ).NoDefaultPosRule();
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isnotout.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnotout.gif?raw=true)
 
 ## IsEdge
 Tests whether the tile is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
@@ -121,7 +121,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsEdge(topLeft)
 ).NoDefaultPosRule();
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isedge.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isedge.gif?raw=true)
 
 ## IsNotEdge
 Tests whether the tile is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`.<br/>
@@ -132,7 +132,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNotEdge(top, left)
 ).NoDefaultPosRule();
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isnotedge.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnotedge.gif?raw=true)
 
 ## IsNextTo
 Tests whether the tile is adjacent to one of the given tiles. Diagonals aren't included.<br/>
@@ -143,7 +143,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNextTo(red, blue)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isnextto.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnextto.gif?raw=true)<br/>
 <br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```javascript
@@ -167,7 +167,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsNotNextTo(red, blue)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isnotnextto.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnotnextto.gif?raw=true)<br/>
 <br/>
 We can also use a special value `this`, which refers to each tile given to `Insert`:
 ```javascript
@@ -191,7 +191,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsWall(top)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_iswall.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_iswall.gif?raw=true)
 
 ## IsOuterCorner
 Tests whether the tile is an outer corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall` and `IsInnerCorner`.<br/>
@@ -202,7 +202,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(topLeft)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isoutercorner.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isoutercorner.gif?raw=true)
 
 ## IsInnerCorner
 Tests whether the tile is an inner corner. We can choose from 4 orientations and freely combine them: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`. We can also combine this test with `IsWall` and `IsOuterCorner`.<br/>
@@ -213,7 +213,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsInnerCorner(topLeft)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_isinnercorner.gif?raw=true)
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isinnercorner.gif?raw=true)
 
 ## Combining border tests
 We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some more extreme cases.<br/>
@@ -224,21 +224,21 @@ Insert(green).If(
     IndexAt([0, 0]).IsWall(left, right)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_border1.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_border1.gif?raw=true)<br/>
 If we want to test for a corner of an **L** shape, we will see that it's a combination of an inner corner and outer corner:
 ```javascript
 Insert(green).If(
     IndexAt([0, 0]).IsOuterCorner(bottomLeft).IsInnerCorner(topRight)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_border2.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_border2.gif?raw=true)<br/>
 If we want to test a connection point of a **T** shape, we will see that it's a combination of a wall and 2 inner corners:
 ```javascript
 Insert(green).If(
     IndexAt([0, 0]).IsWall(top).IsInnerCorner(bottomLeft, bottomRight)
 );
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/42_border3.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_border3.gif?raw=true)<br/>
 And so on.
 
 ## Example
