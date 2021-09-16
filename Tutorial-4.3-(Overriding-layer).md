@@ -21,7 +21,7 @@ Insert(red, green, blue).If(
    IndexAt([0, 0]).Is(yellow)
 ).Roll();
 ```
-![](https://github.com/Aerll/rpp/blob/master/wiki/43_rolloverride.gif?raw=true) ![](https://github.com/Aerll/rpp/blob/master/wiki/43_rollnooverride.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/43_rolloverride.gif?raw=true) ![](https://github.com/Aerll/rpp/blob/main/wiki/43_rollnooverride.gif?raw=true)<br/>
 As you can see, something weird happened to the version without overriding, even though we used a mask, it's all blue. Not a result we would expect. First let's have a look at what this line really does. `Roll` will generate the following rules:
 ```javascript
 Insert(red).If(IndexAt([0, 0]).Is(yellow)).Chance(33.3333);
