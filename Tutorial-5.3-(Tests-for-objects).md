@@ -56,7 +56,7 @@ Tests whether the object is on the edge of the map. We can choose 1 out of 8 edg
 Example:
 ```javascript
 InsertObject(green:2x2).If(
-    Object().IsEdge(topLeft)
+    Object().IsEdge(bottomRight)
 ).NoDefaultPosRule();
 
 preset.FillObjects(green:2x2);
