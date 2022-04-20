@@ -5,11 +5,11 @@ You can think of this function as a replacement for `IndexAt`. Unlike `IndexAt` 
 <br/>
 Example:
 ```javascript
-InsertObject(:2x2).If(
+InsertObject(:2x2, :2x2.R).If(
     Object().HasSpace()
 );
 ```
-Here `Object` refers to each object we're inserting. In our case it's `:2x2`.
+Here `Object` refers to each object we're inserting. In our case it's `:2x2` and `:2x2.R`.
 
 ## HasSpace
 Tests whether there is enough space to place the object.<br/>
