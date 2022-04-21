@@ -124,7 +124,7 @@ Insert(green).If(
 todo...
 
 ## IsNotWithinRadius
-Tests whether any tile is outside the circle given by the radius.<br/>
+Tests whether there are no tiles inside the circle given by the radius.<br/>
 <br/>
 Example:
 ```javascript
