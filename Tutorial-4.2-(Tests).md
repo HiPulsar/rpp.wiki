@@ -113,7 +113,7 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnotout.gif?raw=true)
 
 ## IsWithinRadius
-Tests whether the tile is inside of a circle given by the radius.<br/>
+Tests whether the tile is inside the circle given by the radius.<br/>
 <br/>
 Example:
 ```javascript
@@ -124,7 +124,7 @@ Insert(green).If(
 todo...
 
 ## IsNotWithinRadius
-Tests whether the tile is outside of a circle given by the radius.<br/>
+Tests whether the tile is outside the circle given by the radius.<br/>
 <br/>
 Example:
 ```javascript
