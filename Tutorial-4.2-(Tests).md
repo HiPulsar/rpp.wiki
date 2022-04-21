@@ -112,6 +112,28 @@ Insert(green).If(
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnotout.gif?raw=true)
 
+## IsWithinRadius
+Tests whether the tile is inside of a circle given by the radius.<br/>
+<br/>
+Example:
+```javascript
+Insert(green).If(
+    IndexAt([0, 0]).IsWithinRadius(2)
+).NoDefaultPosRule();
+```
+todo...
+
+## IsNotWithinRadius
+Tests whether the tile is outside of a circle given by the radius.<br/>
+<br/>
+Example:
+```javascript
+Insert(green).If(
+    IndexAt([0, 0]).IsNotWithinRadius(2)
+).NoDefaultPosRule();
+```
+todo...
+
 ## IsEdge
 Tests whether the tile is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
 <br/>
