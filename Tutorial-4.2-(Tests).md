@@ -118,7 +118,7 @@ Tests whether the tile is inside of a circle given by the radius.<br/>
 Example:
 ```javascript
 Insert(green).If(
-    IndexAt([0, 0]).IsWithinRadius(2)
+    IndexAt([0, 0]).IsWithinRadius(1)
 ).NoDefaultPosRule();
 ```
 todo...
@@ -129,7 +129,7 @@ Tests whether the tile is outside of a circle given by the radius.<br/>
 Example:
 ```javascript
 Insert(green).If(
-    IndexAt([0, 0]).IsNotWithinRadius(2)
+    IndexAt([0, 0]).IsNotWithinRadius(1)
 ).NoDefaultPosRule();
 ```
 todo...
