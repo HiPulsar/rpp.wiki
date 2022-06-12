@@ -76,7 +76,7 @@ end
 This will display a warning `Hello` in the console. However if you change the value of `n` to anything else, the message won't be displayed.
 
 ## Loops
-A loop is a block of code, which will be executed repeatedly for as long as the breaking condition evaluates to `true`. In r++ this condition is hidden from us, but there's a way to break out of the loop manually if needed, which we'll talk about shortly.<br/>
+A loop is a block of code, which will be executed repeatedly for as long as the breaking condition evaluates to `true`. In r++ this condition is hidden from us, but there's a way to break out of the loop manually if needed, we'll talk about that and more shortly.<br/>
 <br/>
 r++ supports only one loop, which is range based. This means it will iterate over all values of a given range. The step for this iteration is always `1` or `-1`, which solely depends on if a range is ascending or descending.
 
