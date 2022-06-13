@@ -121,6 +121,6 @@ end
 This will display warnings from `0` to `5` and then from `5` to `0` in the console.<br/>
 <br/>
 Let me also quickly introduce `str()`, which is a novelty here. This function converts the value of variables into a string, which is useful for testing or finding bugs.
-> `str()` is supported by all types.
+> Note: `str()` is supported by all types.
 
 todo...
