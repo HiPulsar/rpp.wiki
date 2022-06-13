@@ -38,7 +38,7 @@ bool b5 = not 1 == 1; // b5 = false
 bool b6 = not 1 != 1; // b6 = true
 ```
 
-Now that we know about conditions, we can take a look at how to define an if statement:
+Now that we know about conditions, we can take a look at how to create an if statement:
 ```javascript
 if (condition)
     ...
@@ -76,8 +76,51 @@ end
 This will display a warning `Hello` in the console. However if you change the value of `n` to anything else, the message won't be displayed.
 
 ## Loops
-A loop is a block of code, which will be executed repeatedly for as long as the breaking condition evaluates to `true`. In r++ this condition is hidden from us, but there's a way to break out of the loop manually if needed, we'll talk about that shortly.<br/>
+A loop is a block of code, which will be executed repeatedly for as long as the breaking condition evaluates to `true`. This condition is hidden from us, but there's a way to break out of the loop manually if needed. Loops are used mainly for iterating over elements of an array, which we will talk about in another tutorial.<br/>
 <br/>
-r++ supports only one loop, which is range based. This means it will iterate over all values of a given range. The step for this iteration is always `1` or `-1`, which solely depends on if a range is ascending or descending.
+In r++ there's only one loop. It's a range based `for` loop, which means it will iterate over all values of a given range. The step for this iteration is always `1` or `-1`, which solely depends on if a range is ascending or descending. Here's how to create a loop:
+```javascript
+for (name = 0 to 10)
+    ...
+end
+```
+
+Let's break it down:
+- every loop starts with the `for` keyword followed by parenthesis and ends with the `end` keyword
+- `name = 0` - declares a local variable of type `int`, which will be incremented by `1` after every iteration
+- `0 to 10` - defines a range for the loop to iterate over, it works similarly to a range literal, however it's exclusive to loops
+- `...` - this is where we write our usual r++ code, it will be executed repeatedly until `name` goes out of range
+
+Just like with if statements, we can nest loops freely with other loops or if statements:
+```javascript
+for (x = 0 to 5)
+    ...
+    if (condition)
+        ...
+    end
+    if (condition)
+        for (y = 0 to 5)
+            ...
+        end
+    end
+end
+```
+
+Now that we know how a loop is structured, we can try some simple examples:
+```javascript
+// ascending
+for (i = 0 to 5)
+    warning(i.str());
+end
+
+// descending
+for (i = 5 to 0)
+    warning(i.str());
+end
+```
+This will display warnings from `0` to `5` and then from `5` to `0` in the console.<br/>
+<br/>
+Let me also quickly introduce `str()`, which is a novelty here. This function converts the value of variables into a string, which is useful for testing or finding bugs.
+> `str()` is supported by all types.
 
 todo...
