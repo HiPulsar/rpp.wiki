@@ -79,7 +79,7 @@ To write a multi line comment we enclose it with `/*` and `*/`:
 ```
 
 ## Generating
-To generate rules from r++ code, simply drag and drop your file onto **rules++.exe**. Make sure that **base.r** is in the same directory as your automapper.
+To generate rules from r++ code, simply drag and drop your file onto **rpp.exe**. Make sure that **base.r** is in the same directory as your automapper.
 
 ## Full code
 ```javascript
