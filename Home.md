@@ -2,10 +2,10 @@
 
 ### Getting started
 * [Tutorial 1 (First automapper)](https://github.com/Aerll/rpp/wiki/Tutorial-1-(First-automapper))
-* [Tutorial 2 (Variables)](https://github.com/Aerll/rpp/wiki/Tutorial-2-(Variables))
-* [Tutorial 3 (Indices)](https://github.com/Aerll/rpp/wiki/Tutorial-3-(Indices))
 
 ### Basics
+* [Tutorial 2 (Variables)](https://github.com/Aerll/rpp/wiki/Tutorial-2-(Variables))
+* [Tutorial 3 (Indices)](https://github.com/Aerll/rpp/wiki/Tutorial-3-(Indices))
 * [Tutorial 4.1 (Rules)](https://github.com/Aerll/rpp/wiki/Tutorial-4.1-(Rules))
 * [Tutorial 4.2 (Tests)](https://github.com/Aerll/rpp/wiki/Tutorial-4.2-(Tests))
 * [Tutorial 4.3 (Overriding layer)](https://github.com/Aerll/rpp/wiki/Tutorial-4.3-(Overriding-layer))
