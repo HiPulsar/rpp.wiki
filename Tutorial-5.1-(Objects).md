@@ -31,7 +31,7 @@ todo...<br/>
 You would actually create a 3x3 object.
 
 ## Creating an object
-To create an object, we follow the same principles as with integers. We specify a type, which in this case is `object` and assign some value to it. Here a value is where it gets tricky. Fortunately, **base.r** provides us 2 simple functions, which we can use to create a new object:
+To create an object, we follow the same principles as with integers. We specify a type, which in this case is `object` and assign some value to it. Here a value is where it gets tricky. Fortunately, **base.r** provides 2 simple functions, which we can use to create a new object:
 * `Indices` returns an object containing given indices.
 * `Rect` takes a top left and a bottom right corner of a rectangle and returns an object containing all indices inside of that rectangle.
 
