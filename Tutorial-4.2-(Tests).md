@@ -1,4 +1,4 @@
-In this part we will go through all of the tests available in r++ for indices and finish it off with an example, that utilizes some of them.
+In this part we will go through all of the tests for indices available in r++ and finish it off with an example, that utilizes some of them.
 
 ## Is
 Tests whether the tile is one of the given tiles. We can check any amount of indices.<br/>
