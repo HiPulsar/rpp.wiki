@@ -43,7 +43,7 @@ InsertObject(:2x2).If(
 ```
 
 ## util:Size
-Returns the size of the given object, where `x` coordinate stands for the width and `y` coordinate stands for the height.<br/>
+Returns the size of the given object, where `x` coordinate represents width and `y` coordinate represents height.<br/>
 <br/>
 Example:
 ```javascript
@@ -52,7 +52,7 @@ coord size = util:Size(:3x2); // size = [3, 2]
 ```
 
 ## util:RelativePos
-Returns a position of the object's index in a tileset, in relation to its anchor.<br/>
+Returns a position of the object's index in the tileset, in relation to its anchor.<br/>
 <br/>
 Example:
 ```javascript
