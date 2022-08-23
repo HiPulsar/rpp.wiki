@@ -3,7 +3,7 @@ In this tutorial, you'll learn about the rules in r++. Since this is a big topic
 ## About rules
 Rules allow us to give the automapper a list of requirements, that the tile needs to meet, in order to be placed. Simply put, it's nothing more than a test. If the test passes, the tile is placed. If not, automapper moves on to the next rule.<br/>
 <br/>
-Automappers execute all of the rules in the same order they're written. There's no such thing, such as skipping a rule or choosing one rule out of many. Everything will be executed for every tile on the map, no matter what.<br/>
+Automappers execute all of the rules in order. There's no such thing, such as skipping a rule or choosing one rule out of many. Everything will be executed for every tile on the map, no matter what.<br/>
 <br/>
 It's a really simple method, which does the job, but unfortunately it comes with a big drawback, it may lead to many problems and unexpected results. In r++, these are easier to deal with and some are even solved for you, but you can still fall for some traps. We will look at some of those in another part.
 
