@@ -82,7 +82,7 @@ Insert(1).If(
     IndexAt([0, 0]).Is(5).IsNot(5.V)
 );
 ```
-Here the automapper will test, whether a tile at position `[0, 0]` is `5`, no matter its rotation. Then it will test, whether it's not `5` with `V` rotation. Therefore every tile `5`, except for the ones with `V` rotation, will be replaced. This test will be run for every tile on the map.<br/>
+Here the automapper will test, whether a tile at position `[0, 0]` is `5`, no matter its rotation. Then it will test, whether it's not `5` with `V` rotation. Therefore every tile `5`, except for the ones with `V` rotation, will be replaced. This test will run for every tile on the map.<br/>
 <br/>
 Positions given to `IndexAt` are relative to the automapped tile. What does this mean? Imagine you pick a random tile on the map. Position `[0, 0]` refers to that tile, `[-1, 0]` refers to the tile on the left, `[1, 0]` refers to the tile on the right, and so on.<br/>
 <br/>
@@ -110,7 +110,7 @@ Now let's go back to `Roll` and `Chance` for a second. I mentioned before, that 
 Insert(1, 2, 3).Chance(20, 30, 50);
 ```
 You may think, that each rule will end up with exactly `20%`, `30%` and `50%`, but it's not the case. Let's take the last value under the radar. Here `Chance` needs to compensate for the fact, that the previous 2 tiles already replaced half of the tiles (20% + 30% is 50%). This means it has only 50% of the tiles left to work with. Therefore, to fill a half of the whole (where there's only half left), this rule needs a 100% chance.<br/>
-Now because we rely on a default test, we will never get to see tiles `1` and `2`. After all, the default test will pass for all of our rules, meaning that the last rule with 100% chance will be always the chosen one.<br/>
+Now because we rely on a default test, we will never get to see tiles `1` and `2`. After all, the default test will pass for all of our rules, meaning that the last rule with 100% chance will be always the one chosen.<br/>
 <br/>
 To fix this, we need to use a mask, which is just simply any tile, that we don't use. In r++ we can use `g:mask`, which represents a tile `255`.
 > Note: in r++, tile `255` is reserved for masks. You shouldn't use it for anything else.
