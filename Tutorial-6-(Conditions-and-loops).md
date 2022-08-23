@@ -146,4 +146,4 @@ for (i = 0 to 5)
     warning(i.str());
 end
 ```
-In this case the program will display warnings from `0` to `5` excluding `3`. Now whenever `i` is `3` the program reaches `continue`, which makes it jump to the `end` of the loop and skip everything from that point. Unlike with `break` the loop continues to run until `i` goes out of range.
+In this case the program will display warnings from `0` to `5` excluding `3`. Now whenever `i` is `3` the program reaches `continue`, which makes it jump to the `end` of the loop and skip everything in between. Unlike `break` the loop continues to run until `i` goes out of range.
