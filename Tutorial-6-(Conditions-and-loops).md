@@ -1,4 +1,4 @@
-At this point you know everything you need to create any automapper in r++. However we cannot forget, that it's an actual language. In fact, everything we used so far is written in r++. Knowing more about the language itself will allow you to write reusable code and simplify it even further.<br/>
+At this point you know everything you need, to create any automapper in r++. However we cannot forget, that it's an actual language. In fact, everything we used so far is written in r++. Knowing more about the language itself will allow you to write reusable code and simplify it even further.<br/>
 <br/>
 In this tutorial you'll learn about the basic mechanisms, which is **if statements** and **loops**.
 
@@ -46,11 +46,11 @@ end
 ```
 
 Let's break it down:
-- every if statements starts with the `if` keyword followed by parenthesis and ends with the `end` keyword
+- every if statement starts with the `if` keyword followed by parenthesis and ends with the `end` keyword
 - `condition` - this is where we put our condition, it can be any expression resulting in type `bool`
-- `...` - this is where we write our usual r++ code, it will be executed only if `condition` evaluates to `true`
+- `...` - this is where we write our usual r++ code, it will be executed only when `condition` evaluates to `true`
 
-We can also nest those statements freely:
+We can also nest these statements freely:
 ```javascript
 if (condition)
     ...
@@ -64,7 +64,7 @@ if (condition)
     end
 end
 ```
-Just don't forget to put an `end` to it.
+Just don't forget to put an `end` to each of them.
 
 Here's a simple example that will show you the if statement in action:
 ```javascript
@@ -87,7 +87,7 @@ end
 
 Let's break it down:
 - every loop starts with the `for` keyword followed by parenthesis and ends with the `end` keyword
-- `name = 0` - declares a local variable of type `int`, which will be incremented by `1` after every iteration
+- `name = 0` - declares a local variable of type `int`, which will be incremented by `1` every time the program reaches an `end`
 - `0 to 10` - defines a range for the loop to iterate over, it works similarly to a range literal, however it's exclusive to loops
 - `...` - this is where we write our usual r++ code, it will be executed repeatedly until `name` goes out of range
 
@@ -120,7 +120,30 @@ end
 ```
 This will display warnings from `0` to `5` and then from `5` to `0` in the console.<br/>
 <br/>
-Let me also quickly introduce `str()`, which is a novelty here. This function converts the value of variables into a string, which is useful for testing.
+Let me also quickly introduce `str()`, which is a novelty here. This function converts the value of any variable to a string, which is useful for testing.
 > Note: `str()` is supported by all types.
 
-todo...
+## Break and continue
+Very rarely you may find yourself wanting to break out of the loop early or skip an iteration under some circumstances. In r++ this can be achieved with keywords `break` and `continue`.<br/>
+<br/>
+Let's have a quick look at examples of both:
+```javascript
+for (i = 0 to 5)
+    if (i == 3)
+        break;
+    end
+    warning(i.str());
+end
+```
+This will display warnings from `0` to `2`. Whenever `i` is `3` the program reaches `break`, which makes it jump out of the loop immediately, therefore it won't output the value of `3` in the console.<br/>
+<br/>
+Now if we do the same but replace `break` with `continue`:
+```javascript
+for (i = 0 to 5)
+    if (i == 3)
+        continue;
+    end
+    warning(i.str());
+end
+```
+In this case the program will display warnings from `0` to `5` excluding `3`. Now whenever `i` is `3` the program reaches `continue`, which makes it jump to the `end` of the loop and skip everything from that point. Unlike with `break` the loop continues to run until `i` goes out of range.
