@@ -18,7 +18,7 @@ array object objects = util:ArrayObject(Indices(1, 2), Rect(1, 17)); // objects 
 Utilities for remaining types are named accordingly.
 
 ## Properties
-Arrays have only 2 properties, which we can access using `.` operator.
+Arrays have only 2 properties, which we can access using `.` operator:
 * `count` - number of values
 * `last` - index of the last value, same as `count - 1`
 
