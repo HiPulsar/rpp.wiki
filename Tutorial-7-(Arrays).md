@@ -59,7 +59,7 @@ end
 
 int i = a[0];
 ```
-The program will throw an error `a.count == 0 -> Array cannot be empty for this code to work` and stop the execution, therefore avoiding the crash.<br/>
+The program will throw an error `a.count == 0 -> Array cannot be empty for this code to work` and stop the execution, therefore avoiding a crash.<br/>
 > Note: _This example applies mainly to general purpose functions, where data comes from the user and it needs to be validated. A good example of this is **base.r**._
 
 Another example is when we want to access every value using a loop. In this case we can use `last` to make sure we're not going too far:
