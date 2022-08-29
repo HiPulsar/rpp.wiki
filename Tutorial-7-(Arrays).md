@@ -77,29 +77,28 @@ end
 ```
 This will display values from `1` to `3` and from `3` to `1`.
 
-## Adding new values
+## Pushing new values
 In most cases, we'll be creating an array at the beginning of the automapper and never change it. This is exactly what we've been doing so far. However there are cases, where we might want to add a new value to our array. This can be achieved with a builtin function `push()`. It's a function similar to `str()`, but supported only by arrays. It will insert given values at the end of the array.<br/>
 <br/>
 Let's have a look at some examples:
 ```javascript
 array int ai;
 
-ai.push(1);
-warning(ai.str()); // { 1 }
-ai.push(2, 3, 4);
-warning(ai.str()); // { 1, 2, 3, 4 }
-ai.push(util:ArrayInt(5, 6, 7, 8, 9));
-warning(ai.str()); // { 1, 2, 3, 4, 5, 6, 7, 8, 9 }
+ai.push(1); // { 1 }
+ai.push(2, 3, 4); // { 1, 2, 3, 4 }
+ai.push(util:ArrayInt(5, 6, 7, 8, 9)); // { 1, 2, 3, 4, 5, 6, 7, 8, 9 }
 
 array string as;
 
-as.push("r");
-warning(as.str()); // { r }
-as.push("p", "p");
-warning(as.str()); // { r, p, p }
+as.push("r"); // { r }
+as.push("p", "p"); // { r, p, p }
 ```
 
-## Array functions
+## Other functions
+There are 2 other builtin functions supported by arrays:
+* `has()` - checks whether the array contains a given value
+* `unique()` - returns a new array with duplicates removed, values are sorted
+
 todo...
 
 ## Example
