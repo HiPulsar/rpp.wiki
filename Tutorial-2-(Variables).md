@@ -8,7 +8,7 @@ For example:
 int tile = 0;
 ```
 Will introduce a new variable with a name `tile` that holds a value `0`. After this line, you can use `tile` instead of `0`.
-> Note: _names can contain only the following characters: `[a-z]`, `[A-Z]`, `[0-9]` and `:`. Additionally they can't start with a digit, and they can't be any of the keywords, that have a special meaning in r++, for example: `int`, `float`, `insert` etc._
+> Note: _names can contain only the following characters: `[a-z]`, `[A-Z]`, `[0-9]` and `:`. Additionally they can't start with a digit, and they can't be any of the keywords with a special meaning, for example: `int`, `float`, `insert` etc._
 
 Important thing to note, is that you can't create 2 variables with the same name.<br/>
 The following code will throw an error:
