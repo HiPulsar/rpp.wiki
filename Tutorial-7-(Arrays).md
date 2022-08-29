@@ -22,7 +22,7 @@ Arrays have only 2 properties, which we can access using `.` operator:
 * `count` - number of values
 * `last` - index of the last value, same as `count - 1`
 
-These properties are crucial for accessing values. Here's a short example demonstrating the use of both:
+Here's a short example demonstrating the use of both:
 ```javascript
 int i = 0;
 
@@ -39,8 +39,54 @@ i = e.count; // i = 0
 To access individual values, we have to use an index operator `[]` in the following way:
 ```javascript
 array int a = util:ArrayInt(1, 2, 3);
-int i = a[0]; // i = 1
+int i = 0;
+i = a[0]; // i = 1
+i = a[1]; // i = 2
+i = a[2]; // i = 3
 ```
 > Note: arrays are indexed from `0`, meaning that the first value is at `[0]`.
 
+Here we need to be careful to not try to access a nonexistent value. In the example above, if we were to write `i = a[3];`, the program would crash.<br/>
+<br/>
+How can we avoid this? The answer is array's properties. They give us enough insight, to determine if we can safely access a value.<br/>
+For example we can use `count` to check whether the array is empty:
+```javascript
+array int a;
+
+if (a.count == 0)
+    error("a.count == 0 -> Array cannot be empty for this code to work");
+end
+
+int i = a[0];
+```
+The program will throw an error `a.count == 0 -> Array cannot be empty for this code to work` and stop the execution, therefore avoiding the crash.<br/>
+<br/>
+Another example is when we want to access every value using a loop. In this case we can use `last` to make sure we're not going too far:
+```javascript
+array int a = util:ArrayInt(1, 2, 3);
+
+if (a.count == 0) // we need this check, since the loop will run even when the array is empty
+    error("a.count == 0 -> Array cannot be empty for this code to work");
+end
+
+for (i = 0 to a.last)
+    warning(a[i].str());
+end
+
+for (i = a.last to 0)
+    warning(a[i].str());
+end
+```
+This will display values from `1` to `3` and from `3` to `1`.
+
+## Adding new values
+todo...
+
+## Array functions
+todo...
+
+## Example
+todo...
+
+## Full code
 todo...
