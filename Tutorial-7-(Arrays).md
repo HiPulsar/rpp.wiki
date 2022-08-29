@@ -44,7 +44,7 @@ i = a[0]; // i = 1
 i = a[1]; // i = 2
 i = a[2]; // i = 3
 ```
-> Note: arrays are indexed from `0`, meaning that the first value is at `[0]`.
+> Note: _arrays are indexed from `0`, meaning that the first value is at `[0]`._
 
 Here we need to be careful to not try to access a nonexistent value. In the example above, if we were to write `i = a[3];`, the program would crash.<br/>
 <br/>
