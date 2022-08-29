@@ -121,7 +121,7 @@ end
 This will display warnings from `0` to `5` and then from `5` to `0` in the console.<br/>
 <br/>
 Let me also quickly introduce `str()`, which is a novelty here. This function converts the value of any variable to a string, which is useful for testing.
-> Note: `str()` is supported by all types.
+> Note: _`str()` is supported by all types._
 
 ## Break and continue
 Very rarely you may find yourself wanting to break out of the loop early or skip an iteration under some circumstances. In r++ this can be achieved with keywords `break` and `continue`.<br/>
