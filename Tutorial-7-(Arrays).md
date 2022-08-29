@@ -48,7 +48,7 @@ i = a[2]; // i = 3
 
 Here we need to be careful to not try to access a nonexistent value. In the example above, if we were to write `i = a[3];`, the program would crash.<br/>
 <br/>
-How can we avoid this? The answer is array's properties. They give us enough insight, to determine if we can safely access a value.<br/>
+How can we avoid this? The answer is array's properties. They give us enough insight, to determine if we can safely access the value.<br/>
 For example we can use `count` to check whether the array is empty:
 ```javascript
 array int a;
