@@ -97,9 +97,17 @@ as.push("p", "p"); // { r, p, p }
 ## Other functions
 There are 2 other builtin functions supported by arrays:
 * `has()` - checks whether the array contains a given value
-* `unique()` - returns a new array with duplicates removed, values are sorted
+* `unique()` - returns a new array with duplicates removed
 
-todo...
+Example:
+```javascript
+array int a = util:ArrayInt(1, 5, 9, 9, 2, 1, 2, 3, 7, 6, 6, 8);
+
+bool b1 = a.has(7); // b1 = true
+bool b2 = a.has(4); // b2 = false
+
+a = a.unique(); // a = { 1, 5, 9, 2, 3, 7, 6, 8 }
+```
 
 ## Example
 todo...
