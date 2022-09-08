@@ -7,6 +7,8 @@ Presets are nothing more than reusable runs and you can think of them as templat
 Unlike everything we wrote up until now, presets are not executed by the program and we need to explicitly ask for that. In a way it's similar to variables, where we first introduce a name, and then this name refers to some value. The difference is that presets aren't values, they are blocks of code, therefore we need to use a slightly more sophisticated syntax.
 
 ## Signature
+In r++ all functions have a signature, which is used to identify them. It's basically the full name of a function, which includes the name itself and a list of parameter types.
+
 todo...
 
 ## Creating a preset
