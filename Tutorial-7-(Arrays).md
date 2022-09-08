@@ -110,7 +110,73 @@ a = a.unique(); // a = { 1, 5, 9, 2, 3, 7, 6, 8 }
 ```
 
 ## Example
-todo...
+In this example we will see how arrays can help us simplify our code even further. We will use our good old unhook randomizer for this. Let's look at how we declared our tiles so far:
+```javascript
+int silver1 = 1;
+int silver2 = 2;
+int silver3 = 16;
+int silver4 = 17;
+int silver5 = 18;
+int silver6 = 32;
+int silver7 = 33;
+int silver8 = 34;
+```
+We can quickly notice that there's no reason to name every tile separately. Instead we can store them in a single array:
+```javascript
+array int silver = util:ArrayInt(1, 2, 16, 17, 18, 32, 33, 34);
+```
+However this won't quite work yet, our old rule to randomize these tiles generated all rotations for all of them except for `34`:
+```javascript
+Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+```
+Therefore with this array, we would still need to access each tile separately, which is no better. Fortunately we are no longer tied to single `int`s, which means we can pack as many values into our array as we wish, including rotations:
+```javascript
+array int silver = util:ArrayInt(util:All(1, 2, 16, 17, 18, 32, 33), 34);
+```
+This allows us to shorten our rule:
+```javascript
+Insert(silver).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+```
+We could also do the same with big tiles, however these are not as obvious. It will be better, if we keep the names and use them to create an array, which we can later use in our rules:
+```javascript
+array object silver:big = util:All(silver2x2, silver2x2:bolts, silver3x2, silver3x3, silver2x2:1, silver3x2:1);
+```
+Now we can write our rule as:
+```javascript
+Insert(g:mask).If(
+    IndexAt([0, 0]).IsNotOverlapping(silver:big)
+);
+```
+Which is better than listing all of our objects every single time.
 
 ## Full code
-todo...
+```javascript
+#include "base.r"
+#tileset "generic_unhookable"
+
+array int silver = util:ArrayInt(util:All(1, 2, 16, 17, 18, 32, 33), 34);
+
+object silver2x2       = Rect(3, 20);
+object silver2x2:bolts = Rect(5, 22);
+object silver3x2       = Rect(67, 85);
+object silver3x3       = Rect(80, 114);
+
+object silver2x2:1 = Indices(48_49, 64_66);
+object silver3x2:1 = Indices(35_37, 50_53);
+
+array object silver:big = util:All(silver2x2, silver2x2:bolts, silver3x2, silver3x3, silver2x2:1, silver3x2:1);
+
+AutoMapper("Rolling Stones");
+NewRun();
+
+Insert(g:mask).If(
+    IndexAt([0, 0]).IsNotOverlapping(silver:big)
+);
+Insert(silver).If(
+    IndexAt([0, 0]).Is(g:mask)
+).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+```
