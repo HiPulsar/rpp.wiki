@@ -17,10 +17,10 @@ Tests whether the tile is overlapping one of the given objects.<br/>
 Example:
 ```javascript
 Insert(green).If(
-    IndexAt([0, 0]).IsOverlapping(yellow:1x2, blue:2x1)
+    IndexAt([0, 0]).IsOverlapping(red:1x2, blue:2x1)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/52_isoverlapping.gif?raw=true)
 
 ## IsNotOverlapping
 Tests whether the tile is not overlapping any of the given objects.<br/>
@@ -28,10 +28,10 @@ Tests whether the tile is not overlapping any of the given objects.<br/>
 Example:
 ```javascript
 Insert(green).If(
-    IndexAt([0, 0]).IsNotOverlapping(yellow:1x2, blue:2x1)
+    IndexAt([0, 0]).IsNotOverlapping(red:1x2, blue:2x1)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/52_isnotoverlapping.gif?raw=true)
 
 ## Example
 In this example we will yet again improve our automapper, which randomized 1x1 silver unhooks. We will make sure, that it doesn't place them on top of big unhooks.<br/>
