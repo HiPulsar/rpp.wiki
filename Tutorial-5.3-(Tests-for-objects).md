@@ -108,7 +108,7 @@ Tests whether the object is overlapping one of the given objects.<br/>
 Example:
 ```javascript
 InsertObject(red:2x1).If(
-    Object().IsOverlapping(blue:1x2).IsNotOverlapping(red:2x1)
+    Object().HasSpace().IsOverlapping(blue:1x2).IsNotOverlapping(red:2x1)
 );
 
 preset.FillObjects(red:2x1);
