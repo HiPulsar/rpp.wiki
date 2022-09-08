@@ -110,7 +110,7 @@ a = a.unique(); // a = { 1, 5, 9, 2, 3, 7, 6, 8 }
 ```
 
 ## Example
-In this example we will see how arrays can help us simplify our code even further. We will use our good old unhook randomizer for this. Let's look at how we declared our tiles so far:
+In this example we will see how arrays can help us simplify our code even further. We will use our good old unhook randomizer for this. Let's look at how we were declaring our tiles so far:
 ```javascript
 int silver1 = 1;
 int silver2 = 2;
