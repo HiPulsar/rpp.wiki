@@ -17,7 +17,7 @@ Tests whether the tile is overlapping one of the given objects.<br/>
 Example:
 ```javascript
 Insert(green).If(
-    IndexAt([0, 0]).IsOverlapping(yellow:1x2, blue:2x1)
+    IndexAt([0, 0]).IsOverlapping(red:1x2, blue:2x1)
 );
 ```
 todo...
@@ -28,7 +28,7 @@ Tests whether the tile is not overlapping any of the given objects.<br/>
 Example:
 ```javascript
 Insert(green).If(
-    IndexAt([0, 0]).IsNotOverlapping(yellow:1x2, blue:2x1)
+    IndexAt([0, 0]).IsNotOverlapping(red:1x2, blue:2x1)
 );
 ```
 todo...
