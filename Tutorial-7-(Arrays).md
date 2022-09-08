@@ -141,7 +141,7 @@ Insert(silver).If(
     IndexAt([0, 0]).Is(g:mask)
 ).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
 ```
-We could also do the same with big tiles, however these are not as obvious. It will be better, if we keep the names and use them to create an array, which we can later use in our rules:
+We could also do the same with big tiles, however these are not as obvious. It will be better, if we keep the names and use them to create the array, which we can later use in our rules:
 ```javascript
 array object silver:big = util:All(silver2x2, silver2x2:bolts, silver3x2, silver3x3, silver2x2:1, silver3x2:1);
 ```
