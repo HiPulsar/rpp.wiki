@@ -1,3 +1,4 @@
+
 In this tutorial we will learn more about the preset feature and create a simple preset for placing borders. We will also see, how we can use it with different tilesets.
 
 ## Presets
@@ -5,8 +6,19 @@ Presets are nothing more than reusable runs. You can think of presets as templat
 <br/>
 Unlike everything we wrote up until now, presets are not executed by the program and we need to explicitly ask for that. In a way it's similar to variables, where we first introduce a name, and then this name refers to some value. The difference is that presets aren't values, they are blocks of code, therefore we need to use a slightly more sophisticated syntax.
 
-## Creating a preset
+## Signature
 todo...
+
+## Creating a preset
+To create a preset we write:
+```javascript
+preset signature
+    ...
+end
+```
+Let's break it down:
+* every preset starts with the  `preset`  keyword followed by a `signature` and ends with the  `end`  keyword
+* `...`  - this is where we write our usual r++ code, it will be executed when the preset is called
 
 ## Example
 todo...
