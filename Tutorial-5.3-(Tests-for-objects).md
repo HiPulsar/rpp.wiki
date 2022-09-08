@@ -69,7 +69,7 @@ Tests whether the object is not on any of the given edges of the map. We can cho
 Example:
 ```javascript
 InsertObject(green:2x2).If(
-    Object().IsNotEdge(top, left).IsNotOverlapping(green:2x2)
+    Object().IsNotEdge(bottom, right).IsNotOverlapping(green:2x2)
 ).NoDefaultPosRule();
 
 preset.FillObjects(green:2x2);
