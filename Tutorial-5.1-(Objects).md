@@ -10,14 +10,11 @@ Every object in r++ contains a special tile, called anchor. An anchor is simply 
 > Note: not top left!
 
 This one tile is extremely important. Whenever we place some object on the map, in reality we only place its anchor. This is the only tile, that the automapper will use in every test we write. Luckily for us, we don't need to know about the details. Just keep in mind, that the anchor is the only tile used by the automapper. Let's now look at some examples of objects and their anchors:<br/>
-todo...<br/>
-<br/>
-todo...<br/>
-<br/>
-todo...<br/>
-<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchor1.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchor2.gif?raw=true)<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchor3.gif?raw=true)<br/>
 Ok, so we've said that the anchor is always the topmost and the leftmost tile, but what happens when we rotate an object. Let's say, that we have a 3x2 object. If we rotate it by 90° clockwise, its anchor will end up in the top right corner. But wait a minute, doesn't this mean, that the anchor is now a wrong tile? Well, it would be, but luckily r++ can handle this, so whenever we rotate an object, its anchor changes accordingly:<br/>
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchorrotation.gif?raw=true)
 
 ## Other properties
 One of the properties exclusive to objects, is that they can only contain unique indices and there's a good reason for that. Without this simple property, r++ would need a much more complex mechanism to cope with objects.<br/>
@@ -26,7 +23,7 @@ This property however, creates another limitation. We cannot rotate individual i
 Another property, is that objects are stored in the exact same way, as they are in a tileset. What you see, is what you get. The relative position of the tiles doesn't change.<br/>
 <br/>
 For example, if you were to create a 2x2 object out of the following tiles:<br/>
-todo...<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/51_object3x3.gif?raw=true)<br/>
 <br/>
 You would actually create a 3x3 object.
 
