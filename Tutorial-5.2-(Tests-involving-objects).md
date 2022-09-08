@@ -9,7 +9,7 @@ Insert(green).If(
     IndexAt([0, 0]).HasSpaceFor(:2x2)
 );
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/52_hasspacefor.gif?raw=true)
 
 ## IsOverlapping
 Tests whether the tile is overlapping one of the given objects.<br/>
