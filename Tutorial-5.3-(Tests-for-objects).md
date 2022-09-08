@@ -16,117 +16,117 @@ Tests whether there is enough space to place the object.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x1).If(
-    Object().HasSpace().IsNotOverlapping(green:2x1)
+InsertObject(red:3x1).If(
+    Object().HasSpace().IsNotOverlapping(blue:1x2)
 );
 
-preset.FillObjects(green:2x1);
+preset.FillObjects(red:3x1);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_hasspace.gif?raw=true)
 
 ## Fits
 Tests whether the object fits perfectly into a shape.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x1).If(
+InsertObject(blue:2x1).If(
     Object().Fits()
 );
 
-preset.FillObjects(green:2x1);
+preset.FillObjects(blue:2x1);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_fits.gif?raw=true)
 
 ## IsOver
 Tests whether the object is over any of the given objects. This function tests only anchors.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
+InsertObject(red:2x2).If(
     Object().IsOver(blue:2x2)
 );
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(red:2x2);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_isover.gif?raw=true)
 
 ## IsEdge
 Tests whether the object is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
+InsertObject(blue:2x2).If(
     Object().IsEdge(bottomRight)
 ).NoDefaultPosRule();
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(blue:2x2);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_isedge.gif?raw=true)
 
 ## IsNotEdge
 Tests whether the object is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x2).If(
-    Object().IsNotEdge(bottom, right).IsNotOverlapping(green:2x2)
+InsertObject(blue:2x2).If(
+    Object().IsNotEdge(bottom, right).IsNotOverlapping(blue:2x2)
 ).NoDefaultPosRule();
 
-preset.FillObjects(green:2x2);
+preset.FillObjects(blue:2x2);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_isnotedge.gif?raw=true)
 
 ## IsNextTo
 Tests whether any tile of the object is adjacent to any tile of one of the given objects. Diagonals aren't included.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x1).If(
-    Object().IsNextTo(blue:1x2).IsNotOverlapping(green:2x1)
+InsertObject(red:2x1).If(
+    Object().IsNextTo(blue:1x2).IsNotOverlapping(red:2x1)
 );
 
-preset.FillObjects(green:2x1);
+preset.FillObjects(red:2x1);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_isnextto.gif?raw=true)
 
 ## IsNotNextTo
 Tests whether all tiles of the object are not adjacent to any tile of any of the given objects. Diagonals aren't included.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x1).If(
-    Object().IsNotNextTo(blue:1x2).IsNotOverlapping(green:2x1)
+InsertObject(red:2x1).If(
+    Object().IsNotNextTo(blue:1x2).IsNotOverlapping(red:2x1)
 );
 
-preset.FillObjects(green:2x1);
+preset.FillObjects(red:2x1);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_isnotnextto.gif?raw=true)
 
 ## IsOverlapping
 Tests whether the object is overlapping one of the given objects.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x1).If(
-    Object().IsOverlapping(blue:1x2).IsNotOverlapping(green:2x1)
+InsertObject(red:2x1).If(
+    Object().IsOverlapping(blue:1x2).IsNotOverlapping(red:2x1)
 );
 
-preset.FillObjects(green:2x1);
+preset.FillObjects(red:2x1);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_isoverlapping.gif?raw=true)
 
 ## IsNotOverlapping
 Tests whether the object is not overlapping any of the given objects.<br/>
 <br/>
 Example:
 ```javascript
-InsertObject(green:2x1).If(
-    Object().IsNotOverlapping(green:2x1, blue:1x2)
+InsertObject(red:2x1).If(
+    Object().IsNotOverlapping(red:2x1, blue:1x2)
 );
 
-preset.FillObjects(green:2x1);
+preset.FillObjects(red:2x1);
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_isnotoverlapping.gif?raw=true)
 
 ## Example
 todo...
