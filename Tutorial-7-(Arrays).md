@@ -121,7 +121,7 @@ int silver6 = 32;
 int silver7 = 33;
 int silver8 = 34;
 ```
-We can quickly notice that there's no reason to name every tile separately. Instead we can store them in a single array:
+We can quickly notice, that there's no reason to name every tile separately. Instead we can store them in a single array:
 ```javascript
 array int silver = util:ArrayInt(1, 2, 16, 17, 18, 32, 33, 34);
 ```
