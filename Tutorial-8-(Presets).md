@@ -42,7 +42,7 @@ end
 preset.test();
 test().test();
 ```
-Even though all 3 functions have the same signature `test()`, the program has no problem with distinguishing them based on syntax and displays 3 warnings `preset.test()`, `test()` and `test.test()`.
+Even though all 3 functions have the same signature `test()`, the program has no problem with distinguishing them and displays 3 warnings `preset.test()`, `test()` and `test.test()`.
 
 ## Creating a preset
 To create a preset we write:
