@@ -23,7 +23,7 @@ name: Function -> types: coord
 name: Function -> types: int int
 name: Function -> types: int int int
 ```
-But it doesn't end there, signature is also unique to the kind of function we're using. We can use the same signature for a preset, function and nested function. Here's a simple example, which you don't have to understand at this point:
+But it doesn't end there, signature is also unique to the kind of function we're using. We can use the same signature for a preset, function and nested function. Here's a minimal example (which you don't have to understand at this point) showcasing this:
 ```javascript
 #include "base.r"
 
