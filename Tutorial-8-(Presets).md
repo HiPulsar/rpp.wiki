@@ -4,12 +4,45 @@ In this tutorial we will learn more about the preset feature and create a simple
 ## Presets
 Presets are nothing more than reusable runs and you can think of them as templates. We can essentially create a run, where the user can inject the values of his choice. We already used one such preset `FillObjects`, which created a run based on the objects we passed to it. Internally it loops through all objects and creates a rule for each of them.<br/>
 <br/>
-Unlike everything we wrote up until now, presets are not executed by the program and we need to explicitly ask for that. In a way it's similar to variables, where we first introduce a name, and then this name refers to some value. The difference is that presets aren't values, they are blocks of code, therefore we need to use a slightly more sophisticated syntax.
+Unlike everything we wrote up until now, presets are not executed by the program and we need to explicitly ask for that by calling it. In a way it's similar to variables, where we first introduce a name, and then this name refers to some value. The difference is that presets aren't values, they are blocks of code, therefore we need to use a slightly more sophisticated syntax.
 
 ## Signature
-In r++ all functions have a signature, which is used to identify them. It's basically the full name of a function, which includes the name itself and a list of parameter types.
+In r++ all functions have a signature, which is used to identify them. It's basically the full name of a function, which includes the name itself and a list of parameter types. Here are some examples:
+```javascript
+Function(int i)
+Function(coord c)
+Function(int x, int y)
+Function(int x, int y, int z)
+AnotherFunction()
+YetAnotherOne(range r, coord c)
+```
+As you may have noticed, there are 4 signatures with the same name, yet they would be perfectly valid to use. If we write down the full name for each of these, we get the following:
+```javascript
+name: Function -> types: int
+name: Function -> types: coord
+name: Function -> types: int int
+name: Function -> types: int int int
+```
+But it doesn't end there, signature is also unique to the kind of function we're using. We can use the same signature for a preset, function and nested function. Here's a simple example, which you don't have to understand at this point:
+```javascript
+#include "base.r"
 
-todo...
+AutoMapper("");
+
+preset test()
+    warning("preset.test()");
+end
+function->null test() nested(test)
+    warning("test()");
+end
+nested function->null test.test()
+    warning("test.test()");
+end
+
+preset.test();
+test().test();
+```
+Even though all 3 functions have the same signature `test()`, the program has no problem with distinguishing them based on syntax and displays 3 warnings `preset.test()`, `test()` and `test.test()`.
 
 ## Creating a preset
 To create a preset we write:
