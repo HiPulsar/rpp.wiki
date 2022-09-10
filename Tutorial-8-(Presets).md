@@ -58,7 +58,7 @@ Let's break it down:
 * `signature` - consists of the preset's name and a list of parameters
 * `...` - this is where we write our usual r++ code, it will be executed when the preset is called
 
-Here's an example of a simple preset, which represents a run that clears all tiles:
+Here's an example of a simple preset, which represents a run that clears all tiles. This is our very first automapper wrapped in a preset:
 ```javascript
 preset Sweep()
     Insert(0);
