@@ -83,6 +83,10 @@ end
 ```
 
 ## Calling a preset
+To call a preset we write:
+```javascript
+preset.Name(15, [1, 1]);
+```
 todo...
 
 ## Example
