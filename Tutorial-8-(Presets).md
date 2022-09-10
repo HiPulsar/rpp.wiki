@@ -23,7 +23,9 @@ name: Function -> types: coord
 name: Function -> types: int int
 name: Function -> types: int int int
 ```
-But it doesn't end there, signature is also unique to the kind of function we're using. We can use the same signature for a preset, function and nested function. Here's a minimal example (which you don't have to understand at this point) showcasing this:
+We can see that the types are different, therefore all signatures are different.<br/>
+<br/>
+But it doesn't end there, signature is also unique to the kind of function we're using. We can use the same signature for a preset, function and a nested function. Here's a minimal example (which you don't have to understand at this point) showcasing this:
 ```javascript
 #include "base.r"
 
@@ -42,7 +44,7 @@ end
 preset.test();
 test().test();
 ```
-Even though all 3 functions have the same signature `test()`, the program has no problem with distinguishing them and displays 3 warnings `preset.test()`, `test()` and `test.test()`.
+Even though all 3 functions have the same signature `test()`, the program has no problem distinguishing them and displays 3 warnings `preset.test()`, `test()` and `test.test()`.
 
 ## Creating a preset
 To create a preset we write:
@@ -53,7 +55,33 @@ end
 ```
 Let's break it down:
 * every preset starts with the  `preset`  keyword followed by a `signature` and ends with the  `end`  keyword
-* `...`  - this is where we write our usual r++ code, it will be executed when the preset is called
+* `signature` - consists of the preset's name and a list of parameters
+* `...` - this is where we write our usual r++ code, it will be executed when the preset is called
+
+Here's an example of a simple preset, which represents a run that clears all tiles:
+```javascript
+preset Sweep()
+    Insert(0);
+end
+```
+What if we wanted to clear only a certain tile? Well, our preset can take an `int` and clear only tiles with given index:
+```javascript
+preset Sweep(int tile)
+    Replace(tile, 0);
+end
+```
+When we call this preset, we are free to pass any number to it and it will be assigned to `tile`. We can also validate the input from the user and throw an error when `tile` is not in range `1` to `255`:
+```javascript
+preset Sweep(int tile)
+    if (not (tile >= 1 and tile <= 255))
+        error("'tile' is out of range.");
+    end
+    Replace(tile, 0);
+end
+```
+
+## Calling a preset
+todo...
 
 ## Example
 todo...
