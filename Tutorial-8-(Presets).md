@@ -66,7 +66,7 @@ end
 ```
 That's pretty much it, now we can call this preset and it will generate clearing run for us.<br/>
 <br/>
-Let's try to do something with some input. For example we might want to clear only a certain tile. In that case our preset can take an `int` and clear only tiles with a given index:
+Let's try to make something more useful. For example we might want to clear only a certain tile. In that case our preset can take an `int` and clear only tiles with the given index:
 ```javascript
 preset Sweep(int tile)
     Replace(tile, 0);
