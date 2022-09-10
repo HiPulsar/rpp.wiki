@@ -58,19 +58,21 @@ Let's break it down:
 * `signature` - consists of the preset's name and a list of parameters
 * `...` - this is where we write our usual r++ code, it will be executed when the preset is called
 
-Here's an example of a simple preset, which represents a run that clears all tiles. This is our very first automapper wrapped in a preset:
+Let's try a simple example, in which we're gonna take our very first automapper from tutorial 1 and wrap it in a preset:
 ```javascript
 preset Sweep()
     Insert(0);
 end
 ```
-What if we wanted to clear only a certain tile? Well, our preset can take an `int` and clear only tiles with given index:
+That's pretty much it, now we can call this preset and it will generate clearing run for us.<br/>
+<br/>
+Let's try to do something with some input. For example we might want to clear only a certain tile. In that case our preset can take an `int` and clear only tiles with a given index:
 ```javascript
 preset Sweep(int tile)
     Replace(tile, 0);
 end
 ```
-When we call this preset, we are free to pass any number to it and it will be assigned to `tile`. We can also validate the input from the user and throw an error when `tile` is not in range `1` to `255`:
+When we call this preset, we are free to pass any number to it and it will be assigned to `tile`. This also can cause problems, what if the user passes some invalid number like `-1`. We can prevent this and validate the input. Let's throw an error when `tile` is not in range `1` to `255`:
 ```javascript
 preset Sweep(int tile)
     if (not (tile >= 1 and tile <= 255))
