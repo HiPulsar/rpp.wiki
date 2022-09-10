@@ -72,7 +72,7 @@ preset Sweep(int tile)
     Replace(tile, 0);
 end
 ```
-When we call this preset, we are free to pass any number to it and it will be assigned to `tile`. This also can cause problems, what if the user passes some invalid number like `-1`. We can prevent this and validate the input. Let's throw an error when `tile` is not in range `1` to `255`:
+When we call this preset, we are free to pass any number to it and it will be assigned to `tile`. This also can cause problems. What if the user passes some invalid number like `-1`. We can prevent this and validate the input. Let's throw an error when `tile` is not in range `1` to `255`:
 ```javascript
 preset Sweep(int tile)
     if (not (tile >= 1 and tile <= 255))
