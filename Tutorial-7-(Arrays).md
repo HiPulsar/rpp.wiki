@@ -110,7 +110,7 @@ a = a.unique(); // a = { 1, 5, 9, 2, 3, 7, 6, 8 }
 ```
 
 ## Example
-In this example we will see how arrays can help us simplify our code even further. We will use our good old unhook randomizer for this. Let's look at how we were declaring our tiles so far:
+In this example we will see how arrays can help us simplify our code even further. We will use our good old unhook randomizer for this. Here's how we were declaring our tiles so far:
 ```javascript
 int silver1 = 1;
 int silver2 = 2;
@@ -125,7 +125,7 @@ We can quickly notice, that there's no reason to name every tile separately. Ins
 ```javascript
 array int silver = util:ArrayInt(1, 2, 16, 17, 18, 32, 33, 34);
 ```
-However this won't quite work yet, our old rule to randomize these tiles generated all rotations for all of them except for `34`:
+However this won't quite work yet. Our old rule generated all rotations for all of the tiles except `34`:
 ```javascript
 Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
     IndexAt([0, 0]).Is(g:mask)
