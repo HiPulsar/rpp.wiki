@@ -64,7 +64,7 @@ preset Sweep()
     Insert(0);
 end
 ```
-Now we can call this preset and it will generate clearing run for us.<br/>
+Now when we call it, it will generate clearing run for us.<br/>
 <br/>
 We could make it a little better and allow the user of our preset to choose which tile to clear. In that case our preset can take an `int` and clear only tiles with the given index:
 ```javascript
