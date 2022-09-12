@@ -83,7 +83,7 @@ end
 ```
 
 ## Calling a preset
-We already know how to call a preset, since we used `FillObjects` on several occasions, but as a remainder, here's how we would call both versions of the above `Sweep` preset:
+We already know how to call a preset, since we used `FillObjects` on several occasions, but as a reminder, here's how we would call both versions of the above `Sweep` preset:
 ```javascript
 preset.Sweep(); // calls 'preset Sweep()'
 preset.Sweep(1.N); // calls 'preset Sweep(int tile)'
