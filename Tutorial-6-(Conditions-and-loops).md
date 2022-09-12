@@ -73,12 +73,12 @@ if (n == 0)
     warning("Hello");
 end
 ```
-This will display a warning `Hello` in the console. However if you change the value of `n` to anything else, the message won't be displayed.
+This will display a warning `Hello` in the console. However if you change the value of `n` to anything else, the message won't appear.
 
 ## Loops
 A loop is a block of code, which will be executed repeatedly for as long as the breaking condition evaluates to `true`. This condition is hidden from us, but there's a way to break out of the loop manually if needed. Loops are used mainly for iterating over elements of an array, which we will talk about in another tutorial.<br/>
 <br/>
-In r++ there's only one loop. It's a range based `for` loop, which means it will iterate over all values of a given range. The step for this iteration is always `1` or `-1`, which solely depends on if a range is ascending or descending. Here's how to create a loop:
+In r++ there's only a single type of loop. It's a range based `for` loop, which means it will iterate over all values of a given range. The step for this iteration is always `1` or `-1`, which solely depends on if a range is ascending or descending. Here's how to create a loop:
 ```javascript
 for (name = 0 to 10)
     ...
@@ -135,7 +135,7 @@ for (i = 0 to 5)
     warning(i.str());
 end
 ```
-This will display warnings from `0` to `2`. Whenever `i` is `3` the program reaches `break`, which makes it jump out of the loop immediately, therefore it won't output the value of `3` in the console.<br/>
+This will display warnings from `0` to `2`. Whenever `i` is `3` the program reaches `break`, which makes it jump out of the loop immediately, therefore it won't output the value `3` in the console.<br/>
 <br/>
 Now if we do the same but replace `break` with `continue`:
 ```javascript
