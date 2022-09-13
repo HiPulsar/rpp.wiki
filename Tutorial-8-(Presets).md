@@ -88,7 +88,33 @@ We already know how to call a preset, since we used `FillObjects` on several occ
 preset.Sweep(); // calls 'preset Sweep()'
 preset.Sweep(1.N); // calls 'preset Sweep(int tile)'
 ```
-todo...
+Depending on the values passed, different preset gets executed. Important thing to note here, is that the values don't necessarily need to be of the same type. As long as the program is able to convert them, we're fine. For example we could pass a `coord` to our preset:
+```javascript
+preset.Sweep([1, 0].N);
+```
+This can however cause some unexpected results in cases where the program has no way of knowing which function we mean to call. Suppose we have 2 presets:
+```javascript
+preset SweepAt(int tile, coord at)
+    Insert(0).If(IndexAt(at).Is(tile));
+end
+
+preset SweepAt(coord at, int tile)
+    Insert(0).If(IndexAt(at).Is(tile));
+end
+```
+This may seem nice, the user can pass his values in any order and the code will just work:
+```javascript
+preset.SweepAt(1, [0, 0]); // calls 'preset SweepAt(int tile, coord at)'
+preset.SweepAt([0, 0], 1); // calls 'preset SweepAt(coord at, int tile)'
+```
+Great. Now let's imagine, that the user has some object and he wants to remove it from the map using our `SweepAt` preset:
+```javascript
+object o = Indices(1);
+preset.SweepAt(o.anchor, [0, 0]); // calls `preset SweepAt(coord at, int tile)`
+```
+And here we have an oopsie. We meant to call `preset SweepAt(int tile, coord at)`, yet we ended up calling the other preset.<br/>
+<br/>
+Why is that? This is due to the types of values we passed. You may think that the `anchor` is an `int`, however surprise, it's a `coord`. The program is looking for the best match for each of the values and prioritizes those signatures. Since our first value is a `coord`, the better match here is obviously a `coord`, so now `preset SweepAt(coord at, int tile)` is considered a better candidate. Second value can be converted to an `int`, so this signature wins.
 
 ## Example
 todo...
