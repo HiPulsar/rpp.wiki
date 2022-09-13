@@ -88,7 +88,9 @@ We already know how to call a preset, since we used `FillObjects` on several occ
 preset.Sweep(); // calls 'preset Sweep()'
 preset.Sweep(1.N); // calls 'preset Sweep(int tile)'
 ```
-Depending on the values passed, different preset gets executed. Important thing to note here, is that the values don't necessarily need to be of the same type. As long as the program is able to convert them, we're fine. For example we could pass a `coord` to our preset:
+Depending on the values passed, different preset gets executed.<br/>
+<br/>
+Important thing to note here, is that the values don't necessarily need to be of the same type. As long as the program is able to convert them, we're fine. For example we could pass a `coord` to our preset:
 ```javascript
 preset.Sweep([1, 0].N);
 ```
