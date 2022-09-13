@@ -116,7 +116,7 @@ preset.SweepAt(o.anchor, [0, 0]); // calls `preset SweepAt(coord at, int tile)`
 ```
 And here we have an oopsie. We clearly meant to call `preset SweepAt(int tile, coord at)`, yet we ended up calling the other preset.<br/>
 <br/>
-Why is that? This is due to the types of values we passed. You may think that the `anchor` is an `int`, however surprise, it's a `coord`. The program is looking for the best match for each of the values and prioritizes those signatures. Since our first value is a `coord`, the better match here is obviously a `coord`, so now `preset SweepAt(coord at, int tile)` is considered a better candidate. Second value can be converted to an `int`, so this signature wins.
+Why is that? This is due to the types of values we passed. You may think that the `anchor` is an `int`, however surprise, it's a `coord`. The program is looking for the best match for each of the values and prioritizes those signatures. Since our first value is a `coord`, the better match here is obviously a `coord`, so now `preset SweepAt(coord at, int tile)` is considered a better candidate. Second value can be converted to an `int`, therefore this signature wins.
 
 ## Example
 todo...
