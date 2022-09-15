@@ -129,7 +129,7 @@ However this won't quite work yet. Our old rule generated all rotations for all 
 ```javascript
 Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+).Chance(util:CopiesOf(48, 5), util:CopiesOf(8, 6), 15);
 ```
 Therefore with this array, we would still need to access each tile separately, which is no better. Fortunately we are no longer tied to single `int`s, which means we can pack as many values into our array as we wish, including rotations:
 ```javascript
@@ -139,7 +139,7 @@ This allows us to shorten our rule:
 ```javascript
 Insert(silver).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+).Chance(util:CopiesOf(48, 5), util:CopiesOf(8, 6), 15);
 ```
 We could also do the same with big tiles, however these are not as obvious. It will be better, if we keep the names and use them to create the array, which we can later use in our rules:
 ```javascript
@@ -178,5 +178,5 @@ Insert(g:mask).If(
 );
 Insert(silver).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+).Chance(util:CopiesOf(48, 5), util:CopiesOf(8, 6), 15);
 ```
