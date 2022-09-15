@@ -67,14 +67,14 @@ int v   = -5;
 coord c = [5, -5];
 ```
 
-## util:Copies
+## util:CopiesOf
 Generates N copies of the given value.<br/>
 <br/>
 Example:
 ```javascript
 Insert(1, 1.V, 3).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(util:Copies(5, 2), 10);
+).Chance(util:CopiesOf(2, 5), 10);
 // same as
 Insert(1, 1.V, 3).If(
     IndexAt([0, 0]).Is(g:mask)
@@ -137,5 +137,5 @@ NewRun();
 Insert(g:mask);
 Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+).Chance(util:CopiesOf(48, 5), util:CopiesOf(8, 6), 15);
 ```
