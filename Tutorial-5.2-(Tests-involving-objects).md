@@ -46,12 +46,12 @@ object silver3x3       = Rect(80, 114);
 object silver2x2:1 = Indices(48_49, 64_66);
 object silver3x2:1 = Indices(35_37, 50_53);
 ```
-As a remainder, here is our old code:
+As a reminder, here is our old code:
 ```javascript
 Insert(g:mask);
 Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+).Chance(util:CopiesOf(48, 5), util:CopiesOf(8, 6), 15);
 ```
 We can quickly notice, that our first rule is responsible for replacing every tile on the map. Whatever turns into a mask will be randomized. We need to change it, so that the mask isn't placed on top of our newly created objects. For that we will use `IsNotOverlapping`:
 ```javascript
@@ -91,5 +91,5 @@ Insert(g:mask).If(
 );
 Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), silver8).If(
     IndexAt([0, 0]).Is(g:mask)
-).Chance(util:Copies(5, 48), util:Copies(6, 8), 15);
+).Chance(util:CopiesOf(48, 5), util:CopiesOf(8, 6), 15);
 ```
