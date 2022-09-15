@@ -96,7 +96,7 @@ Insert(0).If(IndexAt([0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1,
 ```
 
 ## Example
-In this example, we will slightly improve our automapper, which randomized silver 1x1 unhooks. Our goal is to add rotations to it, as well as some custom probabilities. As a remainder, here is our old rule:
+In this example, we will slightly improve our automapper, which randomized silver 1x1 unhooks. Our goal is to add rotations to it, as well as some custom probabilities. As a reminder, here is our old rule:
 ```javascript
 Insert(silver1, silver2, silver3, silver4, silver5, silver6, silver7, silver8).If(
     IndexAt([0, 0]).Is(g:mask)
