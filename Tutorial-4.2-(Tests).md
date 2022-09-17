@@ -112,6 +112,28 @@ Insert(green).If(
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnotout.gif?raw=true)
 
+## IsWithinArea
+Tests whether any tile is inside the given area.<br/>
+<br/>
+Example:
+```javascript
+Insert(green).If(
+    IndexAt([0, 0]).IsWithinArea(2, 2)
+).NoDefaultPosRule();
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_iswithinarea.gif?raw=true)
+
+## IsNotWithinArea
+Tests whether there are no tiles inside the given area.<br/>
+<br/>
+Example:
+```javascript
+Insert(green).If(
+    IndexAt([0, 0]).IsNotWithinArea(2, 2)
+).NoDefaultPosRule();
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/42_isnotwithinarea.gif?raw=true)
+
 ## IsWithinRadius
 Tests whether any tile is inside the circle given by the radius.<br/>
 <br/>
