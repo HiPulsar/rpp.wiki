@@ -36,6 +36,7 @@ preset test()
 end
 function->null test() nested(test)
     warning("test()");
+    invoke(nested);
 end
 nested function->null test.test()
     warning("test.test()");
