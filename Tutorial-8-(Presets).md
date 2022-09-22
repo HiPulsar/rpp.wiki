@@ -1,4 +1,5 @@
 
+
 In this tutorial we will learn more about the preset feature and create a simple preset for placing borders. We will also see, how we can use it with different tilesets.
 
 ## Presets
@@ -122,7 +123,48 @@ Why is that? This is due to the types of values we passed. You may think that th
 ## Example
 In this example we will be writing something similar to the **grass_main** automapper from **tutorial 4.2**. This time however, we won't be doing it for any specific tileset.
 
+Our goal is to create a preset, which will automatically generate a run for borders. What we need is 13 values: a filler, 4 walls, 4 outer corners and 4 inner corners. Let's write them down as parameters:
+```javascript
+preset Border(
+    int fill,
+    int wall:top, int wall:right, int wall:bottom, int wall:left,
+    int outer:topLeft, int outer:topRight, int outer:bottomRight, int outer:bottomLeft,
+    int inner:topLeft, int inner:topRight, int inner:bottomRight, int inner:bottomLeft
+)
+
+end
+```
+>Note: _it's usually helpful to write a comment inside of a preset in order to document it. Things such as what it does and the meaning of each parameter is very useful to others._
+
+Now that our preset is all set and ready, we can write our run. We're essentially gonna use code from the tutorial I mentioned, however first we should think about what could go wrong. And the answer is nothing, since **base.r** is full of error checking.
+
 todo...
+```javascript
+// fill everything
+Insert(fill);
+
+// insert walls
+Insert(wall:top).If(IndexAt([0, 0]).IsWall(top));
+Insert(wall:right).If(IndexAt([0, 0]).IsWall(right));
+Insert(wall:bottom).If(IndexAt([0, 0]).IsWall(bottom));
+Insert(wall:left).If(IndexAt([0, 0]).IsWall(left));
+
+// insert outer corners
+Insert(outer:topLeft).If(IndexAt([0, 0]).IsOuterCorner(topLeft));
+Insert(outer:topRight).If(IndexAt([0, 0]).IsOuterCorner(topRight));
+Insert(outer:bottomRight).If(IndexAt([0, 0]).IsOuterCorner(bottomRight));
+Insert(outer:bottomLeft).If(IndexAt([0, 0]).IsOuterCorner(bottomLeft));
+
+// insert inner corners
+Insert(inner:topLeft).If(IndexAt([0, 0]).IsInnerCorner(topLeft));
+Insert(inner:topRight).If(IndexAt([0, 0]).IsInnerCorner(topRight));
+Insert(inner:bottomRight).If(IndexAt([0, 0]).IsInnerCorner(bottomRight));
+Insert(inner:bottomLeft).If(IndexAt([0, 0]).IsInnerCorner(bottomLeft));
+```
+And this pretty much wraps it up. Our preset is ready for use. Now we can use this preset for different tilesets:
+```javascript
+todo...
+```
 
 ## Full code
 todo...
