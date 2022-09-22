@@ -37,7 +37,7 @@ Insert(1).NoDefaultPosRule();
 If you were to run this automapper, it would fill the entire map.<br/>
 <br/>
 Another thing we can add to the rule is a chance. This will tell the automapper to place a tile with some probability, so that even when our test passes, the tile might not be placed.
-> Note: rules with probabilities shown in this chapter, won't work as you'd expect them to. This is to keep things simple. We will talk about how to use them correctly later on.
+> Note: _rules with probabilities shown in this chapter, won't work as you'd expect them to. This is to keep things simple. We will talk about how to use them correctly later on._
 
 In r++ there are 2 methods supported. We can either uniformly distribute our tiles or use a percentage chance of our choice. Here's an example of both:
 ```javascript
@@ -113,7 +113,7 @@ You may think, that each rule will end up with exactly `20%`, `30%` and `50%`, b
 Now because we rely on a default test, we will never get to see tiles `1` and `2`. After all, the default test will pass for all of our rules, meaning that the last rule with 100% chance will be always the one chosen.<br/>
 <br/>
 To fix this, we need to use a mask, which is just simply any tile, that we don't use. In r++ we can use `g:mask`, which represents a tile `255`.
-> Note: in r++, tile `255` is reserved for masks. You shouldn't use it for anything else.
+> Note: _in r++, tile `255` is reserved for masks. You shouldn't use it for anything else._
 
 Let's fix our rule then:
 ```javascript
