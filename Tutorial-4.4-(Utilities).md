@@ -81,20 +81,6 @@ Insert(1, 1.V, 3).If(
 ).Chance(5, 5, 10);
 ```
 
-## util:PosRange
-Generates all positions within given range.<br/>
-<br/>
-Example:
-```javascript
-Insert(0).If(IndexAt(util:PosRange(0_2, 0)).IsFull());
-Insert(0).If(IndexAt(util:PosRange(0, 0_2)).IsFull());
-Insert(0).If(IndexAt(util:PosRange(0_2, 0_2)).IsFull());
-// same as
-Insert(0).If(IndexAt([0, 0], [1, 0], [2, 0]).IsFull());
-Insert(0).If(IndexAt([0, 0], [0, 1], [0, 2]).IsFull());
-Insert(0).If(IndexAt([0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]).IsFull());
-```
-
 ## Example
 In this example, we will slightly improve our automapper, which randomized silver 1x1 unhooks. Our goal is to add rotations to it, as well as some custom probabilities. As a reminder, here is our old rule:
 ```javascript
