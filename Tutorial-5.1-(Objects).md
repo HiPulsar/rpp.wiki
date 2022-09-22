@@ -7,7 +7,7 @@ Objects support pretty much everything that integers do. We can rotate them, ins
 
 ## Anchor
 Every object in r++ contains a special tile, called anchor. An anchor is simply the topmost and then the leftmost tile of an object.
-> Note: not top left!
+> Note: _not top left!_
 
 This one tile is extremely important. Whenever we place some object on the map, in reality we only place its anchor. This is the only tile, that the automapper will use in every test we write. Luckily for us, we don't need to know about the details. Just keep in mind, that the anchor is the only tile used by the automapper. Let's now look at some examples of objects and their anchors:<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchor1.gif?raw=true)<br/>
@@ -32,7 +32,7 @@ To create an object, we follow the same principles as with integers. We specify 
 * `Indices` returns an object containing given indices.
 * `Rect` takes a top left and a bottom right corner of a rectangle and returns an object containing all indices inside of that rectangle.
 
-> Note: objects have `N` rotation by default.
+> Note: _objects have `N` rotation by default._
 
 Let's say we want to create an object, which represents a 2x2 silver tile from **generic_unhookable**. Here's how we can do it:
 ```javascript
