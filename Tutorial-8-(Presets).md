@@ -136,23 +136,23 @@ end
 ```
 >Note: _it's usually helpful to write a comment inside of a preset in order to document it. Things such as what it does and the meaning of each parameter is very useful to others._
 
-Now that our preset is all set and ready, we can write our run. We're essentially gonna borrow a part of the code from the `GrAss` example. But before we do that, we should think about what could go wrong here. As we know, all of the values come from the outside, therefore we should make sure they're all valid. If any of the values are not in range `[0-255]`, we report an error:
+Now that our preset is all set and ready, we can write our run. We're essentially gonna borrow a part of the code from the `GrAss` example. But before we do that, we should think about what could go wrong here. As we know, all of the values come from the outside, therefore we should make sure they're all valid. If any of the values are not in range `[0-255]`, we throw an error:
 ```javascript
 if (s:debug)
-	array int values = util:ArrayInt(
-		fill, wall:top, wall:right, wall:bottom, wall:left,
-		outer:topLeft, outer:topRight, outer:bottomRight, outer:bottomLeft,
-		inner:topLeft, inner:topRight, inner:bottomRight, inner:bottomLeft
-	);
-	for (i = 0 to values.last)
-	    if (values[i] < 0 or values[i] > 255)
-		    error("preset.Border -> values must be in range [0-255].");
-	    end
-	end
+    array int values = util:ArrayInt(
+        fill, wall:top, wall:right, wall:bottom, wall:left,
+        outer:topLeft, outer:topRight, outer:bottomRight, outer:bottomLeft,
+        inner:topLeft, inner:topRight, inner:bottomRight, inner:bottomLeft
+    );
+    for (i = 0 to values.last)
+        if (values[i] < 0 or values[i] > 255)
+            error("preset.Border -> values must be in range [0-255].");
+        end
+    end
 end
 ```
 This will prevent the user from passing incorrect values, while also informing him about the mistake.
-> Note: _`s:debug` is a flag used in **base.r** and **base.p**, which enables error checking. It is important to include it, since it lets the user speed up the execution._
+> Note: _`s:debug` is a flag used in **base.r** and **base.p**, which enables error checking. It is important to include it, since it allows the user to turn it off and speed up execution._
 
 Now that the values are validated we can write all of the rules:
 ```javascript
@@ -177,14 +177,64 @@ Insert(inner:topRight).If(IndexAt([0, 0]).IsInnerCorner(topRight));
 Insert(inner:bottomRight).If(IndexAt([0, 0]).IsInnerCorner(bottomRight));
 Insert(inner:bottomLeft).If(IndexAt([0, 0]).IsInnerCorner(bottomLeft));
 ```
-And this pretty much wraps it up. Our preset is ready for use. Now we can use it with different tilesets:
+And this pretty much wraps it up. We put our preset in a separate file that doesn't include **base.r** and it's ready for use. Now we can apply it to different tilesets:
 ```javascript
-// grass_main
+// grass_main.r++
+#include "base.r"
+#include "border.p"
+
+AutoMapper("Border");
 preset.Border(1, 16, 17, 18, 19, 32, 33, 34, 35, 48, 49, 50, 51);
 
-// winter_main
+// winter_main.r++
+#include "base.r"
+#include "border.p"
+
+AutoMapper("Border");
 preset.Border(1, 19, 2.V, 98, 2, 16, 20, 100, 96, 4, 3, 7, 8);
 ```
 
 ## Full code
-todo...
+```javascript
+preset Border(
+    int fill,
+    int wall:top, int wall:right, int wall:bottom, int wall:left,
+    int outer:topLeft, int outer:topRight, int outer:bottomRight, int outer:bottomLeft,
+    int inner:topLeft, int inner:topRight, int inner:bottomRight, int inner:bottomLeft
+)
+
+    if (s:debug)
+        array int values = util:ArrayInt(
+            fill, wall:top, wall:right, wall:bottom, wall:left,
+            outer:topLeft, outer:topRight, outer:bottomRight, outer:bottomLeft,
+            inner:topLeft, inner:topRight, inner:bottomRight, inner:bottomLeft
+        );
+        for (i = 0 to values.last)
+            if (values[i] < 0 or values[i] > 255)
+                error("preset.Border -> values must be in range [0-255].");
+            end
+        end
+    end
+    
+    // fill everything
+    Insert(fill);
+
+    // insert walls
+    Insert(wall:top).If(IndexAt([0, 0]).IsWall(top));
+    Insert(wall:right).If(IndexAt([0, 0]).IsWall(right));
+    Insert(wall:bottom).If(IndexAt([0, 0]).IsWall(bottom));
+    Insert(wall:left).If(IndexAt([0, 0]).IsWall(left));
+
+    // insert outer corners
+    Insert(outer:topLeft).If(IndexAt([0, 0]).IsOuterCorner(topLeft));
+    Insert(outer:topRight).If(IndexAt([0, 0]).IsOuterCorner(topRight));
+    Insert(outer:bottomRight).If(IndexAt([0, 0]).IsOuterCorner(bottomRight));
+    Insert(outer:bottomLeft).If(IndexAt([0, 0]).IsOuterCorner(bottomLeft));
+
+    // insert inner corners
+    Insert(inner:topLeft).If(IndexAt([0, 0]).IsInnerCorner(topLeft));
+    Insert(inner:topRight).If(IndexAt([0, 0]).IsInnerCorner(topRight));
+    Insert(inner:bottomRight).If(IndexAt([0, 0]).IsInnerCorner(bottomRight));
+    Insert(inner:bottomLeft).If(IndexAt([0, 0]).IsInnerCorner(bottomLeft));
+end
+```
