@@ -111,7 +111,7 @@ This may seem nice, the user can pass his values in any order and the code will 
 preset.SweepAt(1, [0, 0]); // calls 'preset SweepAt(int tile, coord at)'
 preset.SweepAt([0, 0], 1); // calls 'preset SweepAt(coord at, int tile)'
 ```
-Great. Now let's imagine, that the user has some object and he wants to remove it from the map using our `SweepAt` preset:
+Great. Now let's imagine, that we have some object and we want to remove its anchor from the map using our `SweepAt` preset:
 ```javascript
 object o = Indices(1);
 preset.SweepAt(o.anchor, [0, 0]); // calls `preset SweepAt(coord at, int tile)`
