@@ -57,7 +57,7 @@ end
 ```
 Let's break it down:
 * every preset starts with the  `preset`  keyword followed by a `signature` and ends with the  `end`  keyword
-* `signature` - consists of the preset's name and a list of parameters
+* `signature` - consists of preset's name and a list of parameters
 * `...` - this is where we write our usual r++ code, it will be executed when the preset is called
 
 Let's try a simple example, in which we're gonna take our very first automapper from tutorial 1 and wrap it in a preset:
