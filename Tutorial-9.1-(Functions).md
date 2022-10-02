@@ -27,7 +27,7 @@ end
 ```
 Now when we call this function with values `5` and `10`, it will give us the result of `5 + 10`.
 
-But wait there's more, if we combine this with `if`, we can return different results. We could for example create a simple calculator:
+But wait there's more, if we combine it with `if`, we can return different results. We could for example create a simple calculator:
 ```javascript
 function->int Calculate(int a, int b, int op)
     if (op == 1)
