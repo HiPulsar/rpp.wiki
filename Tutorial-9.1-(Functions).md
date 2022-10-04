@@ -19,7 +19,7 @@ Let's break it down:
 * `...` - this is where we write our usual r++ code, it will be executed when the function is called
 
 ## Return
-So what's this `return` all about? It is simply a way to pass the value back to where the function was called. In other words, a function call becomes that value. Here's a simple example of a function returning a sum of 2 values:
+So what's this `return` all about? It is simply a way to pass a value back to where the function was called. In other words, a function call becomes that value. Here's a simple example of a function returning a sum of 2 values:
 ```javascript
 function->int Sum(int a, int b)
     return a + b;
