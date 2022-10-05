@@ -47,8 +47,17 @@ function->int Calculate(int a, int b, int op)
 end
 ```
 When we call this function, we can specify the `op` and the function will return the result of that operation.
+> Note: _Execution of all functions (except for `function->null`) must always end with a `return`. If there's a possibility for the function to not return anything, and it's not a `function->null`, you will get an error. In the function above, it is valid to omit the `return` at the end, since `error()` will immediately stop the execution._
 
-todo...
+Another important thing to note is that we can actually return from a non-returning function:
+```javascript
+function->null DoSomething(int tile)
+    if (tile == 0)
+        return;
+    end
+    Replace(tile, 0);
+end
+```
 
 ## Calling a function
 todo...
