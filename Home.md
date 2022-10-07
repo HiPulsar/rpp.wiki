@@ -23,5 +23,5 @@
 * [Tutorial 7 (Arrays)](https://github.com/Aerll/rpp/wiki/Tutorial-7-(Arrays))
 * [Tutorial 8 (Presets)](https://github.com/Aerll/rpp/wiki/Tutorial-8-(Presets))
 * [Tutorial 9.1 (Functions)](https://github.com/Aerll/rpp/wiki/Tutorial-9.1-(Functions))
-* [Tutorial 9.2 (Nesting)](https://github.com/Aerll/rpp/wiki/Tutorial-9.2-(Nesting))
-* [Tutorial 9.3 (Variadic functions)](https://github.com/Aerll/rpp/wiki/Tutorial-9.3-(Variadic-functions))
+* [Tutorial 9.2 (Variadic functions)](https://github.com/Aerll/rpp/wiki/Tutorial-9.2-(Variadic-functions))
+* [Tutorial 9.3 (Nesting)](https://github.com/Aerll/rpp/wiki/Tutorial-9.3-(Nesting))
