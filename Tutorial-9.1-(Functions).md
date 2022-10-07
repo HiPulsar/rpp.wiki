@@ -60,4 +60,13 @@ end
 ```
 
 ## Calling a function
-todo...
+Calling a function is pretty much the same as calling a preset. The only difference being a lack of the `preset` keyword:
+```javascript
+Sum(5, 10);
+```
+When it comes to parameters, the same rules apply to functions.<br/>
+<br/>
+As we know, function can return values. This lets us use them in the exact same contexts as variables. For example we could assign the result of `Sum()` to a variable:
+```javascript
+int sum = Sum(5, 10); // sum = 15
+```
