@@ -1,7 +1,7 @@
 In this tutorial, you'll learn about another feature in r++, which is variadic functions.
 
 ## Variadic functions
-While the name might sound scary, variadic functions are a very simple concept. They are essentially normal functions with a signature that has a special meaning. This signature allows them to accept any amount of values convertible to a certain type. For example when we use `util:ArrayInt`, we can pass any amount of values and it returns them back as an `array int`.
+While the name might sound scary, variadic functions are a very simple concept. They are essentially normal functions with a signature that has a special meaning. This signature allows them to accept any amount of values convertible to a certain type.
 
 ## Making a function variadic
 So how do we create one? The rule is very simple, any function with a single parameter which is an array of any type will be treated as a variadic function. For example, we could create a function that sums up all given values:
