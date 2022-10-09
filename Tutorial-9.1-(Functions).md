@@ -1,7 +1,7 @@
 In this tutorial we will take a brief look at functions. Since functions are a pretty rich feature, the tutorial is split into a few parts.
 
 ## Functions
-Now that you've learned about presets, you have a rough idea of what functions are, since they are very similar. However unlike presets, functions do not create a new run every time they're called. On top of that, functions can return a value of any type, which makes them a perfect tool for encapsulating tasks. Another thing is that only functions support nesting, which we will talk about in the next part.
+Now that you've learned about presets, you have a rough idea of what functions are, since they are very similar. However unlike presets, functions do not create a new run every time they're called. On top of that, functions can return a value of any type, which makes them a perfect tool for wrapping some logic. Another thing is that only functions support nesting, which we will talk about in the next part.
 
 ## Creating a function
 To create a function we write:
