@@ -1,5 +1,3 @@
-In this tutorial, you'll learn about the rules in r++. Since this is a big topic, it is split into a few parts.
-
 ## About rules
 Rules allow us to give the automapper a list of requirements, that the tile needs to meet, in order to be placed. Simply put, it's nothing more than a test. If the test passes, the tile is placed. If not, automapper moves on to the next rule.<br/>
 <br/>
