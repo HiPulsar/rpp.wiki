@@ -1,5 +1,3 @@
-In this tutorial, you'll learn the basics regarding variables. We will use them to create another simple automapper.
-
 ## Variables
 Variables give you the ability to name any kind of value. In r++ values also have a type, which we need to specify when introducing a new variable. For example `1` has a type `int` and `1.69` has a type `float`. There are a couple more of them, but for now we are only interested in `int`, as this is the type, which represents a tile.<br/>
 <br/>
