@@ -1,5 +1,3 @@
-In this tutorial we will take a look at arrays, how to create and use them. At the end we will simplify our unhook automapper using arrays.
-
 ## Arrays
 Arrays are yet another type in r++. They let you store multiple values in a single variable. Each value has an index assigned to it, which we can later use to access them individually. We already worked with arrays indirectly through objects, since object is nothing more than a specialized array of integers, therefore most of the things covered in this tutorial will apply to objects as well.<br/>
 <br/>
