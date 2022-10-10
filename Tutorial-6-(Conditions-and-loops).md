@@ -1,7 +1,3 @@
-At this point you know everything you need, to create any automapper in r++. However we cannot forget, that it's an actual language. In fact, everything we used so far is written in r++. Knowing more about the language itself will allow you to write reusable code and simplify it even further.<br/>
-<br/>
-In this tutorial you'll learn about the basic mechanisms, **if statements** and **loops**.
-
 ## If statement
 An if statement is simply a block of code, which is executed only when the condition results in `true`. This is especially useful when we want to generalize our code.<br/>
 <br/>
