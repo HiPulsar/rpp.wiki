@@ -1,5 +1,3 @@
-To close off this tutorial, we will look at some common mistakes, that could give you a headache.
-
 ## Example 1 - No rotation only
 As we already know, in r++ there is a difference between no rotation and a rotation `N`, which represents no rotation. Sometimes we may need to check for `N` and intuitively we write:
 ```javascript
