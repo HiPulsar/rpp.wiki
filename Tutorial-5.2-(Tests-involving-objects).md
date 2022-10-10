@@ -1,5 +1,3 @@
-In this part we will cover the remaining tests for indices, which we didn't learn about before, simply because of the lack of knowledge about the objects. We will finish it off with some simple example.
-
 ## HasSpaceFor
 Tests whether there is enough space to place a given object.<br/>
 <br/>
