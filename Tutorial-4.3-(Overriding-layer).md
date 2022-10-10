@@ -1,5 +1,3 @@
-In this part you'll learn about another switch in r++. We'll also see how it affects the automapper.
-
 ## Overriding layer
 This is the last switch, that we haven't talked about yet. It looks like this:
 ```javascript
