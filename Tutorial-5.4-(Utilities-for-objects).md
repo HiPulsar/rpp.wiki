@@ -1,5 +1,3 @@
-In this part we will be looking at utility functions which operate on objects.
-
 ## util:Rotations
 Returns given objects with all non-mirrored rotations: `N`, `R`, `VH`, `VHR`.<br/>
 <br/>
