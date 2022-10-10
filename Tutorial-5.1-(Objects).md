@@ -1,5 +1,3 @@
-In this tutorial you'll learn about another big r++ feature, which is objects. In this part we will see what the objects are and how to create them.
-
 ## About objects
 In r++ objects are used to represent a collection of tiles. They can be for example a tree, a cactus, a lamp or a big unhook, essentially anything made out of more than 1 tile. They can also have any shape, which makes them very flexible.<br/>
 <br/>
