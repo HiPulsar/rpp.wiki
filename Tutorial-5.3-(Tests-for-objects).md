@@ -1,5 +1,3 @@
-In this tutorial we will go through all of the tests for objects. At the end, we will try to write a pretty complex automapper, which makes use of some of the tests.
-
 ## Object
 You can think of this function as a replacement for `IndexAt`. Unlike `IndexAt` however, this function doesn't take any coordinates. This is simply because it wouldn't make any sense. We will be using it to write tests for objects in the exact same way as we did until now.<br/>
 <br/>
