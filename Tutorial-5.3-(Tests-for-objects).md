@@ -48,6 +48,24 @@ preset.FillObjects(red:2x2);
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_isover.gif?raw=true)
 
+## IsTouchingObjectAt
+Tests whether the whole side of the object is touching the given object. We can choose 1 out of 4 sides: `top`, `left`, `bottom`, `right`.<br/>
+<br/>
+Example:
+```javascript
+todo...
+```
+todo...
+
+## IsTouchingWallAt
+Tests whether the whole side of the object is touching a wall. We can choose 1 out of 4 sides: `top`, `left`, `bottom`, `right`.<br/>
+<br/>
+Example:
+```javascript
+todo...
+```
+todo...
+
 ## IsEdge
 Tests whether the object is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
 <br/>
