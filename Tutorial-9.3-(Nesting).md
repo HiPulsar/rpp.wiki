@@ -1,5 +1,5 @@
 ## Nesting
-In r++ there is a yet another type of function called a nested function. This is the mechanism that allows us to write long chains of function calls:
+In r++ there is a yet another type of function called nested function. This is the mechanism that allows us to write long chains of function calls:
 ```javascript
 Insert(1).Chance(50).NoDefaultPosRule();
 ```
