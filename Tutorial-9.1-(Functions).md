@@ -11,7 +11,7 @@ end
 ```
 Let's break it down:
 * every function starts with the `function` keyword and a return type, followed by `signature`, and ends with the `end` keyword
-* `type` - type of the value returned by the function, `null` indicates nothing is returned
+* `type` - type of the value returned by the function, `null` indicates that nothing is returned
 * `signature` - consists of functions's name and a list of parameters
 * `return value;` - stops the execution of the function and returns `value`, in a non-returning function `return` is not required, but can still be used without `value`
 * `...` - this is where we write our usual r++ code, it will be executed when the function is called
