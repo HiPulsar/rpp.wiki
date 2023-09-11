@@ -43,21 +43,21 @@ In r++ indices have yet another interesting property. They can be rotated. For c
 To rotate a tile, we use `.` followed by one of the rotations. Here's all of them:
 ```javascript
 int tile:N   = 1.N;
-int tile:X   = 1.X;
-int tile:Y   = 1.Y;
+int tile:V   = 1.V;
+int tile:H   = 1.H;
 int tile:R   = 1.R;
-int tile:XY  = 1.XY;
-int tile:XR  = 1.XR;
-int tile:YR  = 1.YR;
-int tile:XYR = 1.XYR;
+int tile:VH  = 1.VH;
+int tile:VR  = 1.VR;
+int tile:HR  = 1.HR;
+int tile:VHR = 1.VHR;
 ```
-> Note: _r++ also supports the old `VHR` notation._
+> Note: _r++ also supports the new `XYR` notation._
 
 We can use this in pretty much any scenario:
 ```javascript
 int tile = 1;
-tile = tile.X; // <- tile is now 1.X
-tile = [1, 0].XY; // <- tile is now 1.XY
+tile = tile.V; // <- tile is now 1.V
+tile = [1, 0].VH; // <- tile is now 1.VH
 
-range tiles = 1_9.XYR; // <- tiles from 1 to 9 with XYR rotation
+range tiles = 1_9.VHR; // <- tiles from 1 to 9 with VHR rotation
 ```
