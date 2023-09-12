@@ -40,7 +40,7 @@ object big2 = Rect(3, 20); // can be also written as Rect([3, 0], [4, 1])
 Both of these objects will contain tiles `3`, `4`, `19`, `20`.
 
 ## InsertObject
-Because objects are different than integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
+Because objects are different from integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
 
 ## Filling objects
 As we already know, whenever we insert an object, we in fact insert only its anchor. We also need to place the other tiles somehow. For that, we will use a preset.<br/>
