@@ -53,7 +53,11 @@ Tests whether the whole side of the object is touching the given object. We can 
 <br/>
 Example:
 ```javascript
-todo...
+InsertObject(red:1x2).If(
+    Object().IsTouchingObjectAt(blue:2x2, left)
+).NoDefaultPosRule();
+
+preset.FillObjects(red:1x2);
 ```
 todo...
 
@@ -62,7 +66,11 @@ Tests whether the whole side of the object is touching a wall. We can choose 1 o
 <br/>
 Example:
 ```javascript
-todo...
+InsertObject(red:1x2).If(
+    Object().IsTouchingWallAt(bottom)
+);
+
+preset.FillObjects(red:1x2);
 ```
 todo...
 
