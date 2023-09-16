@@ -25,7 +25,7 @@ Now the file is going to be generated in `C:\Pandora's Box`.
 
 There's one last setting, which deserves to be mentioned:
 ```javascript
-#stack "100"
+#memory "100"
 ```
 This tells the program, how many MBs of memory it is allowed to use. By default it is set to `50`.
 
