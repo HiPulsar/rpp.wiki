@@ -65,7 +65,7 @@ Now if we change our mind, we only need to change the value of `tile`.
 ## Full code
 ```javascript
 #include "base.r"
-#tileset "generic_unhookable"
+#output "generic_unhookable.rules"
 
 AutoMapper("Gold Digger");
 NewRun();
