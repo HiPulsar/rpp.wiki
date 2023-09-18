@@ -62,7 +62,7 @@ Here we're using `util:All` to generate all rotations for each object. It's one 
 ## Full code
 ```javascript
 #include "base.r"
-#tileset "generic_unhookable"
+#output "generic_unhookable.rules"
 
 int silver1 = 1;
 int silver2 = 2;
