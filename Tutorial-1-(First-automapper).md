@@ -11,23 +11,17 @@ The very first line of every automapper will look like this:
 Why is it so important? Well, **base.r** is nothing more than a huge wall of code, which defines a whole bunch of useful instructions for the automapper. To be able to use them, first we need to import them and `#include` does exactly that. It grabs the file we specified inside the quotes `""` and pastes its content in that line.
 > Note: _r++ uses paths relative to the directory, from which you're running the program._
 
-Next we will set the name of the generated file:
+Next we will set the output path and a full name of the generated file:
 ```javascript
-#tileset "generic_unhookable"
+#output "Pandora's Box\generic_unhookable.rules"
 ```
-This line tells the program to generate a file called **generic_unhookable.rules**.<br/>
+This line tells the program to generate a file called **generic_unhookable.rules** inside **Pandora's Box** directory. Note that the directory has to exist. By default it is set to **tileset.rules**.<br/>
 <br/>
-Additionally, we can also change the default directory to which the file is going to be generated:
-```javascript
-#path "C:\Pandora's Box"
-```
-Now the file is going to be generated in `C:\Pandora's Box`.
-
 There's one last setting, which deserves to be mentioned:
 ```javascript
 #memory "100"
 ```
-This tells the program, how many MBs of memory it is allowed to use. By default it is set to `50`.
+This tells the program, how many MBs of memory it is allowed to use. By default it is set to `50`, which is more than enough for most automappers.
 
 ## Creating an automapper
 Now that everything is set and ready, we can dive into the actual code. We will create our first automapper, which is going to clear every tile from the map.<br/>
@@ -89,7 +83,7 @@ rpp.exe "relative_path" [-p]
 ## Full code
 ```javascript
 #include "base.r"
-#tileset "generic_unhookable"
+#output "generic_unhookable.rules"
 
 AutoMapper("Sweeper");
 NewRun();
