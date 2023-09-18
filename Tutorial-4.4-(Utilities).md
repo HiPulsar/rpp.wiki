@@ -104,7 +104,7 @@ Insert(util:All(silver1, silver2, silver3, silver4, silver5, silver6, silver7), 
 ## Full code
 ```javascript
 #include "base.r"
-#tileset "generic_unhookable"
+#output "generic_unhookable.rules"
 
 int silver1 = 1;
 int silver2 = 2;
