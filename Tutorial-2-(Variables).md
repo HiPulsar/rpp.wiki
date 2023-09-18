@@ -17,7 +17,7 @@ int tile = 1;
 Now, if we go back to the example from the previous tutorial, we can modify it to use a variable, like this:
 ```javascript
 #include "base.r"
-#tileset "generic_unhookable"
+#output "generic_unhookable.rules"
 
 int tile = 0;
 
