@@ -103,7 +103,7 @@ preset.FillObjects(tree, tree.V);
 ```javascript
 #include "base.r"
 #include "base.p"
-#tileset "grass_doodads"
+#output "grass_doodads.rules"
 
 AutoMapper("Treelogy");
 NewRun();
