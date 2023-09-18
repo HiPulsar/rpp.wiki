@@ -154,7 +154,7 @@ Which is better than listing all of our objects every single time.
 ## Full code
 ```javascript
 #include "base.r"
-#tileset "generic_unhookable"
+#output "generic_unhookable.rules"
 
 array int silver = util:ArrayInt(util:All(1, 2, 16, 17, 18, 32, 33), 34);
 
