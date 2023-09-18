@@ -354,7 +354,7 @@ Now our automapper is ready.
 ## Full code
 ```javascript
 #include "base.r"
-#tileset "grass_main"
+#output "grass_main.rules"
 
 int dirt   = 1;
 int bone:1 = 2;
