@@ -1,5 +1,5 @@
 ## Functions
-Functions are nothing more than reusable blocks of code. We can essentially wrap any logic in a function and run it from elsewhere. It's a useful tool, which makes code less repetitive and much easier to read.<br/>
+Functions are nothing more than reusable blocks of code. We can essentially wrap any logic in a function and run it from elsewhere. It's a useful tool, which makes the code less repetitive and much easier to read.<br/>
 <br/>
 Unlike everything we wrote up until now, functions are not executed by the program and instead we need to call them. In a way it's similar to variables, where we first introduce a name, and then this name refers to some value. The difference is that functions aren't values, therefore we need to use a slightly more sophisticated syntax.
 
@@ -49,14 +49,14 @@ function->type signature
 end
 ```
 Let's break it down:
-* every function starts with the `function` keyword and a return type, followed by `signature`, and ends with the `end` keyword
+* every function starts with a `function` keyword and a return type, followed by a `signature`, and ends with the `end` keyword
 * `type` - type of the value returned by the function, `null` indicates that nothing is returned
 * `signature` - consists of functions's name and a list of parameters
 * `return value;` - stops the execution of the function and returns `value`, in a non-returning function `return` is not required, but can still be used without `value`
 * `...` - this is where we write our usual r++ code, it will be executed when the function is called
 
 ## Return
-So what's this `return` all about? It is simply a way to pass a value back to where the function was called. In other words, a function call becomes that value. Here's a simple example of a function returning a sum of 2 values:
+`return` is simply a way to pass a value back to where from the function was called. In other words, a function call becomes that value. Here's a simple example of a function returning a sum of 2 values:
 ```javascript
 function->int Sum(int a, int b)
     return a + b;
@@ -84,7 +84,7 @@ function->int Calculate(int a, int b, int op)
 end
 ```
 When we call this function, we can specify the `op` and the function will return the result of that operation.
-> Note: _Execution of all functions (except for `function->null`) must always end with a `return`. If there's a possibility for the function to not return anything, and it's not a `function->null`, you will get an error. In the function above, it is valid to omit the `return` at the end, since `error()` will immediately stop the execution._
+> Note: _Execution of all functions (except for `function->null`) must always end with a `return`. If there's a possibility for the function to not return anything, and it's not a `function->null`, you will get an error. In the function above, it is valid to omit the `return` at the end, since `error()` will immediately halt the program._
 
 Another important thing to note is that we can actually return from a non-returning function:
 ```javascript
@@ -97,7 +97,7 @@ end
 ```
 
 ## Calling a function
-Calling a function is pretty simple and we already did it several times. To call a function `Sum` from above we write the following:
+Calling a function is pretty simple and we already did it several times. To call the above function `Sum`, we write the following:
 ```javascript
 Sum(5, 10);
 ```
