@@ -43,40 +43,31 @@ Both of these objects will contain tiles `3`, `4`, `19`, `20`.
 Because objects are different from integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
 
 ## Filling objects
-As we already know, whenever we insert an object, we in fact insert only its anchor. We also need to place the other tiles somehow. For that, we will use a preset.<br/>
+As we already know, whenever we insert an object, we in fact insert only its anchor. We also somehow need to place the other tiles. For that, we will use one of the predefined runs.<br/>
 <br/>
-Presets are nothing more than reusable runs. r++ provides a collection of presets in the **base.p** file. To use them we need to import this file, just like we do with **base.r**:
-```javascript
-#include "base.p"
-```
-Important thing to note here, is that all of the presets provided in **base.p** require **base.r** to work. Therefore remember to always import them in the following order:
-```javascript
-#include "base.r"
-#include "base.p"
-```
-Now that we have an access to all of the presets, we can use the one we're interested in. It is called `FillObjects` and as its name suggests, it's simply filling objects. Here's how to use it:
+The run we're interested in is called `FillObjects`, and as the name suggests, it's simply filling objects. Here's how to use it:
 ```javascript
 object big = Indices(3, 4, 19, 20);
 /*
     do stuff
 */
-preset.FillObjects(big.N, big.R);
+Run().FillObjects();
 ```
-As you can see, it is very similar to other functions we've been using so far. The only difference, is that we precede it with a `preset` keyword, followed by a `.`. `FillObjects` will fill all of the objects, that we give to it.<br/>
+`Run` provides a bunch of configurable runs, which we will cover in another tutorial. Great thing about `FillObjects` is that it will keep track of all the objects inserted using `InsertObject`.<br/>
 <br/>
-Keep in mind, that you should run this preset after you're done working with objects. You need to repeat that for every automapper:
+Keep in mind, that you should use this run after you're done working with objects. You need to use it at the very least per automapper:
 ```javascript
 AutoMapper("1");
 /*
     do stuff
 */
-preset.FillObjects(/* list of objects */);
+Run().FillObjects();
 
 AutoMapper("2");
 /*
     do stuff
 */
-preset.FillObjects(/* list of objects */);
+Run().FillObjects();
 ```
 
 ## Example
@@ -94,15 +85,14 @@ InsertObject(tree.V).At([5, 15]);
 ```
 This will place anchors at positions `[5, 5]`, `[15, 5]`, `[5, 15]`.<br/>
 <br/>
-Now that our objects are placed, we can fill them using a preset:
+Now that our objects are placed, we can fill them using a predefined run:
 ```javascript
-preset.FillObjects(tree, tree.V);
+Run().FillObjects();
 ```
 
 ## Full Code
 ```javascript
 #include "base.r"
-#include "base.p"
 #output "grass_doodads.rules"
 
 AutoMapper("Treelogy");
@@ -114,5 +104,5 @@ InsertObject(tree).At([5, 5]);
 InsertObject(tree).At([15, 5]);
 InsertObject(tree.V).At([5, 15]);
 
-preset.FillObjects(tree, tree.V);
+Run().FillObjects();
 ```
