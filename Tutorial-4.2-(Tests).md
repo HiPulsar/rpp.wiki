@@ -343,7 +343,7 @@ Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
 ```
 Now there will be no duplicates.<br/>
 <br/>
-Another thing is even worse and happens more often. What could be worse than duplicates? Well... infinitely many of them. When the automapper places bones on the edge of the map, they will be duplicated infinitely beyond that point. This results in a very unpleasant view. We can get rid of this very easily, by adding yet another test:
+Another thing is even worse and happens more often. What could be worse than duplicates? Well... infinitely many of them. When the automapper places bones on the edge of the map, they will be replicated infinitely beyond that point. This results in a very unpleasant view. We can get rid of this very easily, by adding yet another test:
 ```javascript
 Insert(bone:1, bone:2, bone:3, bone:4, bone:5).If(
     IndexAt([0, 0]).Is(dirt).IsNotNextTo(this).IsNotEdge(top, right, bottom, left)
