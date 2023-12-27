@@ -8,7 +8,7 @@ The very first line of every automapper will look like this:
 ```javascript
 #include "base.r"
 ```
-Why is it so important? Well, **base.r** is nothing more than a huge wall of code, which defines a whole bunch of useful instructions for the automapper. To be able to use them, first we need to import them and `#include` does exactly that. It grabs the file we specified inside the quotes `""` and pastes its content in that line.
+**base.r** is a file, which defines a whole bunch of useful instructions for the automapper. To be able to use them, first we need to import them and `#include` does exactly that. It grabs the file we specified inside the quotes `""` and pastes its content in that line.
 > Note: _r++ uses paths relative to the directory, from which you're running the program._
 
 Next we will set the output path and a full name of the generated file:
