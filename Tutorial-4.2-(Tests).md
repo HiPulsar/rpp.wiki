@@ -258,7 +258,7 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/main/wiki/42_isinnercorner.gif?raw=true)
 
 ## Combining border tests
-We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some more extreme cases.<br/>
+We can combine `IsWall`, `IsOuterCorner`, `IsInnerCorner` and all of their values together, in order to handle some exotic cases.<br/>
 <br/>
 If we want to test for an **I** shape, we will see that it's a combination of 2 walls:
 ```javascript
