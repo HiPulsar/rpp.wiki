@@ -1,5 +1,44 @@
 ## Functions
-Now that you've learned about presets, you have a rough idea of what functions are, since they are very similar. However unlike presets, functions do not create a new run every time they're called. On top of that, functions can return a value of any type, which makes them a perfect tool for wrapping some logic. Another thing is that only functions support nesting, which we will talk about in the next part.
+Functions are nothing more than reusable blocks of code. We can essentially wrap any logic in a function and run it from elsewhere. It's a useful tool, which makes code less repetitive and much easier to read.<br/>
+<br/>
+Unlike everything we wrote up until now, functions are not executed by the program and instead we need to call them. In a way it's similar to variables, where we first introduce a name, and then this name refers to some value. The difference is that functions aren't values, therefore we need to use a slightly more sophisticated syntax.
+
+## Signature
+In r++ all functions have a signature, which is used to identify them. It's basically the full name of a function, which includes the name itself and a list of parameter types. Here are some examples:
+```javascript
+Function(int i)
+Function(coord c)
+Function(int x, int y)
+Function(int x, int y, int z)
+AnotherFunction()
+YetAnotherOne(range r, coord c)
+```
+As you may have noticed, there are 4 signatures with the same name, yet they would be perfectly valid to use. If we write down the full name for each of these, we get the following:
+```javascript
+name: Function -> types: int
+name: Function -> types: coord
+name: Function -> types: int int
+name: Function -> types: int int int
+```
+We can see that the types are different, therefore all signatures are different.<br/>
+<br/>
+But it doesn't end there, signature is also unique to the kind of function we're using. We can use the same signature for a function and a nested function. Here's a minimal example (which you don't have to understand) showcasing it:
+```javascript
+#include "base.r"
+
+AutoMapper("");
+
+function->null test() nested(test)
+    warning("test()");
+    invoke(nested);
+end
+nested function->null test.test()
+    warning("test.test()");
+end
+
+test().test();
+```
+Even though both functions have the same signature `test()`, the program has no problem with distinguishing them and displays 2 warnings `test()` and `test.test()`.
 
 ## Creating a function
 To create a function we write:
@@ -58,13 +97,14 @@ end
 ```
 
 ## Calling a function
-Calling a function is pretty much the same as calling a preset. The only difference being a lack of the `preset` keyword:
+Calling a function is pretty simple and we already did it several times. To call a function `Sum` from above we write the following:
 ```javascript
 Sum(5, 10);
 ```
-When it comes to parameters, the same rules apply to functions.<br/>
-<br/>
-As we know, function can return values. This lets us use them in the exact same contexts as variables. For example we could assign the result of `Sum` to a variable:
+Since `Sum` returns a value, we can use it in the exact same contexts as variables. For example we could assign the result of `Sum` to a variable:
 ```javascript
 int sum = Sum(5, 10); // sum = 15
 ```
+
+## Overloads
+todo...
