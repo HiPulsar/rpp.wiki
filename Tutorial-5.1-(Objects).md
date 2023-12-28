@@ -7,11 +7,11 @@ Objects support pretty much everything that integers do. We can rotate them, ins
 Every object in r++ contains a special tile, called anchor. An anchor is simply the topmost and then the leftmost tile of an object.
 > Note: _not top left!_
 
-This one tile is extremely important. Whenever we place some object on the map, in reality we only place its anchor. This is the only tile, that the automapper will use in every test we write. Luckily for us, we don't need to know about the details. Just keep in mind, that the anchor is the only tile used by the automapper. Let's now look at some examples of objects and their anchors:<br/>
+This one tile is extremely important. Whenever we place some object on the map, in reality we only place its anchor. This is the only tile, that the automapper will use in every test we write. Luckily for us, we don't need to know the details. Just keep in mind, that the anchor is the only tile used by the automapper. Let's now look at some examples of objects and their anchors:<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchor1.gif?raw=true)<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchor2.gif?raw=true)<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchor3.gif?raw=true)<br/>
-Ok, so we've said that the anchor is always the topmost and the leftmost tile, but what happens when we rotate an object. Let's say, that we have a 3x2 object. If we rotate it by 90° clockwise, its anchor will end up in the top right corner. But wait a minute, doesn't this mean, that the anchor is now a wrong tile? Well, it would be, but luckily r++ can handle this, so whenever we rotate an object, its anchor changes accordingly:<br/>
+Ok, so we've said that the anchor is always the topmost and the leftmost tile, but what happens when we rotate an object? Let's say, that we have a 3x2 object. If we rotate it by 90° clockwise, its anchor will end up in the top right corner. But wait a minute, doesn't this mean, that the anchor is now a wrong tile? Well, it would be, but luckily r++ can handle this, so whenever we rotate an object, its anchor changes accordingly:<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/51_anchorrotation.gif?raw=true)
 
 ## Other properties
@@ -40,7 +40,7 @@ object big2 = Rect(3, 20); // can be also written as Rect([3, 0], [4, 1])
 Both of these objects will contain tiles `3`, `4`, `19`, `20`.
 
 ## InsertObject
-Because objects are different from integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
+Because objects are different than integers, we can't use `Insert`. Instead we will be using another function, which is identical in use, called `InsertObject`. We can write tests for objects with `If`, we can randomize them with `Roll` and `Chance`, we can prevent the automapper from generating the default test with `NoDefaultPosRule` and we can also insert an object at a specific position with `At`.
 
 ## Filling objects
 As we already know, whenever we insert an object, we in fact insert only its anchor. We also somehow need to place the other tiles. For that, we will use one of the predefined runs.<br/>
@@ -77,7 +77,7 @@ We start by creating a new object, which will represent our tree. For that, we n
 ```javascript
 object tree = Indices(96_100, 112_116, 128_132, 145_146, 161_162);
 ```
-Now we need to insert our tree somewhere. Let's insert a few. We can even mirror one:
+Now we need to insert our tree somewhere. Let's insert a few of them. We can even mirror one:
 ```javascript
 InsertObject(tree).At([5, 5]);
 InsertObject(tree).At([15, 5]);
