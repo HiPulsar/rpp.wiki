@@ -186,7 +186,7 @@ if (s:debug)
     );
     for (i = 0 to values.last)
         if (values[i] < 0 or values[i] > 255)
-            error("preset.Border -> values must be in range [0-255].");
+            error("Values must be in range [0-255].");
         end
     end
 end
@@ -253,7 +253,7 @@ function->null Border(
         );
         for (i = 0 to values.last)
             if (values[i] < 0 or values[i] > 255)
-                error("preset.Border -> values must be in range [0-255].");
+                error("Values must be in range [0-255].");
             end
         end
     end
