@@ -107,4 +107,177 @@ int sum = Sum(5, 10); // sum = 15
 ```
 
 ## Overloads
-todo...
+Overloading is essentially having 2 or more functions with the same name, but with different parameters. For example we could have a function, which creates a run, that clears all tiles:
+```javascript
+function->null Sweep()
+    NewRun();
+    OverrideLayer();
+    Insert(0);
+end
+```
+However we could also provide an additional overload, which clears a specific tile:
+```javascript
+function->null Sweep(int tile)
+    NewRun();
+    OverrideLayer();
+    Replace(tile, 0);
+end
+```
+Now we can call both overloads as follows:
+```javascript
+Sweep(); // calls 'function->null Sweep()'
+Sweep(1.N); // calls 'function->null Sweep(int tile)'
+```
+Depending on the values passed, different function gets executed.<br/>
+<br/>
+Important thing to note here, is that the values don't necessarily need to be of the same type. As long as the program is able to convert them, we're fine. For example we could pass a `coord` to our function:
+```javascript
+Sweep([1, 0].N);
+```
+This can however lead to some unexpected results in cases where the program has no way of knowing which function we mean to call. Suppose we have 2 functions:
+```javascript
+function->null SweepAt(int tile, coord at)
+    NewRun();
+    OverrideLayer();
+    Insert(0).If(IndexAt(at).Is(tile));
+end
+
+function->null SweepAt(coord at, int tile)
+    NewRun();
+    OverrideLayer();
+    Insert(0).If(IndexAt(at).Is(tile));
+end
+```
+This may seem nice, the user can pass his values in any order and the code will just work:
+```javascript
+SweepAt(1, [0, 0]); // calls 'function->null SweepAt(int tile, coord at)'
+SweepAt([0, 0], 1); // calls 'function->null SweepAt(coord at, int tile)'
+```
+Great. Now let's imagine, that we have some object and we want to remove its anchor from the map using our `SweepAt` function:
+```javascript
+object o = Indices(1);
+SweepAt(o.anchor, [0, 0]); // calls `function->null SweepAt(coord at, int tile)`
+```
+And here we have an oopsie. We clearly meant to call `function->null SweepAt(int tile, coord at)`, yet we ended up calling the other overload.<br/>
+<br/>
+Why is that? This is due to the types of values we passed. You may think that the `anchor` is an `int`, however surprise, it's a `coord`. The program is looking for the best match for each of the values and prioritizes those signatures. Since our first value is a `coord`, the better match here is obviously a `coord`, so now `function->null SweepAt(coord at, int tile)` is considered a better candidate. The second value can be converted to an `int`, therefore this signature wins the contest.
+
+## Example
+In this example we will be writing something similar to the **grass_main** automapper from **tutorial 4.2**. This time however, we won't be doing it for any specific tileset.
+
+Our goal is to create a function, which will automatically generate a run for borders. What we need is 13 values: a filler, 4 walls, 4 outer corners and 4 inner corners. Let's write them down as parameters:
+```javascript
+function->null Border(
+    int fill,
+    int wall:top, int wall:right, int wall:bottom, int wall:left,
+    int outer:topLeft, int outer:topRight, int outer:bottomRight, int outer:bottomLeft,
+    int inner:topLeft, int inner:topRight, int inner:bottomRight, int inner:bottomLeft
+)
+
+end
+```
+Now that our function is all set and ready, we can write our run. We're essentially gonna borrow a part of the code from the `GrAss` example. But before we do that, we should think about what could go wrong here. As we know, all of the values come from the outside, therefore we should make sure they're all valid. If any of the values are not in range `[0-255]`, we throw an error:
+```javascript
+if (s:debug)
+    array int values = util:ArrayInt(
+        fill, wall:top, wall:right, wall:bottom, wall:left,
+        outer:topLeft, outer:topRight, outer:bottomRight, outer:bottomLeft,
+        inner:topLeft, inner:topRight, inner:bottomRight, inner:bottomLeft
+    );
+    for (i = 0 to values.last)
+        if (values[i] < 0 or values[i] > 255)
+            error("preset.Border -> values must be in range [0-255].");
+        end
+    end
+end
+```
+This will prevent the user from passing incorrect values, while also informing him about the mistake.
+> Note: _`s:debug` is a flag used in **base.r**, which enables error checking. It is important to include it, since it allows the user to turn it off and speed up the execution._
+> Note: _This is only informational, in reality we don't have to validate anything, as long as we're using functions provided in **base.r** to create rules. They validate every value anyway._
+
+Now that the values are validated, we can write all of the rules:
+```javascript
+// fill everything
+Insert(fill);
+
+// insert walls
+Insert(wall:top).If(IndexAt([0, 0]).IsWall(top));
+Insert(wall:right).If(IndexAt([0, 0]).IsWall(right));
+Insert(wall:bottom).If(IndexAt([0, 0]).IsWall(bottom));
+Insert(wall:left).If(IndexAt([0, 0]).IsWall(left));
+
+// insert outer corners
+Insert(outer:topLeft).If(IndexAt([0, 0]).IsOuterCorner(topLeft));
+Insert(outer:topRight).If(IndexAt([0, 0]).IsOuterCorner(topRight));
+Insert(outer:bottomRight).If(IndexAt([0, 0]).IsOuterCorner(bottomRight));
+Insert(outer:bottomLeft).If(IndexAt([0, 0]).IsOuterCorner(bottomLeft));
+
+// insert inner corners
+Insert(inner:topLeft).If(IndexAt([0, 0]).IsInnerCorner(topLeft));
+Insert(inner:topRight).If(IndexAt([0, 0]).IsInnerCorner(topRight));
+Insert(inner:bottomRight).If(IndexAt([0, 0]).IsInnerCorner(bottomRight));
+Insert(inner:bottomLeft).If(IndexAt([0, 0]).IsInnerCorner(bottomLeft));
+```
+And this pretty much wraps it up. We can put our function in a separate file and it's ready to use. Now we can apply it to different tilesets.
+```javascript
+// grass_main.r++
+#include "base.r"
+#include "border.r"
+
+AutoMapper("Border");
+Border(1, 16, 17, 18, 19, 32, 33, 34, 35, 48, 49, 50, 51);
+
+// winter_main.r++
+#include "base.r"
+#include "border.r"
+
+AutoMapper("Border");
+Border(1, 19, 2.V, 98, 2, 16, 20, 100, 96, 4, 3, 7, 8);
+```
+
+## Full code
+```javascript
+function->null Border(
+    int fill,
+    int wall:top, int wall:right, int wall:bottom, int wall:left,
+    int outer:topLeft, int outer:topRight, int outer:bottomRight, int outer:bottomLeft,
+    int inner:topLeft, int inner:topRight, int inner:bottomRight, int inner:bottomLeft
+)
+
+    if (s:debug)
+        array int values = util:ArrayInt(
+            fill, wall:top, wall:right, wall:bottom, wall:left,
+            outer:topLeft, outer:topRight, outer:bottomRight, outer:bottomLeft,
+            inner:topLeft, inner:topRight, inner:bottomRight, inner:bottomLeft
+        );
+        for (i = 0 to values.last)
+            if (values[i] < 0 or values[i] > 255)
+                error("preset.Border -> values must be in range [0-255].");
+            end
+        end
+    end
+
+    NewRun();
+    
+    // fill everything
+    Insert(fill);
+
+    // insert walls
+    Insert(wall:top).If(IndexAt([0, 0]).IsWall(top));
+    Insert(wall:right).If(IndexAt([0, 0]).IsWall(right));
+    Insert(wall:bottom).If(IndexAt([0, 0]).IsWall(bottom));
+    Insert(wall:left).If(IndexAt([0, 0]).IsWall(left));
+
+    // insert outer corners
+    Insert(outer:topLeft).If(IndexAt([0, 0]).IsOuterCorner(topLeft));
+    Insert(outer:topRight).If(IndexAt([0, 0]).IsOuterCorner(topRight));
+    Insert(outer:bottomRight).If(IndexAt([0, 0]).IsOuterCorner(bottomRight));
+    Insert(outer:bottomLeft).If(IndexAt([0, 0]).IsOuterCorner(bottomLeft));
+
+    // insert inner corners
+    Insert(inner:topLeft).If(IndexAt([0, 0]).IsInnerCorner(topLeft));
+    Insert(inner:topRight).If(IndexAt([0, 0]).IsInnerCorner(topRight));
+    Insert(inner:bottomRight).If(IndexAt([0, 0]).IsInnerCorner(bottomRight));
+    Insert(inner:bottomLeft).If(IndexAt([0, 0]).IsInnerCorner(bottomLeft));
+end
+```
