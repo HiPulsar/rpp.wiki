@@ -194,7 +194,7 @@ end
 This will prevent the user from passing incorrect values, while also informing him about the mistake.
 > Note: _`s:debug` is a flag used in **base.r**, which enables error checking. It is important to include it, since it allows the user to turn it off and speed up the execution._
 
-> Note: _This is only informational, in reality we don't have to validate anything, as long as we're using functions provided in **base.r** to create rules. They validate every value anyway._
+> Note: _This is purely informational, in reality we don't have to validate anything, as long as we're using functions provided in **base.r** to create rules. They validate every value anyway._
 
 Now that the values are validated, we can write all of the rules:
 ```javascript
