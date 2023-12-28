@@ -41,7 +41,7 @@ Insert(green).If(
     IndexAt([0, 0]).IsWall(top).TestIndices(red)
 );
 ```
-todo...<br/>
+![](https://github.com/Aerll/rpp/blob/main/wiki/43_iswalloverride.gif?raw=true) ![](https://github.com/Aerll/rpp/blob/main/wiki/43_iswallnooverride.gif?raw=true)<br/>
 This time overriding resulted in some weird green vertical stripes, meanwhile copy does exactly what we expected. This is for the same reason as before. With overriding, automapper knows about every change, that takes place. The red shape keeps changing and our rule becomes valid for other tiles. Without overriding, the red shape won't change for the whole run.
 
 ## Testing specific tiles
