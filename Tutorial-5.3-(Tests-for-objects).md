@@ -18,7 +18,7 @@ InsertObject(red:3x1).If(
     Object().HasSpace().IsNotOverlapping(blue:1x2)
 );
 
-preset.FillObjects(red:3x1);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_hasspace.gif?raw=true)
 
@@ -31,7 +31,7 @@ InsertObject(blue:2x1).If(
     Object().Fits()
 );
 
-preset.FillObjects(blue:2x1);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_fits.gif?raw=true)
 
@@ -44,7 +44,7 @@ InsertObject(red:2x2).If(
     Object().IsOver(blue:2x2)
 );
 
-preset.FillObjects(red:2x2);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_isover.gif?raw=true)
 
@@ -57,7 +57,7 @@ InsertObject(red:1x2).If(
     Object().IsTouchingObjectAt(blue:2x2, left)
 ).NoDefaultPosRule();
 
-preset.FillObjects(red:1x2);
+Run().FillObjects();
 ```
 todo...
 
@@ -70,7 +70,7 @@ InsertObject(red:1x2).If(
     Object().IsTouchingWallAt(bottom)
 );
 
-preset.FillObjects(red:1x2);
+Run().FillObjects();
 ```
 todo...
 
@@ -83,7 +83,7 @@ InsertObject(blue:2x2).If(
     Object().IsEdge(bottomRight)
 ).NoDefaultPosRule();
 
-preset.FillObjects(blue:2x2);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_isedge.gif?raw=true)
 
@@ -96,7 +96,7 @@ InsertObject(blue:2x2).If(
     Object().IsNotEdge(bottom, right).IsNotOverlapping(blue:2x2)
 ).NoDefaultPosRule();
 
-preset.FillObjects(blue:2x2);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_isnotedge.gif?raw=true)
 
@@ -109,7 +109,7 @@ InsertObject(red:2x1).If(
     Object().IsNextTo(blue:1x2).IsNotOverlapping(red:2x1)
 );
 
-preset.FillObjects(red:2x1);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_isnextto.gif?raw=true)
 
@@ -122,7 +122,7 @@ InsertObject(red:2x1).If(
     Object().IsNotNextTo(blue:1x2).IsNotOverlapping(red:2x1)
 );
 
-preset.FillObjects(red:2x1);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_isnotnextto.gif?raw=true)
 
@@ -135,7 +135,7 @@ InsertObject(red:2x1).If(
     Object().IsOverlapping(blue:1x2).IsNotOverlapping(red:2x1).HasSpace()
 );
 
-preset.FillObjects(red:2x1);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_isoverlapping.gif?raw=true)
 
@@ -148,7 +148,7 @@ InsertObject(red:2x1).If(
     Object().IsNotOverlapping(red:2x1, blue:1x2)
 );
 
-preset.FillObjects(red:2x1);
+Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/53_isnotoverlapping.gif?raw=true)
 
