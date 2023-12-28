@@ -279,5 +279,8 @@ function->null Border(
     Insert(inner:topRight).If(IndexAt([0, 0]).IsInnerCorner(topRight));
     Insert(inner:bottomRight).If(IndexAt([0, 0]).IsInnerCorner(bottomRight));
     Insert(inner:bottomLeft).If(IndexAt([0, 0]).IsInnerCorner(bottomLeft));
+
+    // safety measure in case the user doesn't create a new run after calling this function
+    NewRun();
 end
 ```
