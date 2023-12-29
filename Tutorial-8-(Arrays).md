@@ -93,7 +93,7 @@ as.push("p", "p"); // { r, p, p }
 ```
 
 ## Other functions
-There are 2 other builtin functions supported by arrays:
+There are 3 other builtin functions supported by arrays:
 * `has()` - checks whether the array contains a given value
 * `find()` - returns an index to the first occurrence of the given sequence or `-1` if not found
 * `unique()` - returns a new array with duplicates removed
