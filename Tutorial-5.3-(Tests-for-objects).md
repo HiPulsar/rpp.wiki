@@ -59,7 +59,7 @@ InsertObject(red:1x2).If(
 
 Run().FillObjects();
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_istouchingobjectat.gif?raw=true)
 
 ## IsTouchingWallAt
 Tests whether the whole side of the object is touching a wall. We can choose 1 out of 4 sides: `top`, `left`, `bottom`, `right`.<br/>
@@ -72,7 +72,7 @@ InsertObject(red:1x2).If(
 
 Run().FillObjects();
 ```
-todo...
+![](https://github.com/Aerll/rpp/blob/main/wiki/53_istouchingwallat.gif?raw=true)
 
 ## IsEdge
 Tests whether the object is on the edge of the map. We can choose 1 out of 8 edges: `top`, `left`, `bottom`, `right`, `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.<br/>
