@@ -50,7 +50,7 @@ coord size = util:Size(:3x2); // size = [3, 2]
 ```
 
 ## util:RelativePos
-Returns a position of the object's index in the tileset, in relation to its anchor.<br/>
+Returns the position of the object's index in relation to its anchor.<br/>
 <br/>
 Example:
 ```javascript
