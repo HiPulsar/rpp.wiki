@@ -95,6 +95,7 @@ as.push("p", "p"); // { r, p, p }
 ## Other functions
 There are 2 other builtin functions supported by arrays:
 * `has()` - checks whether the array contains a given value
+* `find()` - returns an index to the first occurrence of the given sequence or `-1` if not found
 * `unique()` - returns a new array with duplicates removed
 
 Example:
@@ -103,6 +104,10 @@ array int a = util:ArrayInt(1, 5, 9, 9, 2, 1, 2, 3, 7, 6, 6, 8);
 
 bool b1 = a.has(7); // b1 = true
 bool b2 = a.has(4); // b2 = false
+
+int i1 = a.find(7); // i1 = 8
+int i2 = a.find(4); // i2 = -1
+int i3 = a.find(2, 1, 2); // i3 = 4
 
 a = a.unique(); // a = { 1, 5, 9, 2, 3, 7, 6, 8 }
 ```
