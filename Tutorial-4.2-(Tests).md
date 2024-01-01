@@ -166,7 +166,7 @@ Insert(green).If(
 ![](https://github.com/Aerll/rpp/blob/main/wiki/42_isedge.gif?raw=true)
 
 ## IsNotEdge
-Tests whether the tile is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`.<br/>
+Tests whether the tile is not on any of the given edges of the map. We can choose from 4 edges and freely combine them: `top`, `left`, `bottom`, `right`. We can also use `all` to test all edges.<br/>
 <br/>
 Example:
 ```javascript
