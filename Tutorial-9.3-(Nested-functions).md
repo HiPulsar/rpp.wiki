@@ -39,11 +39,11 @@ Important thing to note here, is that returning from a nested function isn't ver
 <br/>
 Now we will build a simple interface to shift specific tiles by a given offset. First let's prepare our functions:
 ```javascript
-function->null Shift(array int indices) nested(By)
+function->null ShiftTiles(array int indices) nested(By)
     // ...
 end
 
-nested function->null Shift.By(coord offset)
+nested function->null ShiftTiles.By(coord offset)
     // ...
 end
 ```
@@ -51,45 +51,45 @@ end
 ## Invoking nested functions
 `invoke(nested)` is a mechanism exclusive to a function specifying nested functions. It gives us a way to execute all of the nested functions called by the user. In our case it will look like this:
 ```javascript
-function->null Shift(array int indices) nested(By)
+function->null ShiftTiles(array int indices) nested(By)
     invoke(nested);
 end
 ```
 Now let's see what happens, when we call it:
 ```javascript
-function->null Shift(array int indices) nested(By)
-    warning("Shift");
+function->null ShiftTiles(array int indices) nested(By)
+    warning("ShiftTiles");
     invoke(nested);
-    warning("Shift");
+    warning("ShiftTiles");
 end
 
-nested function->null Shift.By(coord offset)
+nested function->null ShiftTiles.By(coord offset)
     warning("By");
     // ...
 end
 
-Shift(1, 2).By([10, 0]);
+ShiftTiles(1, 2).By([10, 0]);
 ```
-This code will display `Shift`, `By`, `Shift`. As expected `invoke(nested)` is simply calling the nested function. If we for example wrote this:
+This code will display `ShiftTiles`, `By`, `ShiftTiles`. As expected `invoke(nested)` is simply calling the nested function. If we for example wrote this:
 ```javascript
-Shift(1, 2);
+ShiftTiles(1, 2);
 ```
-The same code would display `Shift`, `Shift`.
+The same code would display `ShiftTiles`, `ShiftTiles`.
 
 ## Passing data between functions
-Now that we have our interface set up, we need to write the code responsible for creating the rules. All of the logic will find itself inside the `By` function. Why is that? Simply because shifting without an offset does nothing, therefore `Shift` function should do exactly that.<br/>
+Now that we have our interface set up, we need to write the code responsible for creating the rules. All of the logic will find itself inside the `By` function. Why is that? Simply because shifting without an offset does nothing, therefore `ShiftTiles` function should do exactly that.<br/>
 <br/>
-However, if we were to write it now, we would quickly stumble upon a tiny inconvenience. How will our nested function know which tiles it should shift? We need to somehow transfer indices from the `Shift` function to the `By` function. All we need to do, is to save a copy of the indices and then be able to access them from within the `By` function. Does that ring any bells?<br/>
+However, if we were to write it now, we would quickly stumble upon a tiny inconvenience. How will our nested function know which tiles it should shift? We need to somehow transfer indices from the `ShiftTiles` function to the `By` function. All we need to do, is to save a copy of the indices and then be able to access them from within the `By` function. Does that ring any bells?<br/>
 <br/>
 We will make use of a global variable and declare it above our interface:
 ```javascript
 array int shift:indices;
 
-function->null Shift(array int indices) nested(By)
+function->null ShiftTiles(array int indices) nested(By)
     invoke(nested);
 end
 
-nested function->null Shift.By(coord offset)
+nested function->null ShiftTiles.By(coord offset)
     // ...
 end
 ```
@@ -97,14 +97,14 @@ end
 
 This lets us create a copy of the indices, right before we invoke nested functions:
 ```javascript
-function->null Shift(array int indices) nested(By)
+function->null ShiftTiles(array int indices) nested(By)
     shift:indices = indices;
     invoke(nested);
 end
 ```
 And now we can finally write our rules:
 ```javascript
-nested function->null Shift.By(coord offset)
+nested function->null ShiftTiles.By(coord offset)
     for (i = 0 to shift:indices.last)
         Insert(0).If(IndexAt([0, 0]).Is(shift:indices[i]));
     end
@@ -123,12 +123,12 @@ And this wraps up the tutorials, now you know everything you need to know about 
 
 array int shift:indices;
 
-function->null Shift(array int indices) nested(By)
+function->null ShiftTiles(array int indices) nested(By)
     shift:indices = indices;
     invoke(nested);
 end
 
-nested function->null Shift.By(coord offset)
+nested function->null ShiftTiles.By(coord offset)
     for (i = 0 to shift:indices.last)
         Insert(0).If(IndexAt([0, 0]).Is(shift:indices[i]));
     end
