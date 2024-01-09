@@ -1,5 +1,5 @@
 ## Predefined runs
-r++ comes with a set of common runs, which can be used to quickly create basic automappers, without having to worry about the logic. Unlike other functions we've used so far, these runs don't take any arguments. Instead we set them up beforehand, which is done to improve readability. After we generate a predefined run, all of its settings are reset.
+r++ comes with a set of common runs, which can be used to quickly create basic automappers without having to worry about the logic. Unlike other functions we've used so far, these runs don't take any arguments. Instead we set them up beforehand, which is done to improve readability. After we generate a predefined run, all of its settings are reset.
 
 ## Filter
 Removes all tiles that aren't specified.<br/>
