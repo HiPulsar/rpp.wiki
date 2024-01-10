@@ -93,45 +93,51 @@ Run().Checkerboard();
 Builds a border around the shape.
 
 ### SetWall
-todo...
+Sets the tile for a wall. We can choose 1 out of 4 walls: `top`, `left`, `bottom`, `right`.
 ```javascript
-todo...
+Border().SetWall(red, top);
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwall.gif?raw=true)<br/>
 
 ### SetWallFrom
-todo...
+Sets the tiles for all walls by rotating the given tile. We can choose 1 out of 4 walls: `top`, `left`, `bottom`, `right`.
 ```javascript
-todo...
+Border().SetWallFrom(red, top);
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwallfrom.gif?raw=true)<br/>
 
 ### SetOuter
-todo...
+Sets the tile for an outer corner. We can choose 1 out of 4 corners: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```javascript
-todo...
+Border().SetOuter(red, topLeft);
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetouter.gif?raw=true)<br/>
 
 ### SetOuterFrom
-todo...
+Sets the tiles for all outer corners by rotating the given tile. We can choose 1 out of 4 corners: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```javascript
-todo...
+Border().SetOuterFrom(red, topLeft);
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetouterfrom.gif?raw=true)<br/>
 
 ### SetInner
-todo...
+Sets the tile for an inner corner. We can choose 1 out of 4 corners: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```javascript
-todo...
+Border().SetInner(red, topLeft);
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetinner.gif?raw=true)<br/>
 
 ### SetInnerFrom
-todo...
+Sets the tiles for all inner corners by rotating the given tile. We can choose 1 out of 4 corners: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```javascript
-todo...
+Border().SetInnerFrom(red, topLeft);
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetinnerfrom.gif?raw=true)<br/>
 
 ### SetDiagonal
@@ -139,6 +145,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdiagonal.gif?raw=true)<br/>
 
 ### SetDiagonalFrom
@@ -146,6 +153,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdiagonalfrom.gif?raw=true)<br/>
 
 ### SetIShape
@@ -153,6 +161,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetishape.gif?raw=true)<br/>
 
 ### SetIShapeFrom
@@ -160,6 +169,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetishapefrom.gif?raw=true)<br/>
 
 ### SetUShape
@@ -167,6 +177,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetushape.gif?raw=true)<br/>
 
 ### SetUShapeFrom
@@ -174,6 +185,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetushapefrom.gif?raw=true)<br/>
 
 ### SetLShape
@@ -181,6 +193,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetlshape.gif?raw=true)<br/>
 
 ### SetLShapeFrom
@@ -188,6 +201,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetlshapefrom.gif?raw=true)<br/>
 
 ### SetTShape
@@ -195,6 +209,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersettshape.gif?raw=true)<br/>
 
 ### SetTShapeFrom
@@ -202,6 +217,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersettshapefrom.gif?raw=true)<br/>
 
 ### SetWallToIShape
@@ -209,6 +225,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwalltoishape.gif?raw=true)<br/>
 
 ### SetWallToIShapeFrom
@@ -216,6 +233,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwalltoishapefrom.gif?raw=true)<br/>
 
 ### SetOuterToIShape
@@ -223,6 +241,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertoishape.gif?raw=true)<br/>
 
 ### SetOuterToIShapeFrom
@@ -230,6 +249,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertoishapefrom.gif?raw=true)<br/>
 
 ### SetOuterToDoubleIShape
@@ -237,6 +257,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertodoubleishape.gif?raw=true)<br/>
 
 ### SetOuterToDoubleIShapeFrom
@@ -244,6 +265,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertodoubleishapefrom.gif?raw=true)<br/>
 
 ### SetCross
@@ -251,6 +273,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetcross.gif?raw=true)<br/>
 
 ### SetDot
@@ -258,6 +281,7 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdot.gif?raw=true)<br/>
 
 ### SetFill
@@ -265,12 +289,14 @@ todo...
 ```javascript
 todo...
 ```
+Default: `-1`
 
 ### SetTestIndices
 todo...
 ```javascript
 todo...
 ```
+Default: `empty`
 
 ### Example
 ```javascript
