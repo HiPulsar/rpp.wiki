@@ -1,15 +1,42 @@
 ## Predefined runs
-r++ comes with a set of common runs, which can be used to quickly create basic automappers without having to worry about the logic. Unlike other functions we've used so far, these runs don't take any arguments. Instead we set them up beforehand, which is done to improve readability. After we generate a predefined run, all of its settings are reset.
+r++ comes with a set of common runs, which can be used to quickly create basic automappers, without having to worry about the logic.
+
+## Usage
+Unlike the functions we've used so far, predefined runs don't take any arguments. Instead we set them up beforehand:
+```javascript
+Filter().SetIndices(1, 3, 5);
+
+Run().Filter(); // this run is gonna filter tiles 1, 3 and 5
+```
+One thing to note here, is that calling a run resets its state. If we let's say wanted to filter the same tiles again, we would need to set them once more:
+```javascript
+Filter().SetIndices(1, 3, 5);
+Run().Filter();
+// no indices are set at this point, we need to set them again
+
+Filter().SetIndices(1, 3, 5);
+Run().Filter();
+```
+All of the predefined runs follow this principle.<br/>
+<br/>
+Now let's have a look at all available runs and their settings.
 
 ## Filter
-Removes all tiles that aren't specified.<br/>
-<br/>
+Leaves specified tiles and removes the rest.
+
+### SetIndices
+Sets the indices to filter.
+```javascript
+Filter().SetIndices(1, 3, 5);
+```
+
 Example:
 ```javascript
-Filter().SetIndices(1, 3, 5); // set the indices to filter. By default -> no indices
+Filter().SetIndices(red, green);
 
-Run().Filter(); // create a run
+Run().Filter();
 ```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_filter.gif?raw=true)<br/>
 
 ## Shift
 Shifts tiles by the specified offset.<br/>
