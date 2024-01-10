@@ -90,7 +90,7 @@ Now that our objects are placed, we can fill them using a predefined run:
 Run().FillObjects();
 ```
 
-## Full Code
+## Full code
 ```javascript
 #include "base.r"
 #output "grass_doodads.rules"
