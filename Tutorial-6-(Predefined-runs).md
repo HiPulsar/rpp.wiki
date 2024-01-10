@@ -17,9 +17,7 @@ Run().Filter();
 Filter().SetIndices(1, 3, 5);
 Run().Filter();
 ```
-All of the predefined runs follow this principle.<br/>
-<br/>
-Now let's have a look at all available runs and their settings.
+All of the predefined runs follow this principle.
 
 ## Filter
 Leaves specified tiles and removes the rest.
@@ -29,8 +27,9 @@ Sets the indices to filter.
 ```javascript
 Filter().SetIndices(1, 3, 5);
 ```
+Default: `empty`
 
-Example:
+### Example
 ```javascript
 Filter().SetIndices(red, green);
 
@@ -39,41 +38,255 @@ Run().Filter();
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_filter.gif?raw=true)<br/>
 
 ## Shift
-Shifts tiles by the specified offset.<br/>
-<br/>
-Example:
-```javascript
-Shift().SetOffset([21, 37]); // set the offset by which to shift. By default -> [0, 0]
-Shift().SetIndices(1, 3, 5); // set the indices to shift. By default -> no indices
+Moves tiles by the specified offset.
 
-Run().Shift(); // create a run
+### SetOffset
+Sets the offset by which to move tiles.
+```javascript
+Shift().SetOffset([21, 37]);
 ```
+Default: `[0, 0]`
+
+### SetIndices
+Sets the indices to shift.
+```javascript
+Shift().SetIndices(1, 3, 5);
+```
+Default: `empty`
+
+### Example
+```javascript
+Shift().SetOffset([-1, -1]);
+Shift().SetIndices(red);
+
+Run().Shift();
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_shift.gif?raw=true)<br/>
 
 ## Checkerboard
-Creates a check pattern over non empty tiles.<br/>
-<br/>
-Example:
-```javascript
-Checkerboard().SetSize([3, 3]); // set the size of the individual checker. By default -> [1, 1]
-Checkerboard().SetIndices(1, 2); // set the indices to fill white and black checkers with. By default -> g:mask.N, g:mask.V
+Creates a check pattern over non empty tiles.
 
-Run().Checkerboard(); // create a run
+### SetSize
+Sets the size of the individual checker.
+```javascript
+Checkerboard().SetSize([3, 3]);
 ```
+Default: `[1, 1]`
+
+### SetIndices
+Sets the indices to fill white and black checkers with.
+```javascript
+Checkerboard().SetIndices(1, 2);
+```
+Default: `g:mask.N`, `g:mask.V`
+
+### Example
+```javascript
+Checkerboard().SetSize([2, 1]);
+Checkerboard().SetIndices(red, green);
+
+Run().Checkerboard();
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_checkerboard.gif?raw=true)<br/>
 
 ## Border
-Builds a border around the shape.<br/>
-<br/>
-Example:
+Builds a border around the shape.
+
+### SetWall
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwall.gif?raw=true)<br/>
+
+### SetWallFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwallfrom.gif?raw=true)<br/>
+
+### SetOuter
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetouter.gif?raw=true)<br/>
+
+### SetOuterFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetouterfrom.gif?raw=true)<br/>
+
+### SetInner
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetinner.gif?raw=true)<br/>
+
+### SetInnerFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetinnerfrom.gif?raw=true)<br/>
+
+### SetDiagonal
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdiagonal.gif?raw=true)<br/>
+
+### SetDiagonalFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdiagonalfrom.gif?raw=true)<br/>
+
+### SetIShape
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetishape.gif?raw=true)<br/>
+
+### SetIShapeFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetishapefrom.gif?raw=true)<br/>
+
+### SetUShape
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetushape.gif?raw=true)<br/>
+
+### SetUShapeFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetushapefrom.gif?raw=true)<br/>
+
+### SetLShape
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetlshape.gif?raw=true)<br/>
+
+### SetLShapeFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetlshapefrom.gif?raw=true)<br/>
+
+### SetTShape
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersettshape.gif?raw=true)<br/>
+
+### SetTShapeFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersettshapefrom.gif?raw=true)<br/>
+
+### SetWallToIShape
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwalltoishape.gif?raw=true)<br/>
+
+### SetWallToIShapeFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwalltoishapefrom.gif?raw=true)<br/>
+
+### SetOuterToIShape
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertoishape.gif?raw=true)<br/>
+
+### SetOuterToIShapeFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertoishapefrom.gif?raw=true)<br/>
+
+### SetOuterToDoubleIShape
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertodoubleishape.gif?raw=true)<br/>
+
+### SetOuterToDoubleIShapeFrom
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertodoubleishapefrom.gif?raw=true)<br/>
+
+### SetCross
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetcross.gif?raw=true)<br/>
+
+### SetDot
+todo...
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdot.gif?raw=true)<br/>
+
+### SetFill
+todo...
 ```javascript
 todo...
 ```
 
+### SetIndices
+todo...
+```javascript
+todo...
+```
+
+### Example
+```javascript
+todo...
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_border.gif?raw=true)<br/>
+
 ## FillObjects
-Fills all objects inserted using `InsertObject`.<br/>
+Builds all objects inserted using `InsertObject`.<br/>
 <br/>
 Example:
 ```javascript
-// ... insert some objects
+InsertObject(blue:2x2).If(
+    Object().HasSpace()
+);
 
-Run().FillObjects(); // create a run
+Run().FillObjects();
 ```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_fillobjects.gif?raw=true)<br/>
