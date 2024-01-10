@@ -141,17 +141,17 @@ Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetinnerfrom.gif?raw=true)<br/>
 
 ### SetDiagonal
-todo...
+Sets the tile for a diagonal inner corner. We can choose 1 out of 2 diagonals: `topLeft` or `bottomRight`, `topRight` or `bottomLeft`.
 ```javascript
-todo...
+Border().SetDiagonal(red, topLeft);
 ```
 Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdiagonal.gif?raw=true)<br/>
 
 ### SetDiagonalFrom
-todo...
+Sets the tiles for all diagonal inner corners by rotating the given tile. We can choose 1 out of 2 diagonals: `topLeft` or `bottomRight`, `topRight` or `bottomLeft`.
 ```javascript
-todo...
+Border().SetDiagonalFrom(red, topLeft);
 ```
 Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdiagonalfrom.gif?raw=true)<br/>
