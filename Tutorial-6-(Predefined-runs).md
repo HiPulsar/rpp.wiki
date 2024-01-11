@@ -282,7 +282,7 @@ Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertodoubleishapefrom.gif?raw=true)<br/>
 
 ### SetCross
-Sets the tile for a cross.
+Sets the tile for a cross shape.
 ```javascript
 Border().SetCross(red);
 ```
@@ -290,7 +290,7 @@ Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetcross.gif?raw=true)<br/>
 
 ### SetDot
-Sets the tile for a dot.
+Sets the tile for a dot shape.
 ```javascript
 Border().SetDot(red);
 ```
