@@ -298,7 +298,7 @@ Default: `-1`
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdot.gif?raw=true)<br/>
 
 ### SetFill
-Sets the tile to fill the inside with.
+Sets the filler tile.
 ```javascript
 Border().SetFill(red);
 ```
