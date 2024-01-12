@@ -12,7 +12,7 @@ One thing to note here, is that calling a run resets its state. If we let's say 
 ```javascript
 Filter().SetIndices(1, 3, 5);
 Run().Filter();
-// no indices are set at this point, we need to set them again
+// no tiles are set at this point, we need to set them again
 
 Filter().SetIndices(1, 3, 5);
 Run().Filter();
@@ -23,7 +23,7 @@ All of the predefined runs follow this principle.
 Leaves specified tiles and removes the rest.
 
 ### SetIndices
-Sets the indices to filter.
+Sets the tiles to filter.
 ```javascript
 Filter().SetIndices(1, 3, 5);
 ```
@@ -37,6 +37,48 @@ Run().Filter();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_filter.gif?raw=true)<br/>
 
+## Randomize
+Randomizes tiles over the specified filler. If probabilities do not add up to a 100, the filler will be present after the run.
+
+### SetIndices
+Sets the tiles to randomize.
+```javascript
+Randomize().SetIndices(1, 2, 3);
+```
+Default: `empty`
+
+### SetTestIndices
+Sets the tiles to randomize over.
+```javascript
+Randomize().SetTestIndices(1, 3, 5);
+```
+Default: `empty`
+
+### SetChance
+Sets the probabilities for each tile. By default tiles are uniformly distributed.
+```javascript
+Randomize().SetChance(1, 30, 69);
+```
+Default: `empty`
+
+### SetFill
+Sets the filler tile.
+```javascript
+Randomize().SetFill(1);
+```
+Default: `g:mask.N`
+
+### Example
+```javascript
+Randomize().SetIndices(red, green);
+Randomize().SetFill(blue);
+Randomize().SetTestIndices(yellow);
+Randomize().SetChance(25);
+
+Run().Randomize();
+```
+![](https://github.com/Aerll/rpp/blob/main/wiki/6_randomize.gif?raw=true)<br/>
+
 ## Shift
 Moves tiles by the specified offset.
 
@@ -48,7 +90,7 @@ Shift().SetOffset([21, 37]);
 Default: `[0, 0]`
 
 ### SetIndices
-Sets the indices to shift.
+Sets the tiles to shift.
 ```javascript
 Shift().SetIndices(1, 3, 5);
 ```
@@ -74,7 +116,7 @@ Checkerboard().SetSize([3, 3]);
 Default: `[1, 1]`
 
 ### SetIndices
-Sets the indices to fill white and black checkers with.
+Sets the tiles to fill white and black checkers with.
 ```javascript
 Checkerboard().SetIndices(1, 2);
 ```
