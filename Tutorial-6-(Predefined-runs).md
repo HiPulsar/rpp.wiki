@@ -47,6 +47,13 @@ Randomize().SetIndices(1, 2, 3);
 ```
 Default: `empty`
 
+### SetFill
+Sets the filler tile.
+```javascript
+Randomize().SetFill(1);
+```
+Default: `g:mask.N`
+
 ### SetTestIndices
 Sets the tiles to randomize over.
 ```javascript
@@ -60,13 +67,6 @@ Sets the probabilities for each tile. By default tiles are uniformly distributed
 Randomize().SetChance(1, 30, 69);
 ```
 Default: `empty`
-
-### SetFill
-Sets the filler tile.
-```javascript
-Randomize().SetFill(1);
-```
-Default: `g:mask.N`
 
 ### Example
 ```javascript
