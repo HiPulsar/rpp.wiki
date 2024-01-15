@@ -364,9 +364,9 @@ Run().Border();
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_border.gif?raw=true)<br/>
 
 ## FillObjects
-Builds all objects inserted using `InsertObject`.<br/>
-<br/>
-Example:
+Builds all objects inserted using `InsertObject`.
+
+### Example
 ```javascript
 InsertObject(blue:2x2).If(
     Object().HasSpace()
