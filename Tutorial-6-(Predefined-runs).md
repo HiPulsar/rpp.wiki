@@ -355,7 +355,11 @@ Default: `empty`
 
 ### Example
 ```javascript
-todo...
+Border().SetWallFrom(red, top);
+Border().SetOuterFrom(green, topLeft);
+Border().SetInnerFrom(blue, topLeft);
+
+Run().Border();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_border.gif?raw=true)<br/>
 
