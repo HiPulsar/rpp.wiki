@@ -368,9 +368,9 @@ Builds all objects inserted using `InsertObject`.
 
 ### Example
 ```javascript
-InsertObject(blue:2x2).If(
+InsertObject(blue:2x2, red:2x2).If(
     Object().HasSpace()
-);
+).Roll();
 
 Run().FillObjects();
 ```
