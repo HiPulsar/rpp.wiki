@@ -140,7 +140,7 @@ Sets the tile for a wall. We can choose 1 out of 4 walls: `top`, `left`, `bottom
 Border().SetWall(red, top);
 Border().SetWall(red, bottom);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwall.gif?raw=true)<br/>
 
 ### SetWallFrom
@@ -156,7 +156,7 @@ Sets the tile for an outer corner. We can choose 1 out of 4 corners: `topLeft`, 
 Border().SetOuter(red, topLeft);
 Border().SetOuter(red, bottomRight);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetouter.gif?raw=true)<br/>
 
 ### SetOuterFrom
@@ -171,7 +171,7 @@ Sets the tile for an inner corner. We can choose 1 out of 4 corners: `topLeft`, 
 ```javascript
 Border().SetInner(red, topLeft);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetinner.gif?raw=true)<br/>
 
 ### SetInnerFrom
@@ -188,7 +188,7 @@ Border().SetDiagonal(red, topLeft);
 // same as
 Border().SetDiagonal(red, bottomRight);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdiagonal.gif?raw=true)<br/>
 
 ### SetDiagonalFrom
@@ -205,7 +205,7 @@ Sets the tile for an I shape. We can choose 1 out of 2 orientations: `vertical`,
 ```javascript
 Border().SetIShape(red, vertical);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetishape.gif?raw=true)<br/>
 
 ### SetIShapeFrom
@@ -221,7 +221,7 @@ Sets the tile for a U shape. We can choose 1 out of 4 orientations: `top`, `left
 Border().SetUShape(red, left);
 Border().SetUShape(red, right);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetushape.gif?raw=true)<br/>
 
 ### SetUShapeFrom
@@ -236,7 +236,7 @@ Sets the tile for an L shape. We can choose 1 out of 4 orientations: `topLeft`, 
 ```javascript
 Border().SetLShape(red, bottomLeft);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetlshape.gif?raw=true)<br/>
 
 ### SetLShapeFrom
@@ -252,7 +252,7 @@ Sets the tile for a T shape. We can choose 1 out of 4 orientations: `top`, `left
 Border().SetTShape(red, top);
 Border().SetTShape(red, bottom);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersettshape.gif?raw=true)<br/>
 
 ### SetTShapeFrom
@@ -267,7 +267,7 @@ Sets the tile for a shape transitioning from a wall to an I shape. We can choose
 ```javascript
 Border().SetWallToIShape(red, top);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetwalltoishape.gif?raw=true)<br/>
 
 ### SetWallToIShapeFrom
@@ -282,7 +282,7 @@ Sets the tile for a shape transitioning from an outer corner to an I shape. We c
 ```javascript
 Border().SetOuterToIShape(red, topRight, horizontal);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertoishape.gif?raw=true)<br/>
 
 ### SetOuterToIShapeFrom
@@ -297,7 +297,7 @@ Sets the tile for a shape transitioning from an outer corner to both I shapes. W
 ```javascript
 Border().SetOuterToDoubleIShape(red, topLeft);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetoutertodoubleishape.gif?raw=true)<br/>
 
 ### SetOuterToDoubleIShapeFrom
@@ -312,7 +312,7 @@ Sets the tile for a cross shape.
 ```javascript
 Border().SetCross(red);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetcross.gif?raw=true)<br/>
 
 ### SetDot
@@ -320,7 +320,7 @@ Sets the tile for a dot shape.
 ```javascript
 Border().SetDot(red);
 ```
-Default: `-1`
+Default: `-1`<br/>
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_bordersetdot.gif?raw=true)<br/>
 
 ### SetFill
