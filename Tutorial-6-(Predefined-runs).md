@@ -146,7 +146,7 @@ Default: `-1`<br/><br/>
 ### SetWallFrom
 Sets the tiles for all walls by rotating the given tile. We can choose 1 out of 4 walls: `top`, `left`, `bottom`, `right`.
 ```javascript
-Border().SetWallFrom(red, top);
+Border().SetWallFrom(1, top);
 ```
 Default: `-1`
 
@@ -162,7 +162,7 @@ Default: `-1`<br/><br/>
 ### SetOuterFrom
 Sets the tiles for all outer corners by rotating the given tile. We can choose 1 out of 4 corners: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```javascript
-Border().SetOuterFrom(red, topLeft);
+Border().SetOuterFrom(1, topLeft);
 ```
 Default: `-1`
 
@@ -177,7 +177,7 @@ Default: `-1`<br/><br/>
 ### SetInnerFrom
 Sets the tiles for all inner corners by rotating the given tile. We can choose 1 out of 4 corners: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```javascript
-Border().SetInnerFrom(red, topLeft);
+Border().SetInnerFrom(1, topLeft);
 ```
 Default: `-1`
 
@@ -194,9 +194,9 @@ Default: `-1`<br/><br/>
 ### SetDiagonalFrom
 Sets the tiles for all diagonal inner corners by rotating the given tile. We can choose 1 out of 2 diagonals: `topLeft` or `bottomRight`, `topRight` or `bottomLeft`.
 ```javascript
-Border().SetDiagonalFrom(red, topLeft);
+Border().SetDiagonalFrom(1, topLeft);
 // same as
-Border().SetDiagonalFrom(red, bottomRight);
+Border().SetDiagonalFrom(1, bottomRight);
 ```
 Default: `-1`
 
@@ -211,7 +211,7 @@ Default: `-1`<br/><br/>
 ### SetIShapeFrom
 Sets the tiles for all I shapes by rotating the given tile. We can choose 1 out of 2 orientations: `vertical`, `horizontal`.
 ```javascript
-Border().SetIShapeFrom(red, vertical);
+Border().SetIShapeFrom(1, vertical);
 ```
 Default: `-1`
 
@@ -227,7 +227,7 @@ Default: `-1`<br/><br/>
 ### SetUShapeFrom
 Sets the tiles for all U shapes by rotating the given tile. We can choose 1 out of 4 orientations: `top`, `left`, `bottom`, `right`.
 ```javascript
-Border().SetUShapeFrom(red, left);
+Border().SetUShapeFrom(1, left);
 ```
 Default: `-1`
 
@@ -242,7 +242,7 @@ Default: `-1`<br/><br/>
 ### SetLShapeFrom
 Sets the tiles for all L shapes by rotating the given tile. We can choose 1 out of 4 orientations: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```javascript
-Border().SetLShapeFrom(red, bottomLeft);
+Border().SetLShapeFrom(1, bottomLeft);
 ```
 Default: `-1`
 
@@ -258,7 +258,7 @@ Default: `-1`<br/><br/>
 ### SetTShapeFrom
 Sets the tiles for all T shapes by rotating the given tile. We can choose 1 out of 4 orientations: `top`, `left`, `bottom`, `right`.
 ```javascript
-Border().SetTShapeFrom(red, top);
+Border().SetTShapeFrom(1, top);
 ```
 Default: `-1`
 
@@ -273,7 +273,7 @@ Default: `-1`<br/><br/>
 ### SetWallToIShapeFrom
 Sets the tiles for all shapes transitioning from a wall to an I shape, by rotating the given tile. We can choose 1 out of 4 walls: `top`, `left`, `bottom`, `right`.
 ```javascript
-Border().SetWallToIShapeFrom(red, top);
+Border().SetWallToIShapeFrom(1, top);
 ```
 Default: `-1`
 
@@ -288,7 +288,7 @@ Default: `-1`<br/><br/>
 ### SetOuterToIShapeFrom
 Sets the tiles for all shapes transitioning from an outer corner to an I shape, by rotating the given tile. We can choose 1 out of 4 outer corners: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`, combined with 1 out of 2 orientations for an I shape: `vertical`, `horizontal`.
 ```javascript
-Border().SetOuterToIShapeFrom(red, topRight, horizontal);
+Border().SetOuterToIShapeFrom(1, topRight, horizontal);
 ```
 Default: `-1`
 
@@ -303,7 +303,7 @@ Default: `-1`<br/><br/>
 ### SetOuterToDoubleIShapeFrom
 Sets the tiles for all shapes transitioning from an outer corner to both I shapes, by rotating the given tile. We can choose 1 out of 4 outer corners: `topLeft`, `bottomLeft`, `topRight`, `bottomRight`.
 ```javascript
-Border().SetOuterToDoubleIShapeFrom(red, topLeft);
+Border().SetOuterToDoubleIShapeFrom(1, topLeft);
 ```
 Default: `-1`
 
@@ -326,14 +326,14 @@ Default: `-1`<br/><br/>
 ### SetFill
 Sets the filler tile.
 ```javascript
-Border().SetFill(red);
+Border().SetFill(1);
 ```
 Default: `-1`
 
 ### SetTestIndices
 Sets the tiles to test for when building a border.
 ```javascript
-Border().SetTestIndices(green, red);
+Border().SetTestIndices(1, 3, 5);
 ```
 Default: `empty`
 
