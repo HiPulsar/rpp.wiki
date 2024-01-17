@@ -54,6 +54,20 @@ Randomize().SetFill(1);
 ```
 Default: `g:mask.N`
 
+### SetSpacing
+Sets the spacing between the tiles.
+```javascript
+Randomize().SetSpacing(5);
+```
+Default: `0`
+
+### SetIncludeEdges
+Sets whether or not to include edges.
+```javascript
+Randomize().SetIncludeEdges(false);
+```
+Default: `true`
+
 ### SetTestIndices
 Sets the tiles to randomize over.
 ```javascript
