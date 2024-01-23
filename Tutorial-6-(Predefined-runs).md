@@ -377,7 +377,7 @@ Run().FillObjects();
 ## Example
 In this example we will remake the `grass_main` automapper from [Tutorial 4.2](https://github.com/Aerll/rpp/wiki/Tutorial-4.2-(Tests)#full-code) and make use of predefined runs.
 
-We will start with a `Border` run. Instead of writing a bunch of rules ourselves, we will simply set up tiles for each part of the border:
+We will start with a `Border` run. Instead of writing a bunch of rules ourselves, we will simply set up tiles for each part of the border we're interested in:
 ```javascript
 Border().SetFill(dirt);
 
@@ -393,7 +393,7 @@ Border().SetInner(inner:topLeft, topLeft);
 Border().SetInner(inner:topRight, topRight);
 ...
 ```
-This approach gives us the exact same result while also being less error-prone and much easier to read.
+This approach gives us the exact same result, while also being less error-prone and much easier to read.
 
 After we're done setting up our tiles, we simply create a run:
 ```javascript
@@ -401,7 +401,7 @@ Run().Border();
 ```
 > Note: _calling `NewRun` beforehand is not required._
 
-Now that we have our border in place, we can get to randomizing bones. To do that, we will make use of `Randomize` run. Let's set it up in a way, that gives us a nearly identical result:
+Now that we have our border in place, we can get to randomizing bones. To do that, we will make use of a `Randomize` run. Let's set it up in a way, that gives us a nearly identical result:
 ```javascript
 Randomize().SetIndices(bone:1, bone:2, bone:3, bone:4, bone:5);
 Randomize().SetFill(dirt);
@@ -410,11 +410,11 @@ Randomize().SetChance(0.4);
 Randomize().SetSpacing(1);
 Randomize().SetIncludeEdges(false);
 ```
-Now all that's left is to create a run with the above settings:
+Now all that's left to do, is to create a run:
 ```javascript
 Run().Randomize();
 ```
-And the automapper is ready.
+And that's it. Without writing a single bit of logic, we've created a fully functional automapper.
 
 ## Full code
 ```javascript
