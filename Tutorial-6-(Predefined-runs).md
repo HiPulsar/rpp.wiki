@@ -373,3 +373,105 @@ InsertObject(blue:2x2, red:2x2).If(
 Run().FillObjects();
 ```
 ![](https://github.com/Aerll/rpp/blob/main/wiki/6_fillobjects.gif?raw=true)<br/>
+
+## Example
+In this example we will remake the `grass_main` automapper from [Tutorial 4.2](https://github.com/Aerll/rpp/wiki/Tutorial-4.2-(Tests)#full-code) and make use of predefined runs.
+
+We will start with a `Border` run. Instead of writing a bunch of rules ourselves, we will simply set up tiles for each part of the border:
+```javascript
+Border().SetFill(dirt);
+
+Border().SetWall(wall:top, top);
+Border().SetWall(wall:right, right);
+...
+
+Border().SetOuter(outer:topLeft, topLeft);
+Border().SetOuter(outer:topRight, topRight);
+...
+
+Border().SetInner(inner:topLeft, topLeft);
+Border().SetInner(inner:topRight, topRight);
+...
+```
+This approach gives us the exact same result while also being less error-prone and much easier to read.
+
+After we're done setting up our tiles, we simply create a run:
+```javascript
+Run().Border();
+```
+> Note: _calling `NewRun` beforehand is not required._
+
+Now that we have our border in place, we can get to randomizing bones. To do that, we will make use of `Randomize` run. Let's set it up in a way, that gives us a nearly identical result:
+```javascript
+Randomize().SetIndices(bone:1, bone:2, bone:3, bone:4, bone:5);
+Randomize().SetFill(dirt);
+Randomize().SetTestIndices(dirt);
+Randomize().SetChance(0.4);
+Randomize().SetSpacing(1);
+Randomize().SetIncludeEdges(false);
+```
+Now all that's left is to create a run with the above settings:
+```javascript
+Run().Randomize();
+```
+And the automapper is ready.
+
+## Full code
+```javascript
+#include "base.r"
+#output "grass_main.rules"
+
+int dirt = 1;
+int bone:1 = 2;
+int bone:2 = 3;
+int bone:3 = 66;
+int bone:4 = 67;
+int bone:5 = 68;
+
+int wall:top    = 16;
+int wall:right  = 17;
+int wall:bottom = 18;
+int wall:left   = 19;
+
+int outer:topLeft     = 32;
+int outer:topRight    = 33;
+int outer:bottomRight = 34;
+int outer:bottomLeft  = 35;
+
+int inner:topLeft     = 48;
+int inner:topRight    = 49;
+int inner:bottomRight = 50;
+int inner:bottomLeft  = 51;
+
+AutoMapper("GrAss");
+
+// place walls
+Border().SetFill(dirt);
+
+Border().SetWall(wall:top, top);
+Border().SetWall(wall:right, right);
+Border().SetWall(wall:bottom, bottom);
+Border().SetWall(wall:left, left);
+
+Border().SetOuter(outer:topLeft, topLeft);
+Border().SetOuter(outer:topRight, topRight);
+Border().SetOuter(outer:bottomRight, bottomRight);
+Border().SetOuter(outer:bottomLeft, bottomLeft);
+
+Border().SetInner(inner:topLeft, topLeft);
+Border().SetInner(inner:topRight, topRight);
+Border().SetInner(inner:bottomRight, bottomRight);
+Border().SetInner(inner:bottomLeft, bottomLeft);
+
+Run().Border();
+
+// randomize bones
+Randomize().SetIndices(bone:1, bone:2, bone:3, bone:4, bone:5);
+Randomize().SetFill(dirt);
+Randomize().SetTestIndices(dirt);
+Randomize().SetChance(0.4);
+Randomize().SetSpacing(1);
+Randomize().SetIncludeEdges(false);
+
+Run().Randomize();
+```
