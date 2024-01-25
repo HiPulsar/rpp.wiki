@@ -15,6 +15,8 @@ Next we will set the output path and a full name of the generated file:
 ```javascript
 #output "Pandora's Box\generic_unhookable.rules"
 ```
+> Note: _only `.rules` extension is accepted. In case when there's no extension, the program will automatically append it._
+
 This line tells the program to generate a file called **generic_unhookable.rules** inside **Pandora's Box** directory. Note that the directory has to exist. By default it is set to **tileset.rules**.<br/>
 <br/>
 There's one last setting, which deserves to be mentioned:
