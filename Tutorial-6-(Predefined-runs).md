@@ -401,7 +401,7 @@ Run().Border();
 ```
 > Note: _calling `NewRun` beforehand is not required._
 
-Now that we have our border in place, we can get to randomizing bones. To do that, we will make use of a `Randomize` run. Let's set it up in a way, that gives us a nearly identical result:
+Now that we have our border in place, we can proceed to randomizing bones. To do that, we will make use of a `Randomize` run. Let's set it up in a way, that gives us a nearly identical result:
 ```javascript
 Randomize().SetIndices(bone:1, bone:2, bone:3, bone:4, bone:5);
 Randomize().SetFill(dirt);
